@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Layout, ConfigProvider, MenuProps, Menu, message , Dropdown } from 'antd';
 import { BookOutlined, TeamOutlined, LogoutOutlined, SearchOutlined , UserOutlined} from '@ant-design/icons';
-import Logo from '../../assets/Logo.png';
+import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
 
