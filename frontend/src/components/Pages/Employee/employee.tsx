@@ -25,7 +25,7 @@ function Employee() {
       dataIndex: "Profile",
       key: "profile",
       width: "15%",
-      render: (text, record, index) => (
+      render: ( record ) => (
         <img src={record.Profile} className="profile" />
       )
     },

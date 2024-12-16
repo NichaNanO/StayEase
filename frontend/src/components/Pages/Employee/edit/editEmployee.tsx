@@ -458,7 +458,7 @@ function EmployeeEdit() {
                     htmlType="submit" 
                     style={{backgroundColor:"rgb(218, 165, 32)"}} 
                     loading={isSubmitting}
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || phoneNumberInvalid || nationalIDInvalid || fileList.length === 0}
                   >
                     บันทึก
                   </Button>
