@@ -4,7 +4,7 @@ import "../../App.css";
 import { Breadcrumb, Layout, theme, message } from "antd";
 
 import Bar from "../Header/index"
-import ITSider from "../Sider/ITSider";
+// import ITSider from "../Sider/ITSider";
 import Dashboard from "../Pages/dashboard/dashboard";
 
 import Employee from "../Pages/Employee/employee";
@@ -20,7 +20,7 @@ import MemberEdit from "../Pages/Member/edit/editMember"
 const { Content } = Layout;
 
 const FullLayout: React.FC = () => {
-    const [messageApi, contextHolder] = message.useMessage();
+    const [contextHolder] = message.useMessage();
   
     const positionID = localStorage.getItem("positionID");
     let role = "";
@@ -32,27 +32,26 @@ const FullLayout: React.FC = () => {
       role = "Common";
     }
   
-    // const renderSider = () => {
-    //   if (role === "IT") {
-    //     return <ITSider />;
-    //   } else if (role === "Manager") {
-    //     return <ManagerSider />;
-    //   } else {
-    //     return <CommonSider />;
-    //   }
-    // };
+    const renderSider = () => {
+      if (role === "IT") {
+        return <Bar/>;
+      } else if (role === "Manager") {
+        return <Bar/>;
+      } else {
+        return <Bar/>;
+      }
+    };
   
     const {
-      token: { colorBgContainer },
+      token: { },
     } = theme.useToken();
   
     return (
       <>
         {contextHolder}
         <Layout style={{ minHeight: "100vh", backgroundColor: "#F5F5F5" }}>
-        <Bar/>
-        {/* <ITSider /> */}
-          {/* {renderSider()} */}
+        {/* <Bar/> */}
+        {renderSider()}
   
           <Layout style={{ backgroundColor: "#434343", minHeight: "100vh" }}>
             <Content style={{ margin: "0 30px" }}>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Space, Table, Button, Col, Row, Divider, message, Dropdown, Modal, Card, Statistic } from "antd";
+import { Space, Table, Button, Col, Row, Divider, message, Dropdown, Modal } from "antd";
 import { PlusOutlined, DeleteOutlined, EditOutlined, DashOutlined  } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import { GetMembers, DeleteMemberByID} from "../../../services/https/index";
@@ -24,7 +24,7 @@ export default function Member() {
       dataIndex: "Profile",
       key: "profile",
       width: "15%",
-      render: (text, record, index) => (
+      render: ( record ) => (
         <img src={record.Profile} className="profile" />
       )
     },

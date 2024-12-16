@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Layout, ConfigProvider, MenuProps, Menu, message, Modal , Dropdown } from 'antd';
-import { BookOutlined, TeamOutlined, ShopOutlined, LogoutOutlined, SearchOutlined , UserOutlined} from '@ant-design/icons';
+import { Layout, ConfigProvider, MenuProps, Menu, message , Dropdown } from 'antd';
+import { BookOutlined, TeamOutlined, LogoutOutlined, SearchOutlined , UserOutlined} from '@ant-design/icons';
 import Logo from '../../assets/Logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -18,9 +18,9 @@ function HeaderComponent() {
   const location = useLocation();
   const [messageApi, contextHolder] = message.useMessage();
 
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [positionName, setPositionName] = useState("");
+  // const [firstName, setFirstName] = useState("");
+  // const [lastName, setLastName] = useState("");
+  // const [positionName, setPositionName] = useState("");
   const [profile, setProfile] = useState("");
   const employeeID = localStorage.getItem("employeeID");
 
@@ -29,8 +29,8 @@ function HeaderComponent() {
       const res = await GetEmployeeByID(employeeID || "");
       if (res.status === 200) {
         const employee: EmployeeInterface = res.data;
-        setFirstName(employee.FirstName || "");
-        setLastName(employee.LastName || "");
+        // setFirstName(employee.FirstName || "");
+        // setLastName(employee.LastName || "");
         setProfile(employee.Profile || "");
       } else {
         messageApi.error(res.data.error || "ไม่สามารถดึงข้อมูลได้");
