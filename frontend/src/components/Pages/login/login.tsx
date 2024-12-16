@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { SignIn } from "../../../services/https";
 import { LoginInterface } from "../../../interfaces/Login";
 import logo from "../../../assets/logo.png";
-import "./Login.css";
+import "./login.css";
 import { useState } from "react";
 
 function LoginPages() {
