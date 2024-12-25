@@ -18,10 +18,11 @@ import { PlusOutlined } from "@ant-design/icons";
 
 import { MemberInterface } from "../../../../interfaces/Member";
 import { GenderInterface } from "../../../../interfaces/Gender";
-import { PositionInterface } from "../../../../interfaces/Position";
+// import { PositionInterface } from "../../../../interfaces/Position";
 
 import type { UploadFile, UploadProps } from "antd";
-import { CheckPhone , CheckNationalID , CheckEmail, CreateMember , GetGenders , GetPositions } from "../../../../services/https";
+import { CheckPhone , CheckNationalID , CheckEmail, CreateMember , GetGenders  } from "../../../../services/https";
+// import { GetPositions } from "../../../../services/https";
 import { useNavigate, Link } from "react-router-dom";
 import ImgCrop from "antd-img-crop";
 
@@ -32,7 +33,7 @@ function MemberCreate() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [form] = Form.useForm();
   const [genders, setGenders] = useState<GenderInterface[]>([]);
-  const [positions, setPositions] = useState<PositionInterface[]>([]);
+  // const [positions, setPositions] = useState<PositionInterface[]>([]);
   
   const [emailInvalid, setEmailInvalid] = useState(false); 
   const [phoneNumberInvalid, setPhoneNumberInvalid] = useState(false);
@@ -63,22 +64,6 @@ function MemberCreate() {
     }
   };
 
-  const getPositions = async () => {
-    try {
-      const res = await GetPositions(); // Fetch data from the API
-
-      if (res.status === 200) {
-        setPositions(res.data); // Set the data from the API response
-      } else {
-        setPositions([]);
-        messageApi.error(res.data.error || "ไม่สามารถดึงข้อมูลได้");
-      }
-    } catch (error) {
-      setPositions([]);
-      messageApi.error("เกิดข้อผิดพลาดในการดึงข้อมูล");
-    }
-  };
-
   const onPreview = async (file: UploadFile) => {
     if (!file.url && !file.preview) {
       file.preview = await new Promise((resolve) => {
@@ -94,7 +79,7 @@ function MemberCreate() {
 
   useEffect(() => {
     getGenders();
-    getPositions();
+    // getPositions();
   }, []);
 
   const checkPhone = async (phoneNumber: string) => {
@@ -427,7 +412,7 @@ function MemberCreate() {
               </Form.Item>
             </Col>
 
-            <Col xs={24} sm={24} md={24} lg={24} xl={12}>
+            {/* <Col xs={24} sm={24} md={24} lg={24} xl={12}>
               <Form.Item
                 label="ตำแหน่ง"
                 name="PositionID"
@@ -447,7 +432,7 @@ function MemberCreate() {
                   }))}
                 />
               </Form.Item>
-            </Col>
+            </Col> */}
           </Row>
 
           <Row justify="center">

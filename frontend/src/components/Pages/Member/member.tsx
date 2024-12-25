@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Space, Table, Button, Col, Row, Divider, message, Dropdown, Modal } from "antd";
+import { Space, Table, Button, Col, Row, Divider, message, Dropdown, Modal, Card, Statistic } from "antd";
 import { PlusOutlined, DeleteOutlined, EditOutlined, DashOutlined  } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import { GetMembers, DeleteMemberByID} from "../../../services/https/index";
@@ -24,9 +24,13 @@ export default function Member() {
       dataIndex: "Profile",
       key: "profile",
       width: "15%",
-      render: ( record ) => (
+      render: (text, record, index) => {
+        void text;
+        void index;
+        // void เป็นการอ่านค่าตัวแปร แต่ไม่ต้องการใช้งานช่วยแก้ปัญหา declared but never read
+      return (
         <img src={record.Profile} className="profile" />
-      )
+      )}
     },
     {
       title: "ชื่อ",

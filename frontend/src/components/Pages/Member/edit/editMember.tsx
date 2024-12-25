@@ -9,9 +9,11 @@ import {
   Input,
   Card,
   message,
+  Select,
 } from "antd";
 import { MemberInterface } from "../../../../interfaces/Member";
-import { GetMemberByID, UpdateMember, CheckPhone } from "../../../../services/https";
+import { GenderInterface } from "../../../../interfaces/Gender";
+import { GetMemberByID, UpdateMember, CheckPhone , CheckNationalID , GetGenders} from "../../../../services/https";
 import { useNavigate, Link, useParams } from "react-router-dom";
 
 function MemberEdit() {
@@ -21,19 +23,26 @@ function MemberEdit() {
 
   const [form] = Form.useForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [genders, setGenders] = useState<GenderInterface[]>([]);
   const [initialPhoneNumber, setInitialPhoneNumber] = useState<string>("");
+  const [initialNationalID, setInitialNationalID] = useState<string>("");
   const [phoneNumberInvalid, setPhoneNumberInvalid] = useState(false);
+  const [nationalIDInvalid, setNationalIDInvalid] = useState(false);
 
   const getMemberById = async (id: string) => {
     let res = await GetMemberByID(id);
     if (res.status === 200) {
       const phoneNumber = res.data.PhoneNumber;
+      const nationalId = res.data.NationalId
       setInitialPhoneNumber(phoneNumber); // Store the initial phone number
+      setInitialNationalID(nationalId)
       form.setFieldsValue({
         FirstName: res.data.FirstName,
         LastName: res.data.LastName,
         PhoneNumber: phoneNumber,
-        RankID: res.data.RankID,
+        NationalId: nationalId,
+        GenderID: res.data.GenderID,
       });
     } else {
       messageApi.open({
@@ -43,6 +52,22 @@ function MemberEdit() {
       setTimeout(() => {
         navigate("/member");
       }, 2000);
+    }
+  };
+
+  const getGenders = async () => {
+    try {
+      const res = await GetGenders(); // Fetch data from the API
+
+      if (res.status === 200) {
+        setGenders(res.data); // Set the data from the API response
+      } else {
+        setGenders([]);
+        messageApi.error(res.data.error || "ไม่สามารถดึงข้อมูลได้");
+      }
+    } catch (error) {
+      setGenders([]);
+      messageApi.error("เกิดข้อผิดพลาดในการดึงข้อมูล");
     }
   };
 
@@ -74,6 +99,44 @@ function MemberEdit() {
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     form.setFieldsValue({ PhoneNumber: e.target.value });
     setPhoneNumberInvalid(false); // Reset invalid flag when phone changes
+  };
+
+  const checkNationalID = async (nationalID: string) => {
+
+    if (nationalID === initialNationalID) {
+      return true;
+    }
+
+    try {
+      const res = await CheckNationalID(nationalID);
+      if (res.status === 200) {
+        if (res.data.isValid) {
+          setNationalIDInvalid(false); // Phone number is valid
+          return true;
+        } else {
+          messageApi.error("รหัสบัตรประชาชนซ้ำ");
+          setNationalIDInvalid(true); // Set invalid flag if phone number is in use
+          return false;
+        }
+      } else {
+        messageApi.error(res.data.error || "ไม่สามารถตรวจสอบรหัสบัตรประชาชนได้");
+        return false;
+      }
+    } catch (error) {
+      messageApi.error("เกิดข้อผิดพลาดในการตรวจสอบรหัสบัตรประชาชน");
+      return false;
+    }
+  };
+
+  const handleNationalIDChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    form.setFieldsValue({ NationalId: value });
+    setNationalIDInvalid(false); // Reset invalid flag when ID changes
+  
+    if (value.length === 13) {
+      // ตรวจสอบรหัสบัตรประชาชนเมื่อมี 13 หลัก
+      await checkNationalID(value);
+    }
   };
 
   const onFinish = async (values: MemberInterface) => {
@@ -109,6 +172,7 @@ function MemberEdit() {
     if (id) {
       getMemberById(id);
     }
+    getGenders();
   }, [id]);
 
   return (
@@ -177,6 +241,61 @@ function MemberEdit() {
                 />
               </Form.Item>
             </Col>
+
+            <Col xs={24} sm={24} md={24} lg={24} xl={12}>
+              <Form.Item
+                label="รหัสบัตรประชาชน"
+                name="NationalId"
+                rules={[
+                  {
+                    required: true,
+                    message: "กรุณากรอกรหัสบัตรประชาชน!",
+                  },
+                  {
+                    pattern: /^\d{13}$/,
+                    message: "กรุณากรอกรหัสบัตรประชาชนให้ครบ 13 หลัก",
+                  },
+                ]}
+              >
+                <Input 
+                    id="randomNationalID" // Use a less predictable id attribute
+                    type="tel" // Tel type, which may help prevent cookie-based autofill
+                    autoComplete="new-password" // Prevent browser autofill
+                    maxLength={13}
+                    onChange={handleNationalIDChange}
+                    onKeyPress={(event) => {
+                      if (!/[0-9]/.test(event.key)) {
+                        event.preventDefault();
+                      }
+                    }}
+                    onCopy={(e) => e.preventDefault()} // Prevent copy
+                    onCut={(e) => e.preventDefault()} // Prevent cut
+                    onPaste={(e) => e.preventDefault()} // Prevent paste
+                />
+              </Form.Item>
+            </Col>
+
+            <Col xs={24} sm={24} md={24} lg={24} xl={12}>
+              <Form.Item
+                label="เพศ"
+                name="GenderID"
+                rules={[
+                  {
+                    required: true,
+                    message: "กรุณาเลือกเพศ !",
+                  },
+                ]}
+              >
+                <Select
+                  placeholder="เลือกเพศ"
+                  style={{ width: "100%" }}
+                  options={genders.map((gender) => ({
+                    value: gender.ID,
+                    label: gender.Name, 
+                  }))}
+                />
+              </Form.Item>
+            </Col>
           </Row>
 
           <Row justify="center">
@@ -194,7 +313,7 @@ function MemberEdit() {
                     htmlType="submit" 
                     style={{ backgroundColor: "rgb(218, 165, 32)" }} 
                     loading={isSubmitting}
-                    disabled={isSubmitting || phoneNumberInvalid} // Disable if submitting or phone is invalid
+                    disabled={isSubmitting || phoneNumberInvalid || nationalIDInvalid} // Disable if submitting or phone is invalid
                   >
                     บันทึก
                   </Button>

@@ -25,9 +25,13 @@ function Employee() {
       dataIndex: "Profile",
       key: "profile",
       width: "15%",
-      render: ( record ) => (
+      render: (text, record, index) => {
+        void text;
+        void index;
+        // void เป็นการอ่านค่าตัวแปร แต่ไม่ต้องการใช้งานช่วยแก้ปัญหา declared but never read
+      return (
         <img src={record.Profile} className="profile" />
-      )
+      )}
     },
     {
       title: "ชื่อ",
@@ -153,7 +157,7 @@ function Employee() {
           rowKey="ID"
           columns={columns}
           dataSource={employees} // Data from the API
-          pagination={{ pageSize: 3 }}
+          pagination={{ pageSize: 4 }}
           style={{ width: "100%", overflowX: "auto" }}
         />
       </div>

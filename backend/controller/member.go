@@ -38,10 +38,17 @@ func CreateMember(c *gin.Context) {
 	}
 
 	// ค้นหา position ด้วย id
-    var position entity.Position
-	db.First(&position, member.PositionID)
-	if position.ID == 0 {
-		c.JSON(http.StatusNotFound, gin.H{"error": "ไม่พบตำแหน่ง"})
+    // var position entity.Position
+	// db.First(&position, member.PositionID)
+	// if position.ID == 0 {
+	// 	c.JSON(http.StatusNotFound, gin.H{"error": "ไม่พบตำแหน่ง"})
+	// 	return
+	// }
+
+	var position entity.Position
+	result := db.Where("name = ?", "ผู้พักอาศัย").First(&position)
+	if result.Error != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "ไม่พบตำแหน่งผู้พักอาศัย"})
 		return
 	}
 
@@ -60,7 +67,7 @@ func CreateMember(c *gin.Context) {
         Employee:   employee,
 		GenderID:   member.GenderID,
 		Gender:     gender,
-		PositionID: member.PositionID,
+		PositionID: position.ID,
         Position:   position,
     }
 
@@ -88,7 +95,7 @@ func GetMemberByID(c *gin.Context) {
 	var user entity.Member
 
 	db := config.DB()
-	results := db.Preload("Employee").First(&user, ID)
+	results := db.Preload("Employee").Preload("Gender").Preload("Position").First(&user, ID)
 	if results.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
 		return

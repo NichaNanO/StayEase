@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Layout, ConfigProvider, MenuProps, Menu, message , Dropdown } from 'antd';
-import { BookOutlined, TeamOutlined, LogoutOutlined, SearchOutlined , UserOutlined} from '@ant-design/icons';
+import { Layout, ConfigProvider, MenuProps, Menu, message, Modal , Dropdown } from 'antd';
+import { BookOutlined, TeamOutlined, ShopOutlined, LogoutOutlined, SearchOutlined , UserOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
 
+import { PositionInterface } from '../../interfaces/Position';
+import { GetPositions } from '../../services/https';
 import { EmployeeInterface } from '../../interfaces/Employee';
 import { GetEmployeeByID } from '../../services/https';
 
@@ -18,9 +20,9 @@ function HeaderComponent() {
   const location = useLocation();
   const [messageApi, contextHolder] = message.useMessage();
 
-  // const [firstName, setFirstName] = useState("");
-  // const [lastName, setLastName] = useState("");
-  // const [positionName, setPositionName] = useState("");
+  const [_firstName, setFirstName] = useState("");
+  const [_lastName, setLastName] = useState("");
+  const [_positionName, setPositionName] = useState("");
   const [profile, setProfile] = useState("");
   const employeeID = localStorage.getItem("employeeID");
 
@@ -29,14 +31,38 @@ function HeaderComponent() {
       const res = await GetEmployeeByID(employeeID || "");
       if (res.status === 200) {
         const employee: EmployeeInterface = res.data;
-        // setFirstName(employee.FirstName || "");
-        // setLastName(employee.LastName || "");
+        setFirstName(employee.FirstName || "");
+        setLastName(employee.LastName || "");
         setProfile(employee.Profile || "");
+        if (employee.PositionID) {
+          getPositionNameById(employee.PositionID); // Fetch position name based on PositionID
+        } else {
+          setPositionName("Unknown Position");
+        }
       } else {
         messageApi.error(res.data.error || "ไม่สามารถดึงข้อมูลได้");
       }
     } catch (error) {
       messageApi.error("เกิดข้อผิดพลาดในการดึงข้อมูล");
+    }
+  };
+
+  const getPositionNameById = async (positionID: number) => {
+    try {
+      const res = await GetPositions(); // Fetch all positions
+      if (res.status === 200) {
+        const positions: PositionInterface[] = res.data;
+        const position = positions.find((pos) => pos.ID === positionID);
+        if (position) {
+          setPositionName(position.Name || "Unknown Position");
+        } else {
+          setPositionName("Unknown Position");
+        }
+      } else {
+        messageApi.error(res.data.error || "ไม่สามารถดึงตำแหน่งได้");
+      }
+    } catch (error) {
+      messageApi.error("เกิดข้อผิดพลาดในการดึงข้อมูลตำแหน่ง");
     }
   };
   
@@ -47,7 +73,7 @@ function HeaderComponent() {
       icon: <TeamOutlined />,
     },
     {
-      label: <Link to="/dashboard">คอร์สของฉัน</Link>, 
+      label: <Link to="/room">คอร์สของฉัน</Link>, 
       key: 'myCourse',
       icon: <BookOutlined />,
     },

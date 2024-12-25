@@ -4,8 +4,10 @@ import "../../App.css";
 import { Breadcrumb, Layout, theme, message } from "antd";
 
 import Bar from "../Header/index"
-// import ITSider from "../Sider/ITSider";
+import BarMember from "../Header/member.tsx"
 import Dashboard from "../Pages/dashboard/dashboard";
+
+import Room from "../Pages/Room/index.tsx"
 
 import Employee from "../Pages/Employee/employee";
 import EmployeeCreate from "../Pages/Employee/create/createEmployee";
@@ -20,8 +22,9 @@ import MemberEdit from "../Pages/Member/edit/editMember"
 const { Content } = Layout;
 
 const FullLayout: React.FC = () => {
-    const [contextHolder] = message.useMessage();
-  
+    const [_messageApi, contextHolder] = message.useMessage();
+    //ใช้ underscore แก้ปัญหา Declared but not use
+    
     const positionID = localStorage.getItem("positionID");
     let role = "";
     if (positionID === "1") {
@@ -34,24 +37,23 @@ const FullLayout: React.FC = () => {
   
     const renderSider = () => {
       if (role === "IT") {
-        return <Bar/>;
-      } else if (role === "Manager") {
-        return <Bar/>;
+        return <Bar />;
+      // } else if (role === "Manager") {
+      //   return <ManagerSider />;
       } else {
-        return <Bar/>;
+        return <BarMember />;
       }
     };
   
     const {
-      token: { },
+      token: { colorBgContainer: _colorBgContainer },
     } = theme.useToken();
   
     return (
       <>
         {contextHolder}
         <Layout style={{ minHeight: "100vh", backgroundColor: "#F5F5F5" }}>
-        {/* <Bar/> */}
-        {renderSider()}
+          {renderSider()}
   
           <Layout style={{ backgroundColor: "#434343", minHeight: "100vh" }}>
             <Content style={{ margin: "0 30px" }}>
@@ -76,6 +78,7 @@ const FullLayout: React.FC = () => {
                     <Route path="/member" element={<Member />} />
                     <Route path="/member/create" element={<MemberCreate />} />
                     <Route path="/member/edit/:id" element={<MemberEdit />} />
+                    <Route path="/room" element={<Room />}></Route>
                 </Routes>
               </div>
             </Content>
