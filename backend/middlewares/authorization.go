@@ -4,7 +4,7 @@ import (
     "net/http"
     "time"
     "strings"
-    "github.com/ThanawitGZS/SE-Project/services"
+    "github.com/sut67/team02/services"
     "github.com/gin-gonic/gin"
 )
 

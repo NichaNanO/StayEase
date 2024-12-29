@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/ThanawitGZS/SE-Project/config"
-	"github.com/ThanawitGZS/SE-Project/entity"
+	"github.com/sut67/team02/config"
+	"github.com/sut67/team02/entity"
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"

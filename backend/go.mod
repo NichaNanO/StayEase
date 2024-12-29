@@ -1,4 +1,4 @@
-module github.com/ThanawitGZS/SE-Project
+module github.com/sut67/team02
 
 go 1.22.5
 

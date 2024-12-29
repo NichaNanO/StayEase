@@ -2,9 +2,9 @@ package main
 
 import (
 	"net/http"
-	"github.com/ThanawitGZS/SE-Project/config"
-	"github.com/ThanawitGZS/SE-Project/controller"
-	"github.com/ThanawitGZS/SE-Project/middlewares"
+	"github.com/sut67/team02/config"
+	"github.com/sut67/team02/controller"
+	"github.com/sut67/team02/middlewares"
 	"github.com/gin-gonic/gin"
 )
 

@@ -1,7 +1,7 @@
 package unit
 
 import (
-	"SE-PARI/entity"
+	"github.com/sut67/team02/entity"
 	"testing"
 	"github.com/asaskevich/govalidator"
 	. "github.com/onsi/gomega"

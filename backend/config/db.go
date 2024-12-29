@@ -2,7 +2,7 @@ package config
 
 import (
 	"fmt"
-	"github.com/ThanawitGZS/SE-Project/entity"
+	"github.com/sut67/team02/entity"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )

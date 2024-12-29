@@ -5,8 +5,8 @@ import (
     // "gorm.io/gorm"
     "net/http"
     "github.com/gin-gonic/gin"
-    "github.com/ThanawitGZS/SE-Project/config"
-    "github.com/ThanawitGZS/SE-Project/entity"
+    "github.com/sut67/team02/config"
+    "github.com/sut67/team02/entity"
 	"golang.org/x/crypto/bcrypt"
 )
 

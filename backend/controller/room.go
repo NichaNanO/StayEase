@@ -3,8 +3,8 @@ package controller
 import (
    "net/http"
    "gorm.io/gorm"
-   "github.com/ThanawitGZS/SE-Project/config"
-   "github.com/ThanawitGZS/SE-Project/entity"
+   "github.com/sut67/team02/config"
+   "github.com/sut67/team02/entity"
    "github.com/gin-gonic/gin"
    "time"
 )
