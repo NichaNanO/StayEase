@@ -1,0 +1,78 @@
+package controller
+
+import (
+	"net/http"
+
+	"github.com/sut67/team02/config"
+    "github.com/sut67/team02/entity"
+
+	"github.com/gin-gonic/gin"
+)
+
+func GetServiceCharge(c *gin.Context) {
+	db := config.DB()
+	var serviceCharge []entity.ServiceCharge
+
+	if err := db.Find(&serviceCharge).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "ไม่สามารถดึงข้อมูลค่าใช้จ่ายเพิ่มเติมได้: " + err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"data": serviceCharge})
+}
+
+func UpdateUsageLog(c *gin.Context) {
+	db := config.DB()
+	var serviceCharge []entity.ServiceCharge
+
+	id := c.Param("RoomID")
+
+	if err := db.First(&serviceCharge, id).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "ServiceCharge not found"})
+		return
+	}
+
+	if err := c.ShouldBindJSON(&serviceCharge); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid input"})
+		return
+	}
+
+	if err := db.Save(&serviceCharge).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update ServiceCharge"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "ServiceCharge updated successfully"})
+}
+
+func CreateServiceCharge(c *gin.Context) {
+	db := config.DB()
+
+	var input struct {
+		RoomID      uint
+		ServiceType string
+		Amount      float64
+		Month       uint
+		Year        uint
+	}
+
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "ข้อมูลที่ส่งมาไม่ถูกต้อง: " + err.Error()})
+		return
+	}
+
+	servicecharge := entity.ServiceCharge{
+		RoomID:      input.RoomID,
+		ServiceType: input.ServiceType,
+		Amount:      input.Amount,
+		Month:       input.Month,
+		Year:        input.Year,
+	}
+
+	if err := db.Create(&servicecharge).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "ไม่สามารถบันทึกข้อมูลได้"})
+		return
+	}
+
+	c.JSON(http.StatusCreated, gin.H{"message": "สร้างการใช้สำเร็จ", "data": servicecharge})
+}
