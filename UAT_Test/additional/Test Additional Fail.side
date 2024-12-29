@@ -1,0 +1,200 @@
+{
+  "id": "45061e60-e953-4279-b38f-2469222f00bc",
+  "version": "2.0",
+  "name": "AdditionalTest",
+  "url": "http://localhost:5173",
+  "tests": [{
+    "id": "7e37c235-c4c2-4ac8-b407-c1cc94045a17",
+    "name": "TestIncorrect",
+    "commands": [{
+      "id": "318baf3f-d699-4faf-86a4-74fbf2febcc2",
+      "comment": "",
+      "command": "open",
+      "target": "/additional",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "7b485a84-c89a-4e58-8614-c42223e1fb3e",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "697x720",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8e1795f4-c264-434a-a24c-93827900ca3d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-input-number-focused .ant-input-number-input",
+      "targets": [
+        ["css=.ant-input-number-focused .ant-input-number-input", "css:finder"],
+        ["xpath=//input[@value='0']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[2]/div/div/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "0eeea78a-32c4-4a78-929d-0634df8377f1",
+      "comment": "",
+      "command": "type",
+      "target": "css=.ant-input-number-focused .ant-input-number-input",
+      "targets": [
+        ["css=.ant-input-number-focused .ant-input-number-input", "css:finder"],
+        ["xpath=//input[@value='02']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[2]/div/div/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "02"
+    }, {
+      "id": "221a0f81-26bc-4029-8c17-34795561f91b",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-input-number-focused .ant-input-number-input",
+      "targets": [
+        ["css=.ant-input-number-focused .ant-input-number-input", "css:finder"],
+        ["xpath=//input[@value='0']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[3]/div/div/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div/div/div[2]/div/div/div/div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "97a371ca-c2e8-4797-9ad4-0088846bf1bf",
+      "comment": "",
+      "command": "type",
+      "target": "css=.ant-input-number-focused .ant-input-number-input",
+      "targets": [
+        ["css=.ant-input-number-focused .ant-input-number-input", "css:finder"],
+        ["xpath=//input[@value='02']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[3]/div/div/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div/div/div[2]/div/div/div/div[2]/input", "xpath:position"]
+      ],
+      "value": "02"
+    }, {
+      "id": "26f93e7b-61f7-43e8-a07a-c88988403f19",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-checkbox-wrapper > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-checkbox-wrapper > span:nth-child(2)", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[4]/div/div[2]/div/div/div/div/label/span[2]", "xpath:idRelative"],
+        ["xpath=//label/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'อื่นๆ')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "dcb298a0-1ece-4b7a-a9be-f06ddc628364",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-input",
+      "targets": [
+        ["css=.ant-input", "css:finder"],
+        ["xpath=(//input[@value=''])[3]", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[5]/div/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "0ec6f70e-4fea-440a-b29d-12b7b0ee5e0b",
+      "comment": "",
+      "command": "type",
+      "target": "css=.ant-input",
+      "targets": [
+        ["css=.ant-input", "css:finder"],
+        ["xpath=(//input[@value='2'])[3]", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[5]/div/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "2"
+    }, {
+      "id": "def6b3c3-e82e-493c-b38f-fd3f1f813f6e",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-input-number-focused .ant-input-number-input",
+      "targets": [
+        ["css=.ant-input-number-focused .ant-input-number-input", "css:finder"],
+        ["xpath=//input[@value='0']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[5]/div[2]/div/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div[2]/div/div/div[2]/div/div/div/div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f421814f-5b66-4e7c-8473-9d5cc65807c7",
+      "comment": "",
+      "command": "type",
+      "target": "css=.ant-input-number-focused .ant-input-number-input",
+      "targets": [
+        ["css=.ant-input-number-focused .ant-input-number-input", "css:finder"],
+        ["xpath=//input[@value='02']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[5]/div[2]/div/div/div[2]/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div[2]/div/div/div[2]/div/div/div/div[2]/input", "xpath:position"]
+      ],
+      "value": "02"
+    }, {
+      "id": "31d41b4f-3a5f-4028-aae5-09d53c50871c",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary > span",
+      "targets": [
+        ["css=.ant-btn-primary > span", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[7]/button/span", "xpath:idRelative"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'บันทึก')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "29972648-94c7-4e3c-9b8a-4973c51a53b6",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.ant-btn-primary > span",
+      "targets": [
+        ["css=.ant-btn-primary > span", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[7]/button/span", "xpath:idRelative"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'บันทึก')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "f14b8aac-8539-443b-a7a1-d5c7b12f74b5",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.ant-btn-primary > span",
+      "targets": [
+        ["css=.ant-btn-primary > span", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/div/form/div[7]/button/span", "xpath:idRelative"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'บันทึก')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "039d9352-96d6-4711-91fa-8f1a0f34550f",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-message-notice-content",
+      "targets": [
+        ["css=.ant-message-notice-content", "css:finder"],
+        ["xpath=//body/div[2]/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "4604d431-418a-4ec2-ac8f-79960f42ca2a",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//body/div[2]/div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'ไม่สามารถบันทึกข้อมูลได้: โปรดเลือกเดือนและหมายเลขห้องพัก')]", "xpath:innerText"]
+      ],
+      "value": "ไม่สามารถบันทึกข้อมูลได้: โปรดเลือกเดือนและหมายเลขห้องพัก"
+    }]
+  }],
+  "suites": [{
+    "id": "0548952e-2d84-4326-9977-60be3ff7cb9f",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["7e37c235-c4c2-4ac8-b407-c1cc94045a17"]
+  }],
+  "urls": ["http://localhost:5173/"],
+  "plugins": []
+}

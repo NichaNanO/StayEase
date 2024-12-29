@@ -1,0 +1,194 @@
+{
+  "id": "25072cf9-b205-449a-80d6-48c18acaba36",
+  "version": "2.0",
+  "name": "Test Usage",
+  "url": "http://localhost:5173",
+  "tests": [{
+    "id": "54e4ceb1-5be4-4522-937e-123afab79c10",
+    "name": "TestCorrect",
+    "commands": [{
+      "id": "56042cea-07f8-47bd-adcb-24ea9b8f2830",
+      "comment": "",
+      "command": "open",
+      "target": "/usage",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8f1e615b-eed6-4847-a9d3-f1ded56fb6e9",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "697x720",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "75781a8e-b660-407b-abb1-2a0dd267f88d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-focused .ant-select-selection-search",
+      "targets": [
+        ["css=.ant-select-focused .ant-select-selection-search", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/div/div/div/div/span/span", "xpath:idRelative"],
+        ["xpath=//span/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b40c2255-18d5-4208-8f32-d9cb0bef819a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[2]/div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "9e0a5f46-c27e-49e5-b66b-91c8a8de87a5",
+      "comment": "",
+      "command": "click",
+      "target": "id=rc_select_3",
+      "targets": [
+        ["id=rc_select_3", "id"],
+        ["css=#rc_select_3", "css:finder"],
+        ["xpath=//input[@id='rc_select_3']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div/div/div[2]/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "e19c3c9a-343f-4f54-8158-886e97a46060",
+      "comment": "",
+      "command": "click",
+      "target": "css=div:nth-child(5) .ant-select-item:nth-child(1) > .ant-select-item-option-content",
+      "targets": [
+        ["css=div:nth-child(5) .ant-select-item:nth-child(1) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[3]/div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b5e4da26-782d-495b-b0f2-3b1c0756a80d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-picker-input > input",
+      "targets": [
+        ["css=.ant-picker-input > input", "css:finder"],
+        ["xpath=(//input[@value=''])[3]", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div/div/div[3]/div/input", "xpath:idRelative"],
+        ["xpath=//div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "21ef3acd-09f9-481c-bf1c-cd827730b58b",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.ant-picker-year-btn",
+      "targets": [
+        ["css=.ant-picker-year-btn", "css:finder"],
+        ["xpath=(//button[@type='button'])[6]", "xpath:attributes"],
+        ["xpath=//div[4]/div/div/div/div/div/div/div/div/button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'2024')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e4c4a899-66e9-4dfa-baeb-764019ff3178",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-picker-cell-hover",
+      "targets": [
+        ["css=.ant-picker-cell-hover", "css:finder"],
+        ["xpath=//div[2]/table/tbody/tr/td[4]", "xpath:position"],
+        ["xpath=//td[contains(.,'4')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "dfaace54-2bbc-4218-9492-7b522b21d3a7",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-table-cell-row-hover:nth-child(3)",
+      "targets": [
+        ["css=.ant-table-cell-row-hover:nth-child(3)", "css:finder"],
+        ["xpath=//div[@id='rc-tabs-1-panel-1']/div/div/div/div/div/div/table/tbody/tr/td[3]", "xpath:idRelative"],
+        ["xpath=//td[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f06592c6-7c92-43ff-ac54-022987e08598",
+      "comment": "",
+      "command": "type",
+      "target": "css=.ant-table-row:nth-child(1) .ant-input",
+      "targets": [
+        ["css=.ant-table-row:nth-child(1) .ant-input", "css:finder"],
+        ["xpath=//input[@value='0']", "xpath:attributes"],
+        ["xpath=//div[@id='rc-tabs-1-panel-1']/div/div/div/div/div/div/table/tbody/tr/td[3]/input", "xpath:idRelative"],
+        ["xpath=//td[3]/input", "xpath:position"]
+      ],
+      "value": "30000000"
+    }, {
+      "id": "b9009458-f898-4acc-bb99-f0666a72c8d1",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn > span",
+      "targets": [
+        ["css=.ant-btn > span", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/div/div[3]/button/span", "xpath:idRelative"],
+        ["xpath=//div[3]/button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'บันทึกข้อมูล')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "8431c93b-17e9-4de0-91b6-338aee54656a",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.ant-btn > span",
+      "targets": [
+        ["css=.ant-btn > span", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/div/div[3]/button/span", "xpath:idRelative"],
+        ["xpath=//div[3]/button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'บันทึกข้อมูล')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "94af0b6f-c0b9-49f8-9b88-e035286a4ca9",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.ant-btn > span",
+      "targets": [
+        ["css=.ant-btn > span", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/div/div[3]/button/span", "xpath:idRelative"],
+        ["xpath=//div[3]/button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'บันทึกข้อมูล')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "efbcb4c2-6d63-49e6-8d26-bc58e182467a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-message-notice-content",
+      "targets": [
+        ["css=.ant-message-notice-content", "css:finder"],
+        ["xpath=//div[5]/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "23924e7e-db2e-4a00-8935-33a7358a4813",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div[5]/div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'บันทึกข้อมูลสำเร็จ')]", "xpath:innerText"]
+      ],
+      "value": "บันทึกข้อมูลสำเร็จ"
+    }]
+  }],
+  "suites": [{
+    "id": "c0f4fac5-4b42-4602-a330-4168f372ebe7",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["54e4ceb1-5be4-4522-937e-123afab79c10"]
+  }],
+  "urls": ["http://localhost:5173/"],
+  "plugins": []
+}

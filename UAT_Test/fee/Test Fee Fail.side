@@ -1,0 +1,150 @@
+{
+  "id": "c82d8c4b-0ea7-4472-ac6b-7b0310589e5e",
+  "version": "2.0",
+  "name": "Test Fee",
+  "url": "http://localhost:5173",
+  "tests": [{
+    "id": "1c58fbb2-3822-4c39-a2f6-56c65a3ca645",
+    "name": "TestFeeFail",
+    "commands": [{
+      "id": "0c36796f-c59b-4de1-b1d6-6d4c37149030",
+      "comment": "",
+      "command": "open",
+      "target": "/fee",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "e3911549-6df4-425a-8879-24c48debd15b",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "697x720",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "95d2ee5c-ac6e-4667-98fc-d8bbdc4ea408",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary",
+      "targets": [
+        ["css=.ant-btn-primary", "css:finder"],
+        ["xpath=//button[@type='button']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/div[2]/div/div/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'เพิ่มประเภทค่าบริการใหม่')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "95b12542-5277-43bc-b4d1-3c82abba30f0",
+      "comment": "",
+      "command": "click",
+      "target": "id=FeeRate",
+      "targets": [
+        ["id=FeeRate", "id"],
+        ["css=#FeeRate", "css:finder"],
+        ["xpath=//input[@id='FeeRate']", "xpath:attributes"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "108c19e0-5111-40a1-a481-05ee52a56b3f",
+      "comment": "",
+      "command": "click",
+      "target": "id=FeeType",
+      "targets": [
+        ["id=FeeType", "id"],
+        ["css=#FeeType", "css:finder"],
+        ["xpath=//input[@id='FeeType']", "xpath:attributes"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7cf2982f-4a8d-44e1-baa7-c5bea7036ebd",
+      "comment": "",
+      "command": "type",
+      "target": "id=FeeType",
+      "targets": [
+        ["id=FeeType", "id"],
+        ["css=#FeeType", "css:finder"],
+        ["xpath=//input[@id='FeeType']", "xpath:attributes"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Watuu"
+    }, {
+      "id": "357bcec0-2f0b-4049-83ba-186d11a3c158",
+      "comment": "",
+      "command": "type",
+      "target": "id=FeeRate",
+      "targets": [
+        ["id=FeeRate", "id"],
+        ["css=#FeeRate", "css:finder"],
+        ["xpath=//input[@id='FeeRate']", "xpath:attributes"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "7"
+    }, {
+      "id": "edf25c3e-78e4-4e03-b749-eaa00da7d72e",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn:nth-child(2) > span",
+      "targets": [
+        ["css=.ant-btn:nth-child(2) > span", "css:finder"],
+        ["xpath=//button[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'OK')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "9025ba82-24bc-4f41-82a2-05f24d411040",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.ant-btn:nth-child(2) > span",
+      "targets": [
+        ["css=.ant-btn:nth-child(2) > span", "css:finder"],
+        ["xpath=//button[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'OK')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "d6062479-be4f-4240-830d-9e15d93ff255",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.ant-btn:nth-child(2) > span",
+      "targets": [
+        ["css=.ant-btn:nth-child(2) > span", "css:finder"],
+        ["xpath=//button[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'OK')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "72d26684-b3d5-49b7-a8ab-d920261e2cdf",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-message-notice-content",
+      "targets": [
+        ["css=.ant-message-notice-content", "css:finder"],
+        ["xpath=//body/div[3]/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "eac04ba6-148c-46d9-a38c-763e58ed1639",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div[3]/div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'ไม่สามารถบันทึกข้อมูลได้')]", "xpath:innerText"]
+      ],
+      "value": "ไม่สามารถบันทึกข้อมูลได้"
+    }]
+  }],
+  "suites": [{
+    "id": "3f809b2e-e52d-4ec0-a96e-b5091eb39853",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["1c58fbb2-3822-4c39-a2f6-56c65a3ca645"]
+  }],
+  "urls": ["http://localhost:5173/"],
+  "plugins": []
+}
