@@ -5,15 +5,40 @@ import (
 	"testing"
 	"github.com/asaskevich/govalidator"
 	. "github.com/onsi/gomega"
+	"time"
 )
 
 func TestMonthYearUsage(t *testing.T) {
 
 	g := NewGomegaWithT(t)
 
+	employee := entity.Employee{
+		FirstName:"Thanawit",
+		LastName:"Yanangam",
+		PhoneNumber:"0123456789",		
+		NationalId:"1234567890123",
+		Email:"Thanawit@stayease.com",
+		Password:"12345",
+		Profile:"longtext",
+		GenderID:uint(1),
+		PositionID:uint(1),
+	}
+
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
+
 	t.Run(`Month is required`, func(t *testing.T) {
 		usage := entity.Usage{
 			RoomID: 1,
+			Room: room,
 			Month: 0, 
 			Year: 2024,
 		}
@@ -28,6 +53,7 @@ func TestMonthYearUsage(t *testing.T) {
 	t.Run(`Month is out of range`, func(t *testing.T) {
 		usage := entity.Usage{
 			RoomID: 1,
+			Room: room,
 			Month: 13, // ค่าที่อยู่นอกช่วง 1-12
 			Year: 2024,
 		}
@@ -42,6 +68,7 @@ func TestMonthYearUsage(t *testing.T) {
 	t.Run(`Month is valid`, func(t *testing.T) {
 		usage := entity.Usage{
 			RoomID: 1,
+			Room: room,
 			Month: 12,  // ค่าที่ถูกต้อง
 			Year: 2024,
 		}
@@ -55,6 +82,7 @@ func TestMonthYearUsage(t *testing.T) {
 	t.Run(`Year is required`, func(t *testing.T) {
 		usage := entity.Usage{
 			RoomID: 1,
+			Room: room,
 			Month: 5,
 			Year: 0, // ใช้ 0 เพื่อทดสอบว่าเป็นค่าที่ไม่ได้กำหนด
 		}
@@ -69,6 +97,7 @@ func TestMonthYearUsage(t *testing.T) {
 	t.Run(`Year is out of range`, func(t *testing.T) {
 		usage := entity.Usage{
 			RoomID: 1,
+			Room: room,
 			Month: 5,
 			Year: 999, // ค่าที่ไม่ใช่ตัวเลข 4 หลัก
 		}
@@ -83,6 +112,7 @@ func TestMonthYearUsage(t *testing.T) {
 	t.Run(`Year is valid`, func(t *testing.T) {
 		usage := entity.Usage{
 			RoomID: 1,
+			Room: room,
 			Month: 12,
 			Year: 2024, // ค่าที่ถูกต้อง
 		}
@@ -97,10 +127,34 @@ func TestMonthYearUsage(t *testing.T) {
 func TestRoomIDUsage(t *testing.T) {
 
 	g := NewGomegaWithT(t)
+	
+	employee := entity.Employee{
+		FirstName:"Thanawit",
+		LastName:"Yanangam",
+		PhoneNumber:"0123456789",		
+		NationalId:"1234567890123",
+		Email:"Thanawit@stayease.com",
+		Password:"12345",
+		Profile:"longtext",
+		GenderID:uint(1),
+		PositionID:uint(1),
+	}
+
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
 
 	t.Run(`RoomID is required`, func(t *testing.T) {
 		usage := entity.Usage{
 			RoomID: 0,
+			Room: room,
 			Month: 12,
 			Year: 2024, // ค่าที่ถูกต้อง
 		}
@@ -116,6 +170,7 @@ func TestRoomIDUsage(t *testing.T) {
 	t.Run(`RoomID is valid`, func(t *testing.T) {
 		usage := entity.Usage{
 			RoomID: 1,
+			Room: room,
 			Month: 12,
 			Year: 2024, 
 		}

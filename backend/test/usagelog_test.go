@@ -13,9 +13,33 @@ func TestRoomIDUsageLog(t *testing.T) {
 
 	g := NewGomegaWithT(t)
 
+	employee := entity.Employee{
+		FirstName:"Thanawit",
+		LastName:"Yanangam",
+		PhoneNumber:"0123456789",		
+		NationalId:"1234567890123",
+		Email:"Thanawit@stayease.com",
+		Password:"12345",
+		Profile:"longtext",
+		GenderID:uint(1),
+		PositionID:uint(1),
+	}
+
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
+
 	t.Run(`RoomID is required`, func(t *testing.T) {
 		usagelog := entity.UsageLog{
 			RoomID:          0,
+			Room: room,
 			WaterUnit:       45,
 			ElectricityUnit: 5,
 			DateRecord:      time.Now(),
@@ -31,6 +55,7 @@ func TestRoomIDUsageLog(t *testing.T) {
 	t.Run(`RoomID is valid`, func(t *testing.T) {
 		usagelog := entity.UsageLog{
 			RoomID:          1,
+			Room: room,
 			WaterUnit:       45,
 			ElectricityUnit: 5,
 			DateRecord:      time.Now(),
@@ -46,9 +71,33 @@ func TestRoomIDUsageLog(t *testing.T) {
 func TestDateRecord(t *testing.T) {
 	g := NewGomegaWithT(t)
 
+	employee := entity.Employee{
+		FirstName:"Thanawit",
+		LastName:"Yanangam",
+		PhoneNumber:"0123456789",		
+		NationalId:"1234567890123",
+		Email:"Thanawit@stayease.com",
+		Password:"12345",
+		Profile:"longtext",
+		GenderID:uint(1),
+		PositionID:uint(1),
+	}
+
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
+
 	t.Run("DateRecord is required", func(t *testing.T) {
 		usage := entity.UsageLog{
 			RoomID:          1,
+			Room: room,
 			WaterUnit:       45,
 			ElectricityUnit: 5,
 			DateRecord:      time.Time{},
@@ -64,6 +113,7 @@ func TestDateRecord(t *testing.T) {
 	t.Run("DateRecord is valid", func(t *testing.T) {
 		usage := entity.UsageLog{
 			RoomID:          1,
+			Room: room,
 			WaterUnit:       45,
 			ElectricityUnit: 5,
 			DateRecord:      time.Now(),

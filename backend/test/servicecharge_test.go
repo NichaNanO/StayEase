@@ -5,15 +5,40 @@ import (
 	"testing"
 	"github.com/asaskevich/govalidator"
 	. "github.com/onsi/gomega"
+	"time"
 )
 
 func TestMonthYearServiceCharge(t *testing.T) {
 
 	g := NewGomegaWithT(t)
 
+	employee := entity.Employee{
+		FirstName:"Thanawit",
+		LastName:"Yanangam",
+		PhoneNumber:"0123456789",		
+		NationalId:"1234567890123",
+		Email:"Thanawit@stayease.com",
+		Password:"12345",
+		Profile:"longtext",
+		GenderID:uint(1),
+		PositionID:uint(1),
+	}
+
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
+
 	t.Run(`Month is required`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 1,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 500.6,
 			Month: 0, 
@@ -30,6 +55,7 @@ func TestMonthYearServiceCharge(t *testing.T) {
 	t.Run(`Month is out of range`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 1,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 500.6,
 			Month: 13, // ค่าที่อยู่นอกช่วง 1-12
@@ -46,6 +72,7 @@ func TestMonthYearServiceCharge(t *testing.T) {
 	t.Run(`Month is valid`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 1,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 500.6,
 			Month: 5,  // ค่าที่ถูกต้อง
@@ -61,6 +88,7 @@ func TestMonthYearServiceCharge(t *testing.T) {
 	t.Run(`Year is required`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 1,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 500.6,
 			Month: 5,
@@ -77,6 +105,7 @@ func TestMonthYearServiceCharge(t *testing.T) {
 	t.Run(`Year is out of range`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 1,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 500.6,
 			Month: 5,
@@ -93,6 +122,7 @@ func TestMonthYearServiceCharge(t *testing.T) {
 	t.Run(`Year is valid`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 1,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 500.6,
 			Month: 5,
@@ -110,10 +140,34 @@ func TestRoomIDServiceCharge(t *testing.T) {
 
 	g := NewGomegaWithT(t)
 
+	employee := entity.Employee{
+		FirstName:"Thanawit",
+		LastName:"Yanangam",
+		PhoneNumber:"0123456789",		
+		NationalId:"1234567890123",
+		Email:"Thanawit@stayease.com",
+		Password:"12345",
+		Profile:"longtext",
+		GenderID:uint(1),
+		PositionID:uint(1),
+	}
+
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
+
 
 	t.Run(`RoomID is required`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 0,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 500.6,
 			Month: 5,
@@ -129,6 +183,7 @@ func TestRoomIDServiceCharge(t *testing.T) {
 	t.Run(`RoomID is valid`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 1,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 500.6,
 			Month: 5,
@@ -147,10 +202,33 @@ func TestServiceType(t *testing.T) {
 
 	g := NewGomegaWithT(t)
 
+	employee := entity.Employee{
+		FirstName:"Thanawit",
+		LastName:"Yanangam",
+		PhoneNumber:"0123456789",		
+		NationalId:"1234567890123",
+		Email:"Thanawit@stayease.com",
+		Password:"12345",
+		Profile:"longtext",
+		GenderID:uint(1),
+		PositionID:uint(1),
+	}
+
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
 
 	t.Run(`ServiceType is required`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 0,
+			Room: room,
 			ServiceType: "",
 			Amount: 500.6,
 			Month: 5,
@@ -166,6 +244,7 @@ func TestServiceType(t *testing.T) {
 	t.Run(`ServiceType is valid`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 1,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 500.6,
 			Month: 5,
@@ -184,10 +263,33 @@ func TestAmount(t *testing.T) {
 
 	g := NewGomegaWithT(t)
 
+	employee := entity.Employee{
+		FirstName:"Thanawit",
+		LastName:"Yanangam",
+		PhoneNumber:"0123456789",		
+		NationalId:"1234567890123",
+		Email:"Thanawit@stayease.com",
+		Password:"12345",
+		Profile:"longtext",
+		GenderID:uint(1),
+		PositionID:uint(1),
+	}
+
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
 
 	t.Run(`Amount is required`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 0,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 0.0,
 			Month: 5,
@@ -203,6 +305,7 @@ func TestAmount(t *testing.T) {
 	t.Run(`Amount is valid`, func(t *testing.T) {
 		service := entity.ServiceCharge{
 			RoomID: 1,
+			Room: room,
 			ServiceType: "Co-Space",
 			Amount: 500.6,
 			Month: 5,
