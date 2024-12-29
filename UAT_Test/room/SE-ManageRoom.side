@@ -1,0 +1,208 @@
+{
+  "id": "8d91b0cb-6904-487b-914f-01f17a5f0885",
+  "version": "2.0",
+  "name": "SE-ManageRoom",
+  "url": "http://localhost:5173/room",
+  "tests": [{
+    "id": "101d6d01-95e3-4953-ae05-03c51f225dca",
+    "name": "CreateRoom_Success",
+    "commands": [{
+      "id": "e2e743b2-6822-4467-8bed-4d32fbc9e628",
+      "comment": "",
+      "command": "open",
+      "target": "http://localhost:5173/room",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "996948df-d763-4d85-946e-8de15d449e77",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-space-item span",
+      "targets": [
+        ["css=.ant-space-item span", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div/div[2]/div/div/button/span", "xpath:idRelative"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'ลงทะเบียน')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "aa6f473c-e280-4b85-874f-88147d22c07b",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomRoomname",
+      "targets": [
+        ["id=randomRoomname", "id"],
+        ["css=#randomRoomname", "css:finder"],
+        ["xpath=//input[@id='randomRoomname']", "xpath:attributes"],
+        ["xpath=//form[@id='register']/div/div/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "c"
+    }, {
+      "id": "da7d86e3-4bee-4d42-a402-bfcb7c6fe530",
+      "comment": "",
+      "command": "type",
+      "target": "id=roomRentInput",
+      "targets": [
+        ["id=roomRentInput", "id"],
+        ["css=#roomRentInput", "css:finder"],
+        ["xpath=//input[@id='roomRentInput']", "xpath:attributes"],
+        ["xpath=//form[@id='register']/div/div[2]/div/div/div[2]/div/div/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/input", "xpath:position"]
+      ],
+      "value": "123"
+    }, {
+      "id": "85be0914-8ed4-4716-be81-53e1666b80db",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomRoomlimit",
+      "targets": [
+        ["id=randomRoomlimit", "id"],
+        ["css=#randomRoomlimit", "css:finder"],
+        ["xpath=//input[@id='randomRoomlimit']", "xpath:attributes"],
+        ["xpath=//form[@id='register']/div/div[3]/div/div/div[2]/div/div/div/div/div/div[2]/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div/div[2]/div/div/div/div/div/div[2]/input", "xpath:position"]
+      ],
+      "value": "1"
+    }, {
+      "id": "31ffb759-8e77-4779-869b-1bbd54f72475",
+      "comment": "",
+      "command": "click",
+      "target": "id=register_RoomTypeID",
+      "targets": [
+        ["id=register_RoomTypeID", "id"],
+        ["css=#register_RoomTypeID", "css:finder"],
+        ["xpath=//input[@id='register_RoomTypeID']", "xpath:attributes"],
+        ["xpath=//form[@id='register']/div/div[4]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "8bd8bf97-4ba5-45cf-bf53-eb5340cff6c6",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "40778512-9a5b-464d-a4ab-11145e9a36dc",
+      "comment": "",
+      "command": "click",
+      "target": "id=register_PetAllowID",
+      "targets": [
+        ["id=register_PetAllowID", "id"],
+        ["css=#register_PetAllowID", "css:finder"],
+        ["xpath=//input[@id='register_PetAllowID']", "xpath:attributes"],
+        ["xpath=//form[@id='register']/div/div[5]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "5fa85ea2-4b74-45dd-bd14-2e8b5f137fcf",
+      "comment": "",
+      "command": "click",
+      "target": "css=div:nth-child(5) .ant-select-item:nth-child(1) > .ant-select-item-option-content",
+      "targets": [
+        ["css=div:nth-child(5) .ant-select-item:nth-child(1) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ae762c32-8da5-414a-8eb4-fa12309d6f18",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-col > .ant-btn > span",
+      "targets": [
+        ["css=.ant-col > .ant-btn > span", "css:finder"],
+        ["xpath=//form[@id='register']/div[2]/div/div/div/div/div/div/button/span", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div/div/div/div/button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'ยืนยัน')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "090f693a-18c5-427b-bdf7-b19fa82e8f48",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.ant-btn-loading",
+      "targets": [
+        ["css=.ant-btn-loading", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='register']/div[2]/div/div/div/div/div/div/button", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div/div/div/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'ยืนยัน')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "8e2a8e9f-627b-49cc-9a2a-0f1795f1e8bb",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div[4]/div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'สร้างห้องพักสำเร็จ')]", "xpath:innerText"]
+      ],
+      "value": "สร้างห้องพักสำเร็จ"
+    }]
+  }, {
+    "id": "f1446894-2fd5-4a87-9274-88ee1f3d43ae",
+    "name": "CreateRoom_Fail",
+    "commands": [{
+      "id": "4198dd16-3c8f-4d9f-be3d-602785424ff2",
+      "comment": "",
+      "command": "open",
+      "target": "http://localhost:5173/room",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "dfa5d3c9-6af4-4f70-b131-72693251641b",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-space-item span",
+      "targets": [
+        ["css=.ant-space-item span", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div/div[2]/div/div/button/span", "xpath:idRelative"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'ลงทะเบียน')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "c17ac78c-4c9b-4f33-a681-334d5bde84f3",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomRoomname",
+      "targets": [
+        ["id=randomRoomname", "id"],
+        ["css=#randomRoomname", "css:finder"],
+        ["xpath=//input[@id='randomRoomname']", "xpath:attributes"],
+        ["xpath=//form[@id='register']/div/div/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "c"
+    }, {
+      "id": "0ef6a20f-06a4-4a8d-8537-0bd284d1a096",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div[3]/div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'ชื่อห้องนี้มีอยู่แล้ว')]", "xpath:innerText"]
+      ],
+      "value": "ชื่อห้องนี้มีอยู่แล้ว"
+    }]
+  }],
+  "suites": [{
+    "id": "a4136db6-0081-4ffa-9352-a4f737f7b2c2",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["101d6d01-95e3-4953-ae05-03c51f225dca"]
+  }],
+  "urls": ["http://localhost:5173/room"],
+  "plugins": []
+}

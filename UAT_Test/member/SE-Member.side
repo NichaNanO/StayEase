@@ -1,0 +1,398 @@
+{
+  "id": "8d91b0cb-6904-487b-914f-01f17a5f0885",
+  "version": "2.0",
+  "name": "SE-Member",
+  "url": "http://localhost:5173/room",
+  "tests": [{
+    "id": "a4eb8aaf-735d-48e8-af97-06556108c69a",
+    "name": "CreateMember_Success",
+    "commands": [{
+      "id": "430feb71-a139-445a-8ae7-30c32fe5cc04",
+      "comment": "",
+      "command": "open",
+      "target": "http://localhost:5173/member/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "6e8f3d2d-e261-4733-b06c-e8f3eff80182",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomFirstName",
+      "targets": [
+        ["id=randomFirstName", "id"],
+        ["css=#randomFirstName", "css:finder"],
+        ["xpath=//input[@id='randomFirstName']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div/input", "xpath:position"]
+      ],
+      "value": "b"
+    }, {
+      "id": "28ade69c-c64c-4f1d-8326-2b7d852a8269",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomLastName",
+      "targets": [
+        ["id=randomLastName", "id"],
+        ["css=#randomLastName", "css:finder"],
+        ["xpath=//input[@id='randomLastName']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[3]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "b"
+    }, {
+      "id": "8eee0c7f-cd22-4497-afef-d0e72a036f69",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomPhoneNumber",
+      "targets": [
+        ["id=randomPhoneNumber", "id"],
+        ["css=#randomPhoneNumber", "css:finder"],
+        ["xpath=//input[@id='randomPhoneNumber']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[4]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "0909099993"
+    }, {
+      "id": "6f4773fb-9afa-4466-9adf-fd69410db61d",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomNationalID",
+      "targets": [
+        ["id=randomNationalID", "id"],
+        ["css=#randomNationalID", "css:finder"],
+        ["xpath=//input[@id='randomNationalID']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[5]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "1221211111113"
+    }, {
+      "id": "936621e0-1917-4ea5-8db7-bee5e49a9c69",
+      "comment": "",
+      "command": "type",
+      "target": "id=basic_Email",
+      "targets": [
+        ["id=basic_Email", "id"],
+        ["css=#basic_Email", "css:finder"],
+        ["xpath=//input[@id='basic_Email']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[6]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[6]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "cb@stayease.com"
+    }, {
+      "id": "1ab27f78-9c61-44ad-8533-861c469f5749",
+      "comment": "",
+      "command": "type",
+      "target": "id=basic_Password",
+      "targets": [
+        ["id=basic_Password", "id"],
+        ["css=#basic_Password", "css:finder"],
+        ["xpath=//input[@id='basic_Password']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[7]/div/div/div[2]/div/div/span/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/span/input", "xpath:position"]
+      ],
+      "value": "123456"
+    }, {
+      "id": "771cc38e-5a89-4f4a-8ca7-5638c8835bac",
+      "comment": "",
+      "command": "click",
+      "target": "id=basic_GenderID",
+      "targets": [
+        ["id=basic_GenderID", "id"],
+        ["css=#basic_GenderID", "css:finder"],
+        ["xpath=//input[@id='basic_GenderID']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[8]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "5af392bb-be95-4d4c-8c57-6f78dc500e21",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-select-item-option-active > .ant-select-item-option-content",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "809de3c2-20e3-40f6-a320-800da5c39e6b",
+      "comment": "",
+      "command": "type",
+      "target": "name=file",
+      "targets": [
+        ["id=basic_Password", "id"],
+        ["css=#basic_Password", "css:finder"],
+        ["xpath=//input[@id='basic_Password']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[7]/div/div/div[2]/div/div/span/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/span/input", "xpath:position"]
+      ],
+      "value": "D:\\GitHub\\SE-Project\\frontend\\src\\assets\\logo.png"
+    }, {
+      "id": "dd88a55e-ad82-4b9d-bb91-979d2f284610",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn:nth-child(2) > span",
+      "targets": [
+        ["css=.ant-btn:nth-child(2) > span", "css:finder"],
+        ["xpath=//button[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'OK')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "4e492b18-d731-4723-8dfe-f888e6b439cd",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary",
+      "targets": [
+        ["css=.ant-btn-primary", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div/div/div/div/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'ยืนยัน')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e2b96256-3f23-4948-8ed1-d6bab1167223",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.ant-btn-primary",
+      "targets": [
+        ["css=.ant-btn-primary", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div/div/div/div/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'ยืนยัน')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "c59340b9-f1d5-47e1-a2c8-06366eca1b29",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.ant-btn-primary",
+      "targets": [
+        ["css=.ant-btn-primary", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div/div/div/div/div[2]/button", "xpath:idRelative"],
+        ["xpath=//div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'ยืนยัน')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "9b9e3fd6-fac5-43b6-98b7-ec666fe513bf",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary > span",
+      "targets": [
+        ["css=.ant-btn-primary > span", "css:finder"],
+        ["xpath=//form[@id='basic']/div[2]/div/div/div/div/div/div/div/div[2]/button/span", "xpath:idRelative"],
+        ["xpath=//div[2]/button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'ยืนยัน')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5a502b2e-e9a5-4fce-8ed3-83b6aff6cf42",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div/div/div/div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'สมัครสมาชิกสำเร็จ')]", "xpath:innerText"]
+      ],
+      "value": "สมัครสมาชิกสำเร็จ"
+    }]
+  }, {
+    "id": "57f05b82-130f-4309-a744-b1783c56e4dd",
+    "name": "CreateMember_Fail - Phone",
+    "commands": [{
+      "id": "7ef391a0-af21-4f3f-a8e6-8d8c9257b926",
+      "comment": "",
+      "command": "open",
+      "target": "http://localhost:5173/member/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "00abc900-87d3-4c3b-9169-f2661bf10e65",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomFirstName",
+      "targets": [
+        ["id=randomFirstName", "id"],
+        ["css=#randomFirstName", "css:finder"],
+        ["xpath=//input[@id='randomFirstName']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div/input", "xpath:position"]
+      ],
+      "value": "b"
+    }, {
+      "id": "125f16fe-a146-4bc6-9b2c-f704599b2163",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomLastName",
+      "targets": [
+        ["id=randomLastName", "id"],
+        ["css=#randomLastName", "css:finder"],
+        ["xpath=//input[@id='randomLastName']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[3]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "b"
+    }, {
+      "id": "60cf9f77-8578-4231-8524-35a248169f49",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomPhoneNumber",
+      "targets": [
+        ["id=randomPhoneNumber", "id"],
+        ["css=#randomPhoneNumber", "css:finder"],
+        ["xpath=//input[@id='randomPhoneNumber']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[4]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "0909099993"
+    }, {
+      "id": "89a2c1f9-b705-413f-a21c-05e0b3f936fb",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'เบอร์โทรศัพท์นี้มีอยู่ในระบบแล้ว')]", "xpath:innerText"]
+      ],
+      "value": "เบอร์โทรศัพท์นี้มีอยู่ในระบบแล้ว"
+    }]
+  }, {
+    "id": "ddc72f92-acc6-4c85-a5e9-187e705506e6",
+    "name": "CreateMember_Fail - NationalID",
+    "commands": [{
+      "id": "7761f486-633d-4c4a-9f96-9747454f5389",
+      "comment": "",
+      "command": "open",
+      "target": "http://localhost:5173/member/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "899932e3-9337-43a3-be92-1779d933b83e",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomFirstName",
+      "targets": [
+        ["id=randomFirstName", "id"],
+        ["css=#randomFirstName", "css:finder"],
+        ["xpath=//input[@id='randomFirstName']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div/input", "xpath:position"]
+      ],
+      "value": "b"
+    }, {
+      "id": "76b2d237-2dc0-4786-9be5-e599407fa8fa",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomLastName",
+      "targets": [
+        ["id=randomLastName", "id"],
+        ["css=#randomLastName", "css:finder"],
+        ["xpath=//input[@id='randomLastName']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[3]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "b"
+    }, {
+      "id": "b50080f3-bb2f-43f4-9573-e3a3bbd569bf",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomNationalID",
+      "targets": [
+        ["id=randomNationalID", "id"],
+        ["css=#randomNationalID", "css:finder"],
+        ["xpath=//input[@id='randomNationalID']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[5]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[5]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "1221211111113"
+    }, {
+      "id": "4a360117-771d-431c-ad68-48462c2b95b5",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'รหัสบัตรประชาชนซ้ำ')]", "xpath:innerText"]
+      ],
+      "value": "รหัสบัตรประชาชนซ้ำ"
+    }]
+  }, {
+    "id": "bb9b86ad-8e8e-4694-989f-af5c0a3cbe0b",
+    "name": "CreateMember_Fail - Email",
+    "commands": [{
+      "id": "f16e3b17-6bf8-4437-bad7-ca300f41e658",
+      "comment": "",
+      "command": "open",
+      "target": "http://localhost:5173/member/create",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "c1082541-2f99-49cd-b758-ef3388bb0b7f",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomFirstName",
+      "targets": [
+        ["id=randomFirstName", "id"],
+        ["css=#randomFirstName", "css:finder"],
+        ["xpath=//input[@id='randomFirstName']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[2]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div/input", "xpath:position"]
+      ],
+      "value": "b"
+    }, {
+      "id": "e5456bef-a5a4-48ce-a607-8cffbeb8b608",
+      "comment": "",
+      "command": "type",
+      "target": "id=randomLastName",
+      "targets": [
+        ["id=randomLastName", "id"],
+        ["css=#randomLastName", "css:finder"],
+        ["xpath=//input[@id='randomLastName']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[3]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "b"
+    }, {
+      "id": "5cd63741-96b8-46ed-b006-27675ae7b433",
+      "comment": "",
+      "command": "type",
+      "target": "id=basic_Email",
+      "targets": [
+        ["id=basic_Email", "id"],
+        ["css=#basic_Email", "css:finder"],
+        ["xpath=//input[@id='basic_Email']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[6]/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[6]/div/div/div[2]/div/div/input", "xpath:position"]
+      ],
+      "value": "cb@stayease.com"
+    }, {
+      "id": "bc0ed8dc-ada8-443f-a409-26ccd05f96eb",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-message-custom-content > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-message-custom-content > span:nth-child(2)", "css:finder"],
+        ["xpath=//div/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'อีเมลนี้มีอยู่ในระบบแล้ว')]", "xpath:innerText"]
+      ],
+      "value": "อีเมลนี้มีอยู่ในระบบแล้ว"
+    }]
+  }],
+  "suites": [{
+    "id": "a4136db6-0081-4ffa-9352-a4f737f7b2c2",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["http://localhost:5173/room"],
+  "plugins": []
+}
