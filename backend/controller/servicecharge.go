@@ -21,7 +21,7 @@ func GetServiceCharge(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": serviceCharge})
 }
 
-func UpdateUsageLog(c *gin.Context) {
+func UpdateServiceCharge(c *gin.Context) {
 	db := config.DB()
 	var serviceCharge []entity.ServiceCharge
 
