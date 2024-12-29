@@ -23,4 +23,6 @@ type Member struct{
 	// FK from Position
 	PositionID uint				`valid:"required~PositionID is required"`
 	Position   Position 		`gorm:"foreignKey: position_id"`
+
+	Parcels []Parcel 			`gorm:"foreignKey: MemberID"`
 }

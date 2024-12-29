@@ -23,4 +23,5 @@ type Employee struct {
 
 	Members			[]Member	`gorm:"foreignKey: employee_id"`
 	Room			[]Room	`gorm:"foreignKey: employee_id"`
+	Parcels 		[]Parcel `gorm:"foreignKey: EmployeeID"`
 }
