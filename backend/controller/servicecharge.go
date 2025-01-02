@@ -1,10 +1,10 @@
-package controller
+package servicecharge
 
 import (
 	"net/http"
 
-	"github.com/sut67/team02/config"
-    "github.com/sut67/team02/entity"
+	"SE-PARI/config"
+	"SE-PARI/entity"
 
 	"github.com/gin-gonic/gin"
 )
@@ -21,7 +21,7 @@ func GetServiceCharge(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": serviceCharge})
 }
 
-func UpdateServiceCharge(c *gin.Context) {
+func UpdateUsageLog(c *gin.Context) {
 	db := config.DB()
 	var serviceCharge []entity.ServiceCharge
 
@@ -54,6 +54,7 @@ func CreateServiceCharge(c *gin.Context) {
 		Amount      float64
 		Month       uint
 		Year        uint
+		Note 		string
 	}
 
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -67,6 +68,7 @@ func CreateServiceCharge(c *gin.Context) {
 		Amount:      input.Amount,
 		Month:       input.Month,
 		Year:        input.Year,
+		Note: 		 input.Note,
 	}
 
 	if err := db.Create(&servicecharge).Error; err != nil {
