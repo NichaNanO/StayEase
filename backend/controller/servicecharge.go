@@ -1,10 +1,10 @@
-package servicecharge
+package controller
 
 import (
 	"net/http"
 
-	"SE-PARI/config"
-	"SE-PARI/entity"
+	"github.com/sut67/team02/config"
+   "github.com/sut67/team02/entity"
 
 	"github.com/gin-gonic/gin"
 )
@@ -21,7 +21,29 @@ func GetServiceCharge(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": serviceCharge})
 }
 
-func UpdateUsageLog(c *gin.Context) {
+func GetServiceChargeByYearAndMonth(c *gin.Context) {
+    db := config.DB()
+    var service []entity.ServiceCharge
+
+    year := c.Query("Year")
+    month := c.Query("Month")
+
+
+    if year == "" || month == "" {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "กรุณาระบุ Year และ Month"})
+        return
+    }
+
+    if err := db.Where("year = ? AND month = ?", year, month).Find(&service).Error; err != nil {
+        c.JSON(http.StatusInternalServerError, gin.H{"error": "ไม่สามารถดึงข้อมูลค่าใช้จ่ายได้: " + err.Error()})
+        return
+    }
+
+    c.JSON(http.StatusOK, gin.H{"data": service})
+}
+
+
+func UpdateServiceCharge(c *gin.Context) {
 	db := config.DB()
 	var serviceCharge []entity.ServiceCharge
 
