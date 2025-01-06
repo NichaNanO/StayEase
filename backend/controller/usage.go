@@ -4,7 +4,7 @@ import (
 	"net/http"
 
 	"github.com/sut67/team02/config"
-    "github.com/sut67/team02/entity"
+	"github.com/sut67/team02/entity"
 
 	"github.com/gin-gonic/gin"
 )
@@ -52,6 +52,28 @@ func GetUsages(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"data": usages})
 }
+
+func GetUsagesByYearAndMonth(c *gin.Context) {
+    db := config.DB()
+    var usages []entity.Usage
+
+    year := c.Query("Year")
+    month := c.Query("Month")
+
+
+    if year == "" || month == "" {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "กรุณาระบุ Year และ Month"})
+        return
+    }
+
+    if err := db.Where("year = ? AND month = ?", year, month).Find(&usages).Error; err != nil {
+        c.JSON(http.StatusInternalServerError, gin.H{"error": "ไม่สามารถดึงข้อมูลค่าใช้จ่ายได้: " + err.Error()})
+        return
+    }
+
+    c.JSON(http.StatusOK, gin.H{"data": usages})
+}
+
 
 
 func UpdateUsage(c *gin.Context) {
