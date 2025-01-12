@@ -7,5 +7,5 @@ import (
 // Entity: Status
 type Status struct {
     gorm.Model
-    Status string `json:"status" valid:"required~Status is required"`
+    Status string `valid:"required~Status is required"`
 }

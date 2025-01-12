@@ -133,4 +133,3 @@ func DeleteRequest(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": "Request soft deleted"})
 }
-
