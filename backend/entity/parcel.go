@@ -12,8 +12,7 @@ type Parcel struct {
     EmployeeReceivedDate *time.Time `valid:"required~EmployeeReceivedDate is required"`
     MemberPickupDate     *time.Time
     ParcelPicture        string  `gorm:"type:longtext"`
-   // Weight               float32 `valid:"required~Weight is required, float~Weight must be a valid number, gt=0~Weight must be greater than 0"`
-    Weight float32 `valid:"required~Weight is required, float~Weight must be a valid number"`
+    Weight float64`valid:"float~Weight must be a valid number ,range(0|1000)~Weight must be a positive number"`
 
     // FK เพื่อบอกประเภทพัสดุ
     IdentifyStatusID uint `valid:"required~IdentifyStatusID is required"`

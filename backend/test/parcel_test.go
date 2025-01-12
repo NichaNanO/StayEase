@@ -206,7 +206,7 @@ func TestWeight(t *testing.T) {
 		PositionID:uint(1),
 	}
 
-	t.Run(`Weight is required`, func(t *testing.T) {
+	t.Run(`Weight must be a positive number`, func(t *testing.T) {
 		employeeReceivedDate, _ := time.Parse(time.RFC3339, "2024-11-30T17:00:00Z")
 		memberPickupDate, _ := time.Parse(time.RFC3339, "2024-12-27T17:00:00Z")
 
@@ -216,7 +216,7 @@ func TestWeight(t *testing.T) {
 			EmployeeReceivedDate: &employeeReceivedDate, // ใช้ pointer
 			MemberPickupDate:     &memberPickupDate,     // ใช้ pointer
 			ParcelPicture:        "",
-			Weight:               0, //ผิดตรงนี้
+			Weight:               -1, //ผิดตรงนี้
 			IdentifyStatusID:     2,
 			GetItemStatusID:      1,
 			EmployeeID:           1,
@@ -230,7 +230,7 @@ func TestWeight(t *testing.T) {
 		g.Expect(ok).NotTo(BeTrue())
 		g.Expect(err).NotTo(BeNil())
 
-		g.Expect(err.Error()).To(Equal("Weight is required"))
+		g.Expect(err.Error()).To(Equal("Weight must be a positive number"))
 	})
 
 	t.Run(`Weight is valid`, func(t *testing.T) {
