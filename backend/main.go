@@ -76,6 +76,28 @@ func main() {
         //IdentifyStatus Routes
         r.GET("/identifyStatus", controller.ListIdentifyStatus)
 
+        //ระบบเบิกของ
+        r.GET("/approvals", controller.GetAllApprovals)
+        r.GET("/approval/:id", controller.GetApprovalByID)
+        r.POST("/approval", controller.CreateApproval)
+        r.PUT("/approval/:id", controller.UpdateApproval)
+        r.DELETE("/approval/:id", controller.DeleteApproval)
+
+        r.POST("/request", controller.CreateRequest)
+        r.PUT("/request/:id", controller.UpdateRequest)
+        r.DELETE("/request/:id", controller.DeleteRequest)
+
+        r.GET("/requests", controller.GetAllRequests)
+        r.GET("/requests/deleted", controller.GetAllDeletedRequests)
+        r.GET("/request/:id", controller.GetRequestByID)
+        r.GET("/request/:id/deleted", controller.GetDeletedRequestByID)
+
+        r.GET("/statuses", controller.GetAllStatuses)
+        r.GET("/status/:id", controller.GetStatusByID)
+        
+        r.GET("/types", controller.GetAllTypes)
+        r.GET("/type/:id", controller.GetTypeByID)
+
 }
 
     r.GET("/", func(c *gin.Context) {
