@@ -31,6 +31,12 @@ func SetupDatabase() {
 		&entity.Room{},
 		&entity.PetAllow{},
 		&entity.RoomType{},
+
+		// ระบบแจ้งรับพัสดุ
+		&entity.Parcel{},
+		&entity.IdentifyStatus{},
+		&entity.GetItemStatus{},
+
 	)
 
 	GenderMale := entity.Gender{Name: "ชาย"}
@@ -68,6 +74,17 @@ func SetupDatabase() {
 	db.FirstOrCreate(&PositionDormitoryMaid, &entity.Position{Name: "แม่บ้าน"})
 	db.FirstOrCreate(&PositionDormitoryMaintenanceTechnician, &entity.Position{Name: "ช่างซ่อมบำรุง"})
 	db.FirstOrCreate(&PositionDormitoryMember, &entity.Position{Name: "ผู้พักอาศัย"})
+
+	//ระบบแจ้งรับพัสดุ
+	UnIdentify := entity.IdentifyStatus{Identify:"ไม่ระบุเจ้าของ"}
+	CanIdentify := entity.IdentifyStatus{Identify: "ระบุเจ้าของ"}
+	db.FirstOrCreate(&UnIdentify, &entity.IdentifyStatus{Identify: "ไม่ระบุเจ้าของ"})
+	db.FirstOrCreate(&CanIdentify, &entity.IdentifyStatus{Identify: "ระบุเจ้าของ"})
+
+	PendingStatus := entity.GetItemStatus{Status: "ยังไม่รับพัสดุ"}
+	PickupStatus := entity.GetItemStatus{Status: "รับพัสดุแล้ว"}
+	db.FirstOrCreate(&PendingStatus, &entity.GetItemStatus{Status: "ยังไม่รับพัสดุ"})
+	db.FirstOrCreate(&PickupStatus, &entity.GetItemStatus{Status: "รับพัสดุแล้ว"})
 
 	hashedPassword, _ := HashPassword("12345")
 

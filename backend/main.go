@@ -62,6 +62,20 @@ func main() {
         // Position Routes
         r.GET("/positions", controller.GetPositions)
 
+        //Parcel Routes
+        r.POST("/parcel", controller.CreateParcel)
+        r.GET("/parcels", controller.GetParcels)
+        r.GET("/parcel/:id", controller.GetParcelByID)
+        r.PATCH("/parcel/:id", controller.UpdateParcel)
+        r.PATCH("/pickup/:id", controller.PickupParcel)
+        r.DELETE("/parcel/:id", controller.DeleteParcel)
+        
+        //GetItemStatus Routes
+        r.GET("/getItemStatus", controller.ListgetItemStatus)
+
+        //IdentifyStatus Routes
+        r.GET("/identifyStatus", controller.ListIdentifyStatus)
+
 }
 
     r.GET("/", func(c *gin.Context) {
