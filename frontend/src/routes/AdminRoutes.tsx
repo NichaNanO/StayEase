@@ -19,6 +19,9 @@ const EditEmployee = Loadable(lazy(() => import("../components/Pages/Employee/ed
 const Member = Loadable(lazy(() => import("../components/Pages/Member/member")))
 const CreateMember = Loadable(lazy(() => import("../components/Pages/Member/create/createMember")))
 const EditMember = Loadable(lazy(() => import("../components/Pages/Member/edit/editMember")))
+
+// const FacilityManager = Loadable(lazy(() => import("../components/Pages/Facility/Manager/index")))
+
 // const ProfileEdit = Loadable(lazy(() => import("")))
 
 const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
@@ -70,7 +73,14 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
             element: <ChangePassword />,
         },
 
-        ...(role === "IT" ? [
+        ...(role === "Employee" || role === "Manager" ? [
+          // {
+          //   path: "/room",
+          //   element: <Room />,
+          // },
+        ] : []),
+
+        ...(role === "Manager" ? [
           {
             path: "/employee",
             children: employeeRoutes,
@@ -83,6 +93,10 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
             path: "/room",
             element: <Room/>,
           },
+          // {
+          //   path: "/facilityarea",
+          //   element: <FacilityManager/>,
+          // }
         ] : []),
 
         ]
