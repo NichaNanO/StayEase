@@ -4,6 +4,11 @@ import { EmployeeInterface } from "../../interfaces/Employee";
 import { ChangePasswordInterface } from "../../interfaces/ChangePassword";
 import { MemberInterface } from "../../interfaces/Member";
 import { RoomInterface } from "../../interfaces/Room";
+//ระบบเบิกของ
+import { ApprovalInterface } from "../../interfaces/Approval";
+import { RequestInterface } from "../../interfaces/Request";
+// import { StatusInterface } from "../../interfaces/Status";
+import { TypeInterface } from "../../interfaces/Type";
 
 const apiUrl = "http://localhost:8000";
 const Authorization = localStorage.getItem("token");
@@ -218,6 +223,138 @@ async function GetPetAllows() {
     .catch((e) => e.response);
 }
 
+//ระบบเบิกของ
+// Approval Services
+async function GetAllApprovals() {
+  return await axios
+    .get(`${apiUrl}/approvals`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetApprovalById(id: string) {
+  return await axios
+    .get(`${apiUrl}/approval/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function CreateApproval(data: ApprovalInterface) {
+  return await axios
+    .post(`${apiUrl}/approval`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function UpdateApprovalById(id: string, data: ApprovalInterface) {
+  return await axios
+    .put(`${apiUrl}/approval/${id}`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteApprovalById(id: string) {
+  return await axios
+    .delete(`${apiUrl}/approval/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+// Request Services
+async function GetAllRequests() {
+  return await axios
+    .get(`${apiUrl}/requests`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+// ดึงข้อมูลที่ถูกลบแล้ว
+async function GetAllDeletedRequests() {
+  return await axios
+    .get(`${apiUrl}/requests/deleted`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetRequestById(id: string) {
+  return await axios
+    .get(`${apiUrl}/request/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function CreateRequest(data: RequestInterface) {
+  return await axios
+    .post(`${apiUrl}/request`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function UpdateRequestById(id: string, data: RequestInterface) {
+  return await axios
+    .put(`${apiUrl}/request/${id}`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteRequestById(id: string) {
+  return await axios
+    .delete(`${apiUrl}/request/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+// Status Services
+async function GetAllStatuses() {
+  return await axios
+    .get(`${apiUrl}/statuses`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetStatusById(id: string) {
+  return await axios
+    .get(`${apiUrl}/status/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+// Type Services
+async function GetAllTypes() {
+  return await axios
+    .get(`${apiUrl}/types`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetTypeById(id: string) {
+  return await axios
+    .get(`${apiUrl}/type/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function CreateType(data: TypeInterface) {
+  return await axios
+    .post(`${apiUrl}/type`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function UpdateTypeById(id: string, data: TypeInterface) {
+  return await axios
+    .put(`${apiUrl}/type/${id}`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteTypeById(id: string) {
+  return await axios
+    .delete(`${apiUrl}/type/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
 export {
   SignIn,
   
@@ -249,4 +386,24 @@ export {
   GetRoomByID,
   GetPetAllows,
   GetRoomTypes,
+
+  //ระบบเบิกของ
+  GetAllApprovals,
+  GetApprovalById,
+  CreateApproval,
+  UpdateApprovalById,
+  DeleteApprovalById,
+  GetAllRequests,
+  GetAllDeletedRequests,
+  GetRequestById,
+  CreateRequest,
+  UpdateRequestById,
+  DeleteRequestById,
+  GetAllStatuses,
+  GetStatusById,
+  GetAllTypes,
+  GetTypeById,
+  CreateType,
+  UpdateTypeById,
+  DeleteTypeById,
 }
