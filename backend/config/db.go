@@ -37,6 +37,11 @@ func SetupDatabase() {
 		&entity.IdentifyStatus{},
 		&entity.GetItemStatus{},
 
+		//ระบบเบิกของ
+		&entity.Approval{},
+		&entity.Request{},
+		&entity.Status{},
+		&entity.Type{},
 	)
 
 	GenderMale := entity.Gender{Name: "ชาย"}
@@ -85,6 +90,28 @@ func SetupDatabase() {
 	PickupStatus := entity.GetItemStatus{Status: "รับพัสดุแล้ว"}
 	db.FirstOrCreate(&PendingStatus, &entity.GetItemStatus{Status: "ยังไม่รับพัสดุ"})
 	db.FirstOrCreate(&PickupStatus, &entity.GetItemStatus{Status: "รับพัสดุแล้ว"})
+
+	//ระบบเบิกของ
+	StatusPending := entity.Status{Status: "รออนุมัติ"}
+	StatusApproved := entity.Status{Status: "อนุมัติแล้ว"}
+	StatusRejected := entity.Status{Status: "ไม่อนุมัติ"}
+
+	db.FirstOrCreate(&StatusPending, &entity.Status{Status: "รออนุมัติ"})
+	db.FirstOrCreate(&StatusApproved, &entity.Status{Status: "อนุมัติแล้ว"})
+	db.FirstOrCreate(&StatusRejected, &entity.Status{Status: "ไม่อนุมัติ"})
+
+	TypeElectronics := entity.Type{TypeName: "อิเล็กทรอนิกส์"}
+	TypeStationery := entity.Type{TypeName: "เครื่องเขียน"}
+	TypeFurniture := entity.Type{TypeName: "เฟอร์นิเจอร์"}
+	TypeOfficeSupplies := entity.Type{TypeName: "เครื่องใช้สำนักงาน"}
+	TypeKitchenware := entity.Type{TypeName: "เครื่องครัว"}
+
+	db.FirstOrCreate(&TypeElectronics, &entity.Type{TypeName: "อิเล็กทรอนิกส์"})
+	db.FirstOrCreate(&TypeStationery, &entity.Type{TypeName: "เครื่องเขียน"})
+	db.FirstOrCreate(&TypeFurniture, &entity.Type{TypeName: "เฟอร์นิเจอร์"})
+	db.FirstOrCreate(&TypeOfficeSupplies, &entity.Type{TypeName: "เครื่องใช้สำนักงาน"})
+	db.FirstOrCreate(&TypeKitchenware, &entity.Type{TypeName: "เครื่องครัว"})
+
 
 	hashedPassword, _ := HashPassword("12345")
 
