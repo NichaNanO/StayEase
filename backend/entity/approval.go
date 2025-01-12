@@ -8,10 +8,10 @@ import (
 // Entity: Approval
 type Approval struct {
     gorm.Model
-    ApprovalDate time.Time `json:"approval_date" valid:"required~ApprovalDate is required"`
-    Notes        string    `json:"notes" valid:"required~Notes is required"`
-    RequestID    uint      `json:"request_id" valid:"required~RequestID is invalid"` // ใช้ 'required' แทน 'min(1)'
-    Request      Request   `gorm:"foreignKey:RequestID" json:"request"`
+    ApprovalDate time.Time `valid:"required~ApprovalDate is required"`
+    Notes        string    `valid:"required~Notes is required"`
+    RequestID    uint      `valid:"required~RequestID is invalid"` // ใช้ 'required' แทน 'min(1)'
+    Request      Request   `gorm:"foreignKey:RequestID" `
 
 	
 }
