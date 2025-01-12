@@ -15,12 +15,7 @@ func GetParcels(c *gin.Context) {
 	var parcels []entity.Parcel
  
 	db := config.DB()
-	// results := db.Preload("IdentifyStatus").Preload("GetItemStatus").Preload("Employee").
-	// 	Preload("Member", func(db *gorm.DB) *gorm.DB {
-	// 		return db.Where("member_id IS NOT NULL") // เงื่อนไข preload ข้อมูล Member เฉพาะกรณีที่ MemberID ไม่เป็น NULL หรือ 0
-	// 	}).Find(&parcels)
-
-	results := db.Preload("IdentifyStatus").Preload("GetItemStatus").Preload("Employee").Preload("Member").Find(&parcels)
+	results := db.Preload("IdentifyStatus").Preload("GetItemStatus").Preload("Employee").Preload("Member").Order("created_at Desc").Find(&parcels)
 
 	if results.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
@@ -57,30 +52,20 @@ func CreateParcel(c *gin.Context) {
 
 	db := config.DB()
 
-	if parcel.MemberPickupDate == nil {
-		// ถ้าไม่ได้กรอกให้เป็น NULL
-		parcel.MemberPickupDate = nil
-	}
-
-
-	// var identifyStatus entity.IdentifyStatus
-	// if err := db.First(&identifyStatus, parcel.IdentifyStatus).Error; err != nil {
-	// 	identifyStatus = entity.IdentifyStatus{} // ใช้ค่าเริ่มต้น
-	// }
-
 	var identifyStatus entity.IdentifyStatus
     if err := db.First(&identifyStatus, parcel.IdentifyStatusID).Error; err != nil {
         c.JSON(http.StatusBadRequest, gin.H{"error": "IdentifyStatus ไม่ถูกต้อง"})
         return
     }
 
+	parcel.GetItemStatusID = 1
 	var getItemStatus entity.GetItemStatus
-	if err := db.First(&getItemStatus, parcel.GetItemStatus).Error; err != nil {
+	if err := db.First(&getItemStatus, parcel.GetItemStatusID).Error; err != nil {
 		getItemStatus = entity.GetItemStatus{} // ใช้ค่าเริ่มต้น
 	}
 
 	var employee entity.Employee
-	if err := db.First(&employee, parcel.Employee).Error; err != nil {
+	if err := db.First(&employee, parcel.EmployeeID).Error; err != nil {
 		employee = entity.Employee{} // ใช้ค่าเริ่มต้น
 	}
 
@@ -204,6 +189,4 @@ func DeleteParcel(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": "ลบข้อมูลสำเร็จ"})
 }
-
-
 
