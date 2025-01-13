@@ -37,6 +37,11 @@ func SetupDatabase() {
 		&entity.IdentifyStatus{},
 		&entity.GetItemStatus{},
 
+		// ระบบบริการหอพัก
+		&entity.Work{},
+		&entity.TaskStatus{},
+		&entity.ServiceType{},
+
 		//ระบบเบิกของ
 		&entity.Approval{},
 		&entity.Request{},
@@ -90,6 +95,23 @@ func SetupDatabase() {
 	PickupStatus := entity.GetItemStatus{Status: "รับพัสดุแล้ว"}
 	db.FirstOrCreate(&PendingStatus, &entity.GetItemStatus{Status: "ยังไม่รับพัสดุ"})
 	db.FirstOrCreate(&PickupStatus, &entity.GetItemStatus{Status: "รับพัสดุแล้ว"})
+
+	//ระบบบริการหอพัก
+	report := entity.ServiceType{ServiceName: "รายงานผู้พักอาศัย", Cost: 0} // ไม่มีค่าใช้จ่าย
+	cleaning := entity.ServiceType{ServiceName: "ทำความสะอาด", Cost: 200}    // ระบุค่าใช้จ่าย 200
+	repair := entity.ServiceType{ServiceName: "แจ้งซ่อมบำรุง", Cost: 0}       // ไม่มีค่าใช้จ่าย
+	
+	db.FirstOrCreate(&report, &entity.ServiceType{ServiceName: "รายงานผู้พักอาศัย", Cost: 0})
+	db.FirstOrCreate(&cleaning, entity.ServiceType{ServiceName: "ทำความสะอาด", Cost: 200}) 
+	db.FirstOrCreate(&repair, &entity.ServiceType{ServiceName: "แจ้งซ่อมบำรุง", Cost: 0})
+
+	Pending := entity.TaskStatus{WorkStatus: "รอการมอบหมายงาน"}
+	Assigned := entity.TaskStatus{WorkStatus: "งานได้รับการมอบหมายแล้ว"}
+	Completed := entity.TaskStatus{WorkStatus: "งานเสร็จสมบูรณ์"}
+	db.FirstOrCreate(&Pending, &entity.TaskStatus{WorkStatus: "รอการมอบหมายงาน"})
+	db.FirstOrCreate(&Assigned, &entity.TaskStatus{WorkStatus: "งานได้รับการมอบหมายแล้ว"})
+	db.FirstOrCreate(&Completed, &entity.TaskStatus{WorkStatus: "งานเสร็จสมบูรณ์"})
+
 
 	//ระบบเบิกของ
 	StatusPending := entity.Status{Status: "รออนุมัติ"}

@@ -72,9 +72,20 @@ func main() {
         
         //GetItemStatus Routes
         r.GET("/getItemStatus", controller.ListgetItemStatus)
-
         //IdentifyStatus Routes
         r.GET("/identifyStatus", controller.ListIdentifyStatus)
+
+        //Work Routes
+        r.POST("/work", controller.CreateWork)
+        r.GET("/works", controller.GetWorks)
+        r.GET("/work/:id", controller.GetWorkByID)
+        r.PATCH("/assignedWork/:id", controller.AssignedWork)
+        r.PATCH("/completedWork/:id", controller.CompletedWork)
+        r.DELETE("/work/:id", controller.DeleteWork)
+        ///serviceType Routes
+        r.GET("/serviceType", controller.ListServiceType)
+        ///taskStatus Routes
+        r.GET("/taskStatus", controller.ListTaskStatus)
 
         //ระบบเบิกของ
         r.GET("/approvals", controller.GetAllApprovals)
