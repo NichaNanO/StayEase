@@ -10,6 +10,9 @@ import { RequestInterface } from "../../interfaces/Request";
 // import { StatusInterface } from "../../interfaces/Status";
 import { TypeInterface } from "../../interfaces/Type";
 
+//ระบบแจ้งรับพัสดุ
+import { ParcelInterface } from "../../interfaces/IParcel";
+
 const apiUrl = "http://localhost:8000";
 const Authorization = localStorage.getItem("token");
 const Bearer = localStorage.getItem("token_type");
@@ -355,6 +358,66 @@ async function DeleteTypeById(id: string) {
     .catch((e) => e.response);
 }
 
+
+//Parcel
+async function CreateParcel(data: ParcelInterface) {
+  return await axios
+    .post(`${apiUrl}/parcel`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetParcels() {
+  return await axios
+    .get(`${apiUrl}/parcels`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetParcelByID(id: string) {
+  return await axios
+    .get(`${apiUrl}/parcel/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function UpdateParcel(id: string | undefined, data: ParcelInterface) {
+  return await axios
+    .patch(`${apiUrl}/parcel/${id}`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function PickParcel(id: string | undefined, data: ParcelInterface) {
+  return await axios
+    .patch(`${apiUrl}/pickup/${id}`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteParcelByID(id: string | undefined) {
+  return await axios
+    .delete(`${apiUrl}/parcel/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+//GetItemStatus
+async function GetItemStatus() {
+  return await axios
+    .get(`${apiUrl}/getItemStatus`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+//IdentifyStatus
+async function GetIdentifyStatus() {
+  return await axios
+    .get(`${apiUrl}/identifyStatus`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
 export {
   SignIn,
   
@@ -406,4 +469,14 @@ export {
   CreateType,
   UpdateTypeById,
   DeleteTypeById,
+
+  //ระบบแจ้งรับพัสดุ
+  CreateParcel,
+  GetParcels,
+  GetParcelByID,
+  UpdateParcel,
+  PickParcel,
+  DeleteParcelByID,
+  GetItemStatus,
+  GetIdentifyStatus,
 }
