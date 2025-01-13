@@ -23,6 +23,14 @@ import MemberEdit from "../Pages/Member/edit/editMember"
 
 // import FacilityManager from "../Pages/Facility/Manager/index.tsx";
 
+//ระบบแจ้งรับพัสดุ
+import Parcel from "../Pages/Parcel/parcel"
+import ParcelCreate from "../Pages/Parcel/create/createParcel"
+import ParcelEdit from "../Pages/Parcel/edit/editParcel";
+
+import GetParcel from "../Pages/Parcel/getParcel/listGetParcel";
+import ParcelPickup from "../Pages/Parcel/getParcel/pickupParcel";
+
 const { Content } = Layout;
 
 const FullLayout: React.FC = () => {
@@ -84,6 +92,15 @@ const FullLayout: React.FC = () => {
                     <Route path="/member/edit/:id" element={<MemberEdit />} />
                     <Route path="/room" element={<Room />}></Route>
                     {/* <Route path="/facilityarea" element={<FacilityManager />}></Route> */}
+
+                    <Route path="/parcel" element={<Parcel />} />
+                    <Route path="/parcel/create" element={<ParcelCreate />} />
+                    <Route path="/parcel/edit/:id" element={<ParcelEdit />} />
+                    <Route path="/parcels" element={<GetParcel />} />
+                    <Route path="/parcels/edit/:id" element={<ParcelPickup />} />
+
+
+
                 </Routes>
               </div>
             </Content>

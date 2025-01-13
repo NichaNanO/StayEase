@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Layout, ConfigProvider, MenuProps, Menu, message, Modal , Dropdown } from 'antd';
-import { BookOutlined, HomeOutlined, AppstoreOutlined, LogoutOutlined, SearchOutlined , UserOutlined , ProductOutlined} from '@ant-design/icons';
+import { BookOutlined, HomeOutlined, AppstoreOutlined, LogoutOutlined, SearchOutlined , UserOutlined , ProductOutlined,FormOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -74,9 +74,9 @@ function HeaderComponent() {
       popupClassName: "custom-submenu",
       children: [
         {
-          label: <Link to="/">A</Link>,
-          key: "A",
-          icon: <HomeOutlined />,
+          label: <Link to="/parcel">พัสดุ</Link>,
+          key: "parcel",
+          icon: <FormOutlined />,
         },
         {
           label: <Link to="/">B</Link>,

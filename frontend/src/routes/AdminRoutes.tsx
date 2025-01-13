@@ -24,6 +24,14 @@ const EditMember = Loadable(lazy(() => import("../components/Pages/Member/edit/e
 
 // const ProfileEdit = Loadable(lazy(() => import("")))
 
+//ระบบแจ้งรับพัสดุ
+const Parcel = Loadable(lazy(() => import("../components/Pages/Parcel/parcel")))
+const CreateParcel =Loadable(lazy(() => import("../components/Pages/Parcel/create/createParcel")))
+const EditParcel = Loadable(lazy(() => import("../components/Pages/Parcel/edit/editParcel")))
+
+const GetYouParcel = Loadable(lazy(() => import("../components/Pages/Parcel/getParcel/listGetParcel")))
+const PickupParcel = Loadable(lazy(() => import("../components/Pages/Parcel/getParcel/pickupParcel")))
+
 const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
 
     const employeeRoutes = [
@@ -56,6 +64,34 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
       },
     ];
 
+    //ระบบแจ้งรับพัสดุ
+    
+    const ParcelRoutes = [
+      {
+        path: "/parcel",
+        element: <Parcel />,
+      },
+      {
+        path: "/parcel/create",
+        element: <CreateParcel />,
+      },
+      {
+        path: "/parcel/edit/:id",
+        element: <EditParcel />,
+      },
+    ];
+
+    const GetParcelRoutes = [
+      {
+        path: "/parcels",
+        element: <GetYouParcel />,
+      },
+      {
+        path: "/parcels/edit/:id",
+        element: <PickupParcel />,
+      },
+    ];
+
     return {
         path: "/",
         element: isLoggedIn ? <FullLayout /> : <LoginPages />,
@@ -72,12 +108,20 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
             path: "/changePassword",
             element: <ChangePassword />,
         },
+        {
+          path: "/parcels",
+          children: GetParcelRoutes,
+        },
 
         ...(role === "Employee" || role === "Manager" ? [
           // {
           //   path: "/room",
           //   element: <Room />,
           // },
+          {
+            path: "/parcel",
+            children: ParcelRoutes,
+          },
         ] : []),
 
         ...(role === "Manager" ? [
@@ -97,6 +141,10 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
           //   path: "/facilityarea",
           //   element: <FacilityManager/>,
           // }
+          {
+            path: "/parcel",
+            children: ParcelRoutes,
+          },
         ] : []),
 
         ]

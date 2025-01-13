@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Layout, ConfigProvider, MenuProps, Menu, message  , Dropdown } from 'antd';
-import { IdcardOutlined, TeamOutlined, AppstoreOutlined , LogoutOutlined , HomeOutlined , SmileOutlined , RobotOutlined , ProductOutlined } from '@ant-design/icons';
+import { IdcardOutlined, TeamOutlined, AppstoreOutlined , LogoutOutlined , HomeOutlined , SmileOutlined , RobotOutlined , ProductOutlined ,FormOutlined } from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -108,9 +108,9 @@ function HeaderComponent() {
           icon: <SmileOutlined />,
         },
         {
-          label: <Link to="/">พัสดุ</Link>,
+          label: <Link to="/parcel">พัสดุ</Link>,
           key: "Parcel",
-          icon: <SmileOutlined />,
+          icon: <FormOutlined />,
         },
       ],
     },

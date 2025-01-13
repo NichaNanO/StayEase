@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Layout, ConfigProvider, MenuProps, Menu, message, Modal , Dropdown } from 'antd';
-import { BookOutlined, TeamOutlined, ShopOutlined, LogoutOutlined, SearchOutlined , UserOutlined} from '@ant-design/icons';
+import { BookOutlined, TeamOutlined, ShopOutlined, LogoutOutlined, SearchOutlined , UserOutlined, GiftOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -76,6 +76,11 @@ function HeaderComponent() {
         label: <Link to="/">คอร์สของฉัน</Link>, 
         key: 'myCourse',
         icon: <BookOutlined />,
+      },
+      {
+        label: <Link to="/parcels">ตรวจสอบพัสดุ</Link>, 
+        key: 'parcels',
+        icon: <GiftOutlined />,
       },
       {
         label: "บริการ",
