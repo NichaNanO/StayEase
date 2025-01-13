@@ -25,4 +25,5 @@ type Member struct{
 	Position   Position 		`gorm:"foreignKey: position_id"`
 
 	Parcels []Parcel 			`gorm:"foreignKey: MemberID"`
+	Works []Work `gorm:"foreignKey:MemberID"`
 }
