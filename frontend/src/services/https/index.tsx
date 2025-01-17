@@ -14,6 +14,7 @@ import { TypeInterface } from "../../interfaces/Type";
 import { ParcelInterface } from "../../interfaces/IParcel";
 //ระบบบริการหอพัก
 import { WorkInterface } from "../../interfaces/IWork";
+import { ContractInterface } from "../../interfaces/IContract";
 
 const apiUrl = "http://localhost:8000";
 const Authorization = localStorage.getItem("token");
@@ -478,6 +479,58 @@ async function GetTaskStatus() {
     .catch((e) => e.response);
 }
 
+// Contract
+async function GetContracts() {
+  return await axios
+    .get(`${apiUrl}/contracts`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteContractByID(id: string | undefined) {
+  return await axios
+    .delete(`${apiUrl}/contract/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetContractTypes() {
+  return await axios
+    .get(`${apiUrl}/contracttype`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function CreateContract(data: ContractInterface) {
+  return await axios
+    .post(`${apiUrl}/contract`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetContractByID(id: string) {
+  return await axios
+    .get(`${apiUrl}/contract/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function UpdateContract(id: string, data: ContractInterface) {
+  return await axios
+    .patch(`${apiUrl}/contract/${id}`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+async function ChangeContractStatus(id: string, newStatus: number) {
+  return await axios
+    .put(
+      `${apiUrl}/contract/${id}/status`, // URL สำหรับเปลี่ยนสถานะ
+      { status_id: newStatus }, // Payload สำหรับการเปลี่ยนสถานะ
+      requestOptions // ใช้ requestOptions เพื่อส่ง headers
+    )
+    .then((res) => res)
+    .catch((e) => e.response);
+}
 export {
   SignIn,
   
@@ -550,4 +603,19 @@ export {
 
   GetServiceType,
   GetTaskStatus,
+
+  CreateContract,
+  GetContracts,
+  DeleteContractByID,
+
+  GetContractTypes,
+  GetContractByID,
+  UpdateContract,
+
+  // GetBillByID,
+  // UploadSlip,
+  // GenerateReceipt,
+  // GetAllPayments,
+  // UpdatePaymentStatus,
+  ChangeContractStatus
 }

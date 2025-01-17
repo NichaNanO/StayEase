@@ -39,6 +39,9 @@ import AssignWork from "../Pages/Work/assign/assignWork.tsx";
 import ListReportWork from "../Pages/Work/finish/listReportWork.tsx";
 import CompleteWork from "../Pages/Work/finish/completeWork.tsx";
 
+import ContractPage from "../Pages/contract/index";
+import CreateContract from "../Pages/contract/create/index.tsx";
+import EditContract from "../Pages/contract/edit/index.tsx";
 
 const { Content } = Layout;
 
@@ -115,7 +118,9 @@ const FullLayout: React.FC = () => {
                     <Route path="/completeWork" element={<ListReportWork />} />
                     <Route path="/completeWork/edit/:id" element={<CompleteWork />} />
 
-
+                    <Route path="/contracts" element={<ContractPage />} />
+                    <Route path="/contract/create" element={<CreateContract />} />
+                    <Route path="/contract/edit/:id" element={<EditContract />} />
 
                 </Routes>
               </div>
