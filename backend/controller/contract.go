@@ -179,7 +179,7 @@ if err != nil {
     return
 }
 	m := pdf.NewMaroto(consts.Portrait, consts.A4)
-	m.AddUTF8Font("THSarabun", consts.Normal, "../backend/test/font/THSarabun.ttf")
+	m.AddUTF8Font("THSarabun", consts.Normal, "../backend/font/THSarabun.ttf")
 	m.SetDefaultFontFamily("THSarabun")
 	m.SetPageMargins(20, 15, 10)
 
