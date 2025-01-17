@@ -40,6 +40,11 @@ const AssignWork = Loadable(lazy(() => import("../components/Pages/Work/assign/a
 
 const ListReportWork = Loadable(lazy(() => import("../components/Pages/Work/finish/listReportWork")))
 const CompleteWork = Loadable(lazy(() => import("../components/Pages/Work/finish/completeWork")))
+
+const ContractPage = Loadable(lazy(() => import("../components/Pages/contract/index")));
+const CreateContract = Loadable(lazy(() => import("../components/Pages/contract/create/index")));
+const EditContract = Loadable(lazy(() => import("../components/Pages/contract/edit/index")));
+
 const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
 
     const employeeRoutes = [
@@ -134,6 +139,21 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
 
     ];
 
+    const contractRoutes: RouteObject[] = [
+      {
+        path: "/contracts",
+        element: <ContractPage />,
+      },
+      {
+        path: "/contract/create",
+        element: <CreateContract />,
+      },
+      {
+        path: "/contract/edit/:id",  // เพิ่มเส้นทางแก้ไขข้อมูลสัญญา
+        element: <EditContract />,
+      },
+    ];
+
     return {
         path: "/",
         element: isLoggedIn ? <FullLayout /> : <LoginPages />,
@@ -197,7 +217,7 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
           {
             path: "/completeWork",
             children: CompleteWorkRoutes,
-          },
+          },...contractRoutes,
         ] : []),
 
         ]
