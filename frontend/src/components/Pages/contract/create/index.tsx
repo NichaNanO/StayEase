@@ -9,6 +9,7 @@ import { ContractTypeInterface } from "../../../../interfaces/IContractType";
 import ImgCrop from "antd-img-crop";
 import { RoomTypeInterface } from "../../../../interfaces/RoomType";
 import { useNavigate } from "react-router-dom";
+import "./CreateContract.css"; // เพิ่มไฟล์ CSS สำหรับจัดการสไตล์
 
 const CreateContract: React.FC = () => {
   const [form] = Form.useForm();
@@ -175,10 +176,10 @@ const CreateContract: React.FC = () => {
   };
 
   return (
-    <div style={{ padding: "20px", background: "linear-gradient(to bottom, #e0eafc, #cfdef3)" }}>
+    <div className="create-contract-container">
       {contextHolder}
       <Form form={form} layout="vertical" style={{ maxWidth: "700px", margin: "0 auto" }} onFinish={onFinish}>
-        <h3>ส่วนที่ 1: ข้อมูลส่วนตัว</h3>
+        <h3 style={{ fontSize: "28px", fontWeight: "600", color: "#2C3E50", marginBottom: "20px" }}>ส่วนที่ 1: ข้อมูลส่วนตัว</h3>
 
         <Form.Item label="ชื่อ-สกุล / Full Name" name="member_id" rules={[{ required: true }]}>
           <Select
@@ -188,7 +189,6 @@ const CreateContract: React.FC = () => {
             options={members.map((member: any) => ({
               value: member.ID,
               label: `${member.FirstName} ${member.LastName} (${member.ID})`,
-              key: member.ID,
             }))}
             style={{ width: "100%" }}
             filterOption={(input, option) => (option?.label ?? "").toLowerCase().includes(input.toLowerCase())}
@@ -238,18 +238,7 @@ const CreateContract: React.FC = () => {
                 }
                 return false;
               }}
-              onPreview={async (file) => {
-                if (!file.url && !file.thumbUrl) {
-                  file.thumbUrl = await new Promise((resolve) => {
-                    const reader = new FileReader();
-                    reader.readAsDataURL(file.originFileObj as Blob);
-                    reader.onload = () => resolve(reader.result as string);
-                  });
-                }
-                setPreviewImage(file.url || file.thumbUrl || "");
-                setPreviewVisible(true);
-                setPreviewTitle(file.name || "");
-              }}
+              onPreview={onPreview}
               listType="picture-card"
               maxCount={1}
             >
@@ -264,27 +253,27 @@ const CreateContract: React.FC = () => {
         </Form.Item>
 
         <div>
-          <h3>ลายเซ็น</h3>
+          <h3 style={{ fontSize: "20px", fontWeight: "500", color: "#2C3E50" }}>ลายเซ็น</h3>
           <SignatureCanvas
             ref={sigCanvas}
             backgroundColor="white"
             penColor="black"
             canvasProps={{ width: 500, height: 200, className: "signature-canvas" }}
           />
-          <Button onClick={clearSignature} style={{ marginTop: "10px" }}>
+          <Button onClick={clearSignature} style={{ marginTop: "10px", backgroundColor: "#e74c3c", color: "#fff" }}>
             ล้างลายเซ็น
           </Button>
         </div>
 
-        <div style={{ marginTop: "20px" }}>
-          <Button type="primary" htmlType="submit" loading={isSubmitting}>
+        <div style={{ marginTop: "20px", display: "flex", justifyContent: "space-between" }}>
+          <Button type="primary" htmlType="submit" loading={isSubmitting} style={{ width: "32%", fontSize: "16px", fontWeight: "500" }}>
             บันทึกข้อมูล
           </Button>
-          <Button style={{ marginLeft: "10px" }} onClick={() => form.resetFields()}>
+          <Button style={{ width: "32%", fontSize: "16px", fontWeight: "500" }} onClick={() => form.resetFields()}>
             รีเซ็ตข้อมูล
           </Button>
           <Button
-            style={{ marginLeft: "10px" }}
+            style={{ width: "32%", fontSize: "16px", fontWeight: "500" }}
             onClick={() => navigate("/contracts")}
           >
             ย้อนกลับ
