@@ -109,6 +109,18 @@ func main() {
         r.GET("/types", controller.GetAllTypes)
         r.GET("/type/:id", controller.GetTypeByID)
 
+        router.GET("/contracts", controller.GetContracts)
+		router.GET("/contract/:id", controller.GetContractByID)
+		router.POST("/contract", controller.CreateContract)
+		router.PATCH("/contract/:id", controller.UpdateContract)
+		router.DELETE("/contract/:id", controller.DeleteContract)
+
+        router.GET("/contracttype", controller.GetContractTypes)
+		// main.go หรือไฟล์ที่ใช้ตั้งค่า router
+		router.Static("/uploads", "./uploads")
+		router.PUT("/room/:id", controller.UpdateRoomType)
+		router.PUT("/contract/:id/status", controller.ChangeContractStatus)
+
 }
 
     r.GET("/", func(c *gin.Context) {

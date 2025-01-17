@@ -178,3 +178,24 @@ func DeleteRoom(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": "ลบข้อมูลห้องพักสำเร็จ"})
 }
+
+func UpdateRoomType(c *gin.Context) {
+	roomID := c.Param("id")
+	var room entity.Room // ใช้ entity.Room แทน models.Room
+
+	// ค้นหาห้องตาม roomID
+	db := config.DB()
+	if err := db.First(&room, roomID).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Room not found"})
+		return
+	}
+
+	// อัปเดต room_type_id ของห้อง
+	room.RoomTypeID = 2 // เปลี่ยนค่าเป็น room type ที่ต้องการ (ตัวอย่างนี้เป็นประเภทที่ 2)
+	if err := db.Save(&room).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update room"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Room type updated successfully"})
+}
