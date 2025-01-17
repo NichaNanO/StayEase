@@ -47,6 +47,11 @@ func SetupDatabase() {
 		&entity.Request{},
 		&entity.Status{},
 		&entity.Type{},
+
+		&entity.Contract{},
+		&entity.ContractStatus{},
+		&entity.ContractType{},
+		&entity.ContractDocument{},
 	)
 
 	GenderMale := entity.Gender{Name: "ชาย"}
@@ -150,4 +155,34 @@ func SetupDatabase() {
 	db.FirstOrCreate(employee, &entity.Employee{
 		Email: "ITAdmin@stayease.com",
 	})
+
+	contractThreeTypeMonth := entity.ContractType{
+        ContractName:   "3 เดือน",
+        MonthlyRent:    5000,
+        DurationMonths: 3,
+    }
+    contractSixTypeMonth := entity.ContractType{
+        ContractName:   "6 เดือน",
+        MonthlyRent:    5000,
+        DurationMonths: 6,
+    }
+	contractNineTypeMonth := entity.ContractType{
+        ContractName:   "9 เดือน",
+        MonthlyRent:    5000,
+        DurationMonths: 9,
+    }
+
+    db.FirstOrCreate(&contractThreeTypeMonth, &entity.ContractType{ContractName: "3 เดือน"})
+    db.FirstOrCreate(&contractSixTypeMonth, &entity.ContractType{ContractName: "6 เดือน"})
+	db.FirstOrCreate(&contractNineTypeMonth, &entity.ContractType{ContractName: "9 เดือน"})
+
+	contractStatusActive := entity.ContractStatus{
+		Status: "ยังไม่หมดสัญญา",
+	}
+	contractStatusExpired := entity.ContractStatus{
+		Status: "หมดสัญญา",
+	}
+
+	db.FirstOrCreate(&contractStatusActive, &entity.ContractStatus{Status: "ยังไม่หมดสัญญา"})
+	db.FirstOrCreate(&contractStatusExpired, &entity.ContractStatus{Status: "หมดสัญญา"})
 }
