@@ -27,9 +27,18 @@ import MemberEdit from "../Pages/Member/edit/editMember"
 import Parcel from "../Pages/Parcel/parcel"
 import ParcelCreate from "../Pages/Parcel/create/createParcel"
 import ParcelEdit from "../Pages/Parcel/edit/editParcel";
-
 import GetParcel from "../Pages/Parcel/getParcel/listGetParcel";
 import ParcelPickup from "../Pages/Parcel/getParcel/pickupParcel";
+
+//ระบบบริการหอพัก
+
+import Work from "../Pages/Work/create/listwork.tsx";
+import WorkCreate from "../Pages/Work/create/createWork.tsx";
+import ListAssignWork from "../Pages/Work/assign/listWork.tsx";
+import AssignWork from "../Pages/Work/assign/assignWork.tsx";
+import ListReportWork from "../Pages/Work/finish/listReportWork.tsx";
+import CompleteWork from "../Pages/Work/finish/completeWork.tsx";
+
 
 const { Content } = Layout;
 
@@ -98,6 +107,13 @@ const FullLayout: React.FC = () => {
                     <Route path="/parcel/edit/:id" element={<ParcelEdit />} />
                     <Route path="/parcels" element={<GetParcel />} />
                     <Route path="/parcels/edit/:id" element={<ParcelPickup />} />
+
+                    <Route path="/work" element={<Work />} />
+                    <Route path="/work/create" element={<WorkCreate />} />
+                    <Route path="/assignWork" element={<ListAssignWork />} />
+                    <Route path="/assignWork/edit/:id" element={<AssignWork />} />
+                    <Route path="/completeWork" element={<ListReportWork />} />
+                    <Route path="/completeWork/edit/:id" element={<CompleteWork />} />
 
 
 

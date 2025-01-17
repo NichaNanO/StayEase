@@ -94,15 +94,15 @@ function HeaderComponent() {
             icon: <TeamOutlined />,
           },
           {
-            label: <Link to="/">มอบหมายงาน</Link>,
+            label: <Link to="/work">ขอรับบริการ</Link>,
             key: "Work",
             icon: <TeamOutlined />,
           },
-          {
-            label: <Link to="/">รายงานการทำงาน</Link>,
-            key: "Report",
-            icon: <TeamOutlined />,
-          },
+          // {
+          //   label: <Link to="/">รายงานการทำงาน</Link>,
+          //   key: "Report",
+          //   icon: <TeamOutlined />,
+          // },
         ],
       },
     ];

@@ -12,6 +12,8 @@ import { TypeInterface } from "../../interfaces/Type";
 
 //ระบบแจ้งรับพัสดุ
 import { ParcelInterface } from "../../interfaces/IParcel";
+//ระบบบริการหอพัก
+import { WorkInterface } from "../../interfaces/IWork";
 
 const apiUrl = "http://localhost:8000";
 const Authorization = localStorage.getItem("token");
@@ -418,6 +420,64 @@ async function GetIdentifyStatus() {
     .catch((e) => e.response);
 }
 
+//Work
+async function CreateWork(data: WorkInterface) {
+  return await axios
+    .post(`${apiUrl}/work`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetWorks() {
+  return await axios
+    .get(`${apiUrl}/works`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetWorkByID(id: string) {
+  return await axios
+    .get(`${apiUrl}/work/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function AssignedWork(id: string | undefined, data: WorkInterface) {
+  return await axios
+    .patch(`${apiUrl}/assignedWork/${id}`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function CompletedWork(id: string | undefined, data: WorkInterface) {
+  return await axios
+    .patch(`${apiUrl}/completedWork/${id}`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteWorkByID(id: string | undefined) {
+  return await axios
+    .delete(`${apiUrl}/work/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+//ServiceType
+async function GetServiceType() {
+  return await axios
+    .get(`${apiUrl}/serviceType`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+//TaskStatus
+async function GetTaskStatus() {
+  return await axios
+    .get(`${apiUrl}/taskStatus`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
 export {
   SignIn,
   
@@ -479,4 +539,15 @@ export {
   DeleteParcelByID,
   GetItemStatus,
   GetIdentifyStatus,
+
+  //ระบบบริการหอพัก
+  CreateWork,
+  GetWorks,
+  GetWorkByID,
+  AssignedWork,
+  CompletedWork,
+  DeleteWorkByID,
+
+  GetServiceType,
+  GetTaskStatus,
 }

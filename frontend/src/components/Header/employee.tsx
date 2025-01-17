@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Layout, ConfigProvider, MenuProps, Menu, message, Modal , Dropdown } from 'antd';
-import { BookOutlined, HomeOutlined, AppstoreOutlined, LogoutOutlined, SearchOutlined , UserOutlined , ProductOutlined,FormOutlined} from '@ant-design/icons';
+import { BookOutlined, HomeOutlined, AppstoreOutlined, LogoutOutlined, SearchOutlined , UserOutlined , ProductOutlined,FormOutlined,TeamOutlined,CheckSquareOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -86,10 +86,33 @@ function HeaderComponent() {
       ],
     },
     {
-      label: <Link to="/">รายงานการทำงาน</Link>,
-      key: "C",
-      icon: <HomeOutlined />,
+      label: "บริการ",
+      key: "Serve",
+      icon: <TeamOutlined />,
+      popupClassName: "custom-submenu",
+      children: [
+        // {
+        //   label: <Link to="/">ตรวจสอบการเงิน</Link>,
+        //   key: "Money",
+        //   icon: <RobotOutlined />,
+        // },
+        // {
+        //   label: <Link to="/assignWork">มอบหมายงาน</Link>,
+        //   key: "assignWork",
+        //   icon: <SolutionOutlined />,
+        // },
+        {
+          label: <Link to="/completeWork">รายงานการทำงาน</Link>,
+          key: "completeWork",
+          icon: <CheckSquareOutlined />,
+        },
+      ],
     },
+    // {
+    //   label: <Link to="/">รายงานการทำงาน</Link>,
+    //   key: "C",
+    //   icon: <HomeOutlined />,
+    // },
   ];
   
   const onClick: MenuProps['onClick'] = (e) => {

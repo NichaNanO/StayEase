@@ -31,7 +31,15 @@ const EditParcel = Loadable(lazy(() => import("../components/Pages/Parcel/edit/e
 
 const GetYouParcel = Loadable(lazy(() => import("../components/Pages/Parcel/getParcel/listGetParcel")))
 const PickupParcel = Loadable(lazy(() => import("../components/Pages/Parcel/getParcel/pickupParcel")))
+// ระบบบริการหอพัก
+const GetWork = Loadable(lazy(() => import("../components/Pages/Work/create/listwork")))
+const CreateTheWork = Loadable(lazy(() => import("../components/Pages/Work/create/createWork")))
 
+const ListWork = Loadable(lazy(() => import("../components/Pages/Work/assign/listWork")))
+const AssignWork = Loadable(lazy(() => import("../components/Pages/Work/assign/assignWork")))
+
+const ListReportWork = Loadable(lazy(() => import("../components/Pages/Work/finish/listReportWork")))
+const CompleteWork = Loadable(lazy(() => import("../components/Pages/Work/finish/completeWork")))
 const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
 
     const employeeRoutes = [
@@ -92,6 +100,40 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
       },
     ];
 
+     //ระบบบริการหอพัก
+    const WorkRoutes = [
+      {
+        path: "/work",
+        element: <GetWork />,
+      },
+      {
+        path: "/work/create",
+        element: <CreateTheWork />,
+      },
+    ];
+    const AssignWorkRoutes = [
+      {
+        path: "/assignWork",
+        element: <ListWork />,
+      },
+      {
+        path: "/assignWork/edit/:id",
+        element: <AssignWork />,
+      },
+
+    ];
+    const CompleteWorkRoutes = [
+      {
+        path: "/completeWork",
+        element: <ListReportWork />,
+      },
+      {
+        path: "/completeWork/edit/:id",
+        element: <CompleteWork />,
+      },
+
+    ];
+
     return {
         path: "/",
         element: isLoggedIn ? <FullLayout /> : <LoginPages />,
@@ -111,8 +153,11 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
         {
           path: "/parcels",
           children: GetParcelRoutes,
-        },
-
+        }, 
+        {
+          path: "/work",
+          children: WorkRoutes,
+        }, 
         ...(role === "Employee" || role === "Manager" ? [
           // {
           //   path: "/room",
@@ -121,6 +166,10 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
           {
             path: "/parcel",
             children: ParcelRoutes,
+          },
+          {
+            path: "/completeWork",
+            children: CompleteWorkRoutes,
           },
         ] : []),
 
@@ -142,8 +191,12 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
           //   element: <FacilityManager/>,
           // }
           {
-            path: "/parcel",
-            children: ParcelRoutes,
+            path: "/assignWork",
+            children: AssignWorkRoutes,
+          },
+          {
+            path: "/completeWork",
+            children: CompleteWorkRoutes,
           },
         ] : []),
 

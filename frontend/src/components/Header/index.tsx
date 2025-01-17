@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Layout, ConfigProvider, MenuProps, Menu, message  , Dropdown } from 'antd';
-import { IdcardOutlined, TeamOutlined, AppstoreOutlined , LogoutOutlined , HomeOutlined , SmileOutlined , RobotOutlined , ProductOutlined ,FormOutlined } from '@ant-design/icons';
+import { IdcardOutlined, TeamOutlined, AppstoreOutlined , LogoutOutlined , HomeOutlined , SmileOutlined , RobotOutlined , ProductOutlined ,FormOutlined,CheckSquareOutlined,SolutionOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -154,14 +154,14 @@ function HeaderComponent() {
           icon: <RobotOutlined />,
         },
         {
-          label: <Link to="/">มอบหมายงาน</Link>,
-          key: "Work",
-          icon: <SmileOutlined />,
+          label: <Link to="/assignWork">มอบหมายงาน</Link>,
+          key: "assignWork",
+          icon: <SolutionOutlined />,
         },
         {
-          label: <Link to="/">รายงานการทำงาน</Link>,
-          key: "Report",
-          icon: <SmileOutlined />,
+          label: <Link to="/completeWork">รายงานการทำงาน</Link>,
+          key: "completeWork",
+          icon: <CheckSquareOutlined />,
         },
       ],
     },
