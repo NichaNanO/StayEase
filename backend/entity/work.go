@@ -27,4 +27,8 @@ type Work struct{
 	// FK ประเภทงาน
 	ServiceTypeID uint `valid:"required~ServiceTypeID is required"`
 	ServiceType ServiceType `gorm:"foreignKey:ServiceTypeID"`
+
+	//FK ห้อง
+	RoomID        uint
+	Room          Room        `gorm:"foreignKey:RoomID"`
 }

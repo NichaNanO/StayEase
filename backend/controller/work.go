@@ -15,7 +15,7 @@ func GetWorks(c *gin.Context) {
 	var works []entity.Work
  
 	db := config.DB()
-	results := db.Preload("TaskStatus").Preload("ServiceType").Preload("Employee").Preload("Member").Order("created_at Desc").Find(&works)
+	results := db.Preload("TaskStatus").Preload("ServiceType").Preload("Employee").Preload("Member").Preload("Room").Order("created_at Desc").Find(&works)
 
 	if results.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
@@ -29,7 +29,7 @@ func GetWorkByID(c *gin.Context) {
 	var work entity.Work
 
 	db := config.DB()
-	results := db.Preload("TaskStatus").Preload("ServiceType").Preload("Employee").Preload("Member").First(&work, ID)
+	results := db.Preload("TaskStatus").Preload("ServiceType").Preload("Employee").Preload("Member").Preload("Room").First(&work, ID)
 	if results.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": results.Error.Error()})
 		return
@@ -74,6 +74,11 @@ func CreateWork(c *gin.Context) {
 		member = entity.Member{} // ใช้ค่าเริ่มต้น
 	}
 
+	var room entity.Room
+	if err := db.First(&room, work.RoomID).Error; err != nil {
+		room = entity.Room{} // ใช้ค่าเริ่มต้น
+	}
+
 	u := entity.Work{
 		Description: work.Description, 
 		StartDate:  work.StartDate,  
@@ -91,6 +96,9 @@ func CreateWork(c *gin.Context) {
 
 		EmployeeID: work.EmployeeID,
 		Employee : employee,
+
+		RoomID: work.RoomID,
+		Room: room,
 	} 
 
 	if err := db.Create(&u).Error; err != nil {

@@ -14,7 +14,7 @@ import {
   DatePicker
 } from "antd";
 
-import { GetWorkByID, CompletedWork, GetEmployees,GetMembers,GetTaskStatus,GetServiceType,GetPositions} from "../../../../services/https";
+import { GetWorkByID, CompletedWork, GetEmployees,GetMembers,GetTaskStatus,GetServiceType,GetPositions,GetRooms} from "../../../../services/https";
 import { useNavigate, Link, useParams } from "react-router-dom";
 
 
@@ -24,6 +24,7 @@ import { MemberInterface } from "../../../../interfaces/Member";
 import { TaskStatusInterface } from "../../../../interfaces/ITaskStatus";
 import { ServiceTypeInterface } from "../../../../interfaces/IServiceType";
 import { PositionInterface } from "../../../../interfaces/Position";
+import { RoomInterface } from "../../../../interfaces/Room";
 
 import dayjs from "dayjs";
 import "dayjs/locale/th";
@@ -41,6 +42,7 @@ function CompleteWork() {
     const [members, setMembers] = useState<MemberInterface[]>([]);
     const [taskStatus, setTaskStatus] = useState<TaskStatusInterface[]>([]);
     const [serviceType, setServiceType] = useState<ServiceTypeInterface[]>([]);
+    const [rooms, setRooms] = useState<RoomInterface[]>([]);
 
     const [positions, setPositions] = useState<PositionInterface[]>([]); // Store positions data
 
@@ -66,6 +68,7 @@ function CompleteWork() {
                 MemberID: res.data.MemberID,
                 EmployeeID: res.data.EmployeeID,
                 ServiceTypeID: res.data.ServiceTypeID,
+                RoomID: res.data.RoomID,
             });          
         } else {
           messageApi.open({
@@ -155,6 +158,21 @@ function CompleteWork() {
           messageApi.error("เกิดข้อผิดพลาดในการดึงข้อมูล");
         }
       };
+      const getRooms = async () => {
+        try {
+          const res = await GetRooms(); // Fetch data from the API
+    
+          if (res.status === 200) {
+            setRooms(res.data); // Set the data from the API response
+          } else {
+            setRooms([]);
+            messageApi.error(res.data.error || "ไม่สามารถดึงข้อมูลได้");
+          }
+        } catch (error) {
+          setRooms([]);
+          messageApi.error("เกิดข้อผิดพลาดในการดึงข้อมูล");
+        }
+      };
 
     const onFinish = async (values: WorkInterface) => {   
         const res = await CompletedWork(id, values);
@@ -188,6 +206,7 @@ function CompleteWork() {
         getMembers();
         getServiceType();
         getPositions();
+        getRooms();
     }, [id]);
 
     return (
@@ -212,6 +231,22 @@ function CompleteWork() {
                 >
                   <Input 
                   disabled/>
+                </Form.Item>
+              </Col>
+              <Col xs={24} sm={24} md={24} lg={24} xl={12}>
+                <Form.Item
+                  label="ห้อง"
+                  name="RoomID"
+                >
+                  <Select
+                    id="randomRoomID"
+                    style={{ width: "100%" }}
+                    disabled
+                    options={rooms.map((rooms) => ({
+                      value: rooms.ID,
+                      label: rooms.RoomName,
+                    }))}
+                  />
                 </Form.Item>
               </Col>
               

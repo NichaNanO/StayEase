@@ -38,6 +38,16 @@ func TestDescriptionWork(t *testing.T) {
 		GenderID:uint(1),
 		PositionID:uint(1),
 	}
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
 	t.Run(`Description is required`, func(t *testing.T) {
 		StartDate, _ := time.Parse(time.RFC3339, "2024-11-30T17:00:00Z")
 		FinishDate, _ := time.Parse(time.RFC3339, "2024-12-27T17:00:00Z")
@@ -54,6 +64,8 @@ func TestDescriptionWork(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -80,6 +92,8 @@ func TestDescriptionWork(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -118,6 +132,16 @@ func TestStartDate(t *testing.T) {
 		GenderID:uint(1),
 		PositionID:uint(1),
 	}
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
 
 	t.Run(`StartDate is required`, func(t *testing.T) {
 		//StartDate, _ := time.Parse(time.RFC3339, "2024-11-30T17:00:00Z")
@@ -135,6 +159,8 @@ func TestStartDate(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -161,6 +187,8 @@ func TestStartDate(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -199,6 +227,16 @@ func TestWorkExpenses(t *testing.T) {
 		GenderID:uint(1),
 		PositionID:uint(1),
 	}
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
 	t.Run(`WorkExpenses must be a positive number`, func(t *testing.T) {
 		StartDate, _ := time.Parse(time.RFC3339, "2024-11-30T17:00:00Z")
 		FinishDate, _ := time.Parse(time.RFC3339, "2024-12-27T17:00:00Z")
@@ -215,6 +253,8 @@ func TestWorkExpenses(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -241,6 +281,8 @@ func TestWorkExpenses(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -279,6 +321,16 @@ func TestMemberIDWork(t *testing.T) {
 		GenderID:uint(1),
 		PositionID:uint(1),
 	}
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
 	t.Run(`MemberID is required`, func(t *testing.T) {
 		StartDate, _ := time.Parse(time.RFC3339, "2024-11-30T17:00:00Z")
 		FinishDate, _ := time.Parse(time.RFC3339, "2024-12-27T17:00:00Z")
@@ -295,6 +347,8 @@ func TestMemberIDWork(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             0,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -321,6 +375,8 @@ func TestMemberIDWork(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -359,6 +415,16 @@ func TestTaskStatusID(t *testing.T) {
 		GenderID:uint(1),
 		PositionID:uint(1),
 	}
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
 	t.Run(`TaskStatusID is required`, func(t *testing.T) {
 		StartDate, _ := time.Parse(time.RFC3339, "2024-11-30T17:00:00Z")
 		FinishDate, _ := time.Parse(time.RFC3339, "2024-12-27T17:00:00Z")
@@ -375,6 +441,8 @@ func TestTaskStatusID(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -401,6 +469,8 @@ func TestTaskStatusID(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -439,6 +509,16 @@ func TestServiceTypeID(t *testing.T) {
 		GenderID:uint(1),
 		PositionID:uint(1),
 	}
+	room := entity.Room{
+		RoomName:   "7101",
+			RoomRent:   2900,
+			RoomLimit:  2,
+			DateCreate: time.Now(),
+			RoomTypeID: uint(1),
+			PetAllowID: uint(1),
+			EmployeeID: uint(1),
+			Employee: employee,
+	}
 	t.Run(`ServiceTypeID is required`, func(t *testing.T) {
 		StartDate, _ := time.Parse(time.RFC3339, "2024-11-30T17:00:00Z")
 		FinishDate, _ := time.Parse(time.RFC3339, "2024-12-27T17:00:00Z")
@@ -455,6 +535,8 @@ func TestServiceTypeID(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)
@@ -481,6 +563,8 @@ func TestServiceTypeID(t *testing.T) {
 			Employee: 		employee,
 			MemberID:             1,
 			Member: 		member,
+			RoomID:          1,
+			Room: room,
 		}
 
 		ok, err := govalidator.ValidateStruct(parcel)

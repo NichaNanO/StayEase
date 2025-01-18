@@ -10,5 +10,6 @@ export interface WorkInterface {
     ServiceTypeID?: number;
     MemberID?: number;
     EmployeeID?: number;
+    RoomID?: number;
 
 }

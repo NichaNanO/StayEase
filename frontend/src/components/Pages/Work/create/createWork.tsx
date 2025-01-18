@@ -18,8 +18,8 @@ import {
 import { WorkInterface } from "../../../../interfaces/IWork";
 import { ServiceTypeInterface } from "../../../../interfaces/IServiceType";
 import { MemberInterface } from "../../../../interfaces/Member";
-
-import {  CreateWork, GetServiceType, GetMembers } from "../../../../services/https";
+import { RoomInterface } from "../../../../interfaces/Room";
+import {  CreateWork, GetServiceType, GetMembers,GetRooms } from "../../../../services/https";
 
 import { useNavigate, Link } from "react-router-dom";
 
@@ -30,6 +30,7 @@ function WorkCreate() {
 
   const [serviceType, setServiceType] = useState<ServiceTypeInterface[]>([]);
   const [members, setMembers] = useState<MemberInterface[]>([]);
+  const [rooms, setRooms] = useState<RoomInterface[]>([]);
 
   const getmembers = async () => {
     try {
@@ -63,9 +64,26 @@ function WorkCreate() {
     }
   };
 
+  const getRooms = async () => {
+    try {
+      const res = await GetRooms(); // Fetch data from the API
+
+      if (res.status === 200) {
+        setRooms(res.data); // Set the data from the API response
+      } else {
+        setRooms([]);
+        messageApi.error(res.data.error || "ไม่สามารถดึงข้อมูลได้");
+      }
+    } catch (error) {
+      setRooms([]);
+      messageApi.error("เกิดข้อผิดพลาดในการดึงข้อมูล");
+    }
+  };
+
   useEffect(() => {
     getServiceType();
     getmembers();
+    getRooms();
   }, []);
 
   
@@ -160,7 +178,28 @@ function WorkCreate() {
                   />
                 </Form.Item>
             </Col>
-              
+            <Col xs={24} sm={24} md={24} lg={24} xl={12}>
+                <Form.Item
+                  label="ห้อง"
+                  name="RoomID"
+                >
+                  <Select
+                    id="randomRoomID"
+                    placeholder="กรุณาเลือกห้อง"
+                    style={{ width: "100%" }}
+                    showSearch // เปิดใช้งานการค้นหา
+                    filterOption={(input, option) => {
+                      // กรองตัวเลือกจากชื่อและตำแหน่ง
+                      const label = option?.label || '';
+                      return label.toLowerCase().includes(input.toLowerCase());
+                    }}
+                    options={rooms.map((rooms) => ({
+                      value: rooms.ID,
+                      label: rooms.RoomName,
+                    }))}
+                  />
+                </Form.Item>
+            </Col> 
             <Col xs={24} sm={24} md={24} lg={24} xl={12}>
                 <Form.Item
                   label="วันเวลาที่ต้องการรับบริการ"

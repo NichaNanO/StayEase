@@ -30,6 +30,13 @@ export default function ListReportWork() {
           key: "description",
         },
         {
+          title: "ห้อง",
+          key: "Room",
+          render: (record) => <>
+          {record.Room?.RoomName ? `${record.Room.RoomName}` : "ไม่มี"}
+        </>,
+        },
+        {
           title: "เวลาเริ่มทำงาน",
           dataIndex: "StartDate",
           key: "start_date",

@@ -48,6 +48,21 @@ export default function Work() {
         </>,
         },
         {
+          title: "ห้อง",
+          key: "Room",
+          render: (record) => <>
+          {record.Room?.RoomName ? `${record.Room.RoomName}` : "ไม่มี"}
+        </>,
+        },
+        // {
+        //   title: "ห้อง",
+        //   key: "Room",
+        //   render: (record) => {
+        //     console.log("Record Room:", record.Room);  // Debugging
+        //     return <>{record.Room?.RoomName || "ไม่มี"}</>;
+        //   },
+        // },
+        {
           title: "ผู้ยื่นคำขอ",
           key: "Member",
           render: (record) => <>
