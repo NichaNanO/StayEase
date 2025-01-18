@@ -165,11 +165,14 @@ const CreateContract: React.FC = () => {
           setImageUrl(null);
 
           // กลับไปยังหน้ารายการสัญญา
-          if (pdfUrl) {
-            window.open(pdfUrl, "_blank");
-          } else {
-            message.error("ไม่พบ URL ของ PDF");
-          }
+          // if (pdfUrl) {
+          //   window.open(pdfUrl, "_blank");
+          // } else {
+          //   message.error("ไม่พบ URL ของ PDF");
+          // }
+          setTimeout(() => {
+            navigate("/contracts");
+          }, 2000);
         } else {
           message.error("การอัปเดตห้องล้มเหลว");
         }
@@ -235,7 +238,7 @@ const CreateContract: React.FC = () => {
         </Form.Item>
 
         <Form.Item label="อัปโหลดรูปภาพบัตรประชาชน" name="image">
-          <ImgCrop rotationSlider>
+          <ImgCrop rotationSlider aspect={16 / 9}>
             <Upload
               fileList={fileList}
               onChange={({ fileList: newFileList }) => setFileList(newFileList)}
