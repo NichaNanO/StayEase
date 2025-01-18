@@ -9,6 +9,7 @@ import { ContractInterface } from "../../../../interfaces/IContract";
 import { ContractTypeInterface } from "../../../../interfaces/IContractType";
 import axios from "axios";
 import ImgCrop from "antd-img-crop"; // Import ImgCrop for cropping
+import "./EditContract.css";
 
 const EditContract: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -176,7 +177,7 @@ const EditContract: React.FC = () => {
         employee_id: employeeId,                // employee_id
         room_id: values.roomId,                 // room_id
         contract_type_id: values.contractTypesID, // contract_type_id
-        status_id: 0,                           // status_id (กำหนดให้เป็น 0 ตามที่ต้องการ)
+        status_id: values.status_id,                           // status_id (กำหนดให้เป็น 0 ตามที่ต้องการ)
         ImageURL: fileList[0]?.thumbUrl || null,
         Signature: signature,     
         room: values.roomId,
@@ -203,7 +204,7 @@ const EditContract: React.FC = () => {
   }
 
   return (
-    <div style={{ padding: "20px", background: "linear-gradient(to bottom, #e0eafc, #cfdef3)" }}>
+    <div className="edit-contract-container">
       {contextHolder}
       <Form
         form={form}
@@ -293,6 +294,12 @@ const EditContract: React.FC = () => {
           </Button>
           <Button style={{ marginLeft: "10px" }} onClick={() => form.resetFields()}>
             รีเซ็ตข้อมูล
+          </Button>
+          <Button
+            style={{ width: "32%", fontSize: "16px", fontWeight: "500" }}
+            onClick={() => navigate("/contracts")}
+          >
+            ย้อนกลับ
           </Button>
         </div>
       </Form>

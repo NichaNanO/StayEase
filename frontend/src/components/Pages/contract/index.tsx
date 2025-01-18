@@ -54,8 +54,9 @@ function ContractPage() {
     },
     {
       title: "สถานะ",
-      dataIndex: "status_id",
-      key: "status_id",
+      render: (_text, record) => (
+        <>{record.status ? record.status.Status : "ไม่พบข้อมูล"}</>
+      ),
     },
     {
       title: "ดูสัญญา",
@@ -63,9 +64,9 @@ function ContractPage() {
       render: (record) => {
         const pdfUrl = `/uploads/contracts/contract_${record.id}.pdf`; // ระบุ URL ของ PDF ให้ตรงกับ Backend
         const handleViewPDF = () => {
-          window.location.href = pdfUrl; // เปิดไฟล์ PDF ในแท็บเดิม
+          window.open(pdfUrl, "_blank"); // เปิดไฟล์ PDF ในแท็บใหม่
         };
-
+    
         return (
           <Button type="primary" onClick={handleViewPDF}>
             ดู PDF

@@ -7,7 +7,6 @@ type Contract struct {
     StartDate       time.Time `valid:"required~StartDate is required"`
     EndDate         time.Time `valid:"required~EndDate is required"`
     SecurityDeposit uint      `valid:"required~SecurityDeposit is required"`
-    Note            string     
     ImageURL      string `valid:"required~ImageURL is required"`      // URL ของรูปภาพ
     Signature     string `valid:"required~Signature is required"`    // URL ของลายเซ็นต์
 

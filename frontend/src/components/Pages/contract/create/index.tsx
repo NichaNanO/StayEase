@@ -9,7 +9,7 @@ import { ContractTypeInterface } from "../../../../interfaces/IContractType";
 import ImgCrop from "antd-img-crop";
 import { RoomTypeInterface } from "../../../../interfaces/RoomType";
 import { useNavigate } from "react-router-dom";
-import "./CreateContract.css"; // เพิ่มไฟล์ CSS สำหรับจัดการสไตล์
+import "./CreateContract.css";
 
 const CreateContract: React.FC = () => {
   const [form] = Form.useForm();
@@ -31,6 +31,7 @@ const CreateContract: React.FC = () => {
   const [previewVisible, setPreviewVisible] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
   const [previewTitle, setPreviewTitle] = useState("");
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
 
   const onChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
     setFileList(newFileList);
@@ -141,6 +142,9 @@ const CreateContract: React.FC = () => {
       });
 
       if (response.status === 201) {
+        // ดึง PDF URL จาก response
+        setPdfUrl(response.data.pdf_url);
+
         // อัปเดตสถานะห้อง
         const updateRoomResponse = await axios.put(
           `${apiUrl}/room/${values.roomId}`,
@@ -155,18 +159,22 @@ const CreateContract: React.FC = () => {
         );
 
         if (updateRoomResponse.status === 200) {
-          message.success("บันทึกข้อมูลสำเร็จ!");
+          message.success("ทำสัญญาเช่าเสร็จสิ้น");
           form.resetFields();
           clearSignature();
           setImageUrl(null);
 
           // กลับไปยังหน้ารายการสัญญา
-          navigate("/contracts");
+          if (pdfUrl) {
+            window.open(pdfUrl, "_blank");
+          } else {
+            message.error("ไม่พบ URL ของ PDF");
+          }
         } else {
           message.error("การอัปเดตห้องล้มเหลว");
         }
       } else {
-        throw new Error("การบันทึกข้อมูลล้มเหลว");
+        throw new Error("ไม่สามารถทำสัญญาเช่าได้");
       }
     } catch (error: any) {
       message.error(error.message || "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง");
@@ -174,6 +182,7 @@ const CreateContract: React.FC = () => {
       setIsSubmitting(false);
     }
   };
+
 
   return (
     <div className="create-contract-container">
@@ -279,7 +288,7 @@ const CreateContract: React.FC = () => {
             ย้อนกลับ
           </Button>
         </div>
-      </Form>
+      </Form> 
 
       <Modal
         visible={previewVisible}

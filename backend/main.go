@@ -117,7 +117,7 @@ func main() {
 
         router.GET("/contracttype", controller.GetContractTypes)
 		// main.go หรือไฟล์ที่ใช้ตั้งค่า router
-		router.Static("/uploads", "./uploads")
+		router.Static("/uploads", "./uploads/contracts")
 		router.PUT("/room/:id", controller.UpdateRoomType)
 		router.PUT("/contract/:id/status", controller.ChangeContractStatus)
 

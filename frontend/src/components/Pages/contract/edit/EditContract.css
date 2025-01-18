@@ -1,0 +1,38 @@
+.edit-contract-container {
+    padding: 30px;
+    background-color: #fff; /* เปลี่ยนพื้นหลังเป็นสีขาว */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ดูมีมิติ */
+    max-width: 700px;
+    margin: 30px auto; /* จัดกึ่งกลางหน้าจอ */
+  }
+  
+  .edit-contract-header {
+    font-size: 28px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 20px;
+  }
+  
+  .signature-canvas-container {
+    margin-top: 20px;
+    text-align: center;
+  }
+  
+  .signature-canvas {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .create-contract-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .create-contract-buttons button {
+    width: 32%;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  

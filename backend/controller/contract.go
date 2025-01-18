@@ -278,14 +278,14 @@ if err != nil {
     return
 }
 
-// URL ของไฟล์ PDF สำหรับส่งกลับไปที่ frontend
-pdfURL := fmt.Sprintf("http://localhost:5173/%s", pdfOutputFile)
+// URL ที่ถูกต้องสำหรับไฟล์ PDF
+pdfURL := fmt.Sprintf("http://localhost:8000/%s", pdfOutputFile)
 
 // บันทึกข้อมูล PDF ลงในฐานข้อมูล
 contractDocument := entity.ContractDocument{
     FileName:   fmt.Sprintf("contract_%d.pdf", contract.ID),
     UploadDate: time.Now(),
-    FileURL:    pdfOutputFile,
+    FileURL:    pdfURL, // ใช้ URL เต็ม
     Signature:  "SampleSignature",
     ContractID: contract.ID,
 }
@@ -300,6 +300,7 @@ c.JSON(http.StatusCreated, gin.H{
     "contract_id": contract.ID,
     "pdf_url":     pdfURL,
 })
+
 }
 
 
