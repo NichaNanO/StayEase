@@ -18,7 +18,7 @@ import {
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import moment from "moment";
-import logo from "../../assets/logo.png";
+import logo from "./assets/logo.png";
 import {
   GetRooms,
   GetFees,
