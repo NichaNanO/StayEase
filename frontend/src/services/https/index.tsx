@@ -16,6 +16,15 @@ import { ParcelInterface } from "../../interfaces/IParcel";
 import { WorkInterface } from "../../interfaces/IWork";
 import { ContractInterface } from "../../interfaces/IContract";
 
+//ระบบคำนวณค่าใช้จ่ายหอพัก
+import { Fee  ,FeeNoID} from "../../interfaces/IFee";
+import { UsageLog } from "../../interfaces/IUsageLog";
+import { Usage } from "../../interfaces/IUsage";
+import { ServiceCharge } from "../../interfaces/IServiceCharge.ts";
+//ระบบทำบิล
+import { BillInterface } from "../../interfaces/IBill.ts";
+import { PDFInterface } from "../../interfaces/IPDF.ts";
+
 const apiUrl = "http://localhost:8000";
 const Authorization = localStorage.getItem("token");
 const Bearer = localStorage.getItem("token_type");
@@ -531,6 +540,489 @@ async function ChangeContractStatus(id: string, newStatus: number) {
     .then((res) => res)
     .catch((e) => e.response);
 }
+
+//ระบบคำนวณค่าใช้จ่ายหอพัก
+const getAuthHeader = () => {
+  const token = localStorage.getItem("token"); 
+  const tokenType = localStorage.getItem("token_type") || "Bearer"; 
+};
+
+async function GetFees() {
+  const requestOption ={
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+    const res = await fetch(`${apiUrl}/fees`, requestOption).then((res) => {
+      if (res.status === 200) {
+        return res.json();
+      } else {
+        throw new Error("Response is not JSON format");
+      }
+    });
+    return res;
+}
+
+
+async function CreateFee(data: FeeNoID) {
+const requestOptions = {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(data),
+};
+
+try {
+  const res = await fetch(`${apiUrl}/fees`, requestOptions);
+  console.log(data);
+
+  if (res.ok) {
+    return await res.json();
+  } else {
+    const errorData = await res.json();
+    console.error("Error creating fee:", errorData);
+    return { success: false, message: errorData.error || "Unknown error" };
+  }
+} catch (error) {
+  console.error("Network error:", error);
+  return { success: false, message: "Network error occurred" };
+}
+}
+
+
+async function UpdateFee(id: number, feeData: Fee) {
+try {
+  const response = await axios.put(`${apiUrl}/fees/${id}`, feeData, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: getAuthHeader(),
+    },
+  });
+  
+
+  return response.data;
+} catch (error) {
+  throw new Error("Unable to update fee");
+}
+}
+async function DeleteFee(id: number) {
+  try {
+    const response = await axios.delete(`${apiUrl}/fees/${id}`, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    throw new Error("Unable to delete fee");
+  }
+}
+async function GetUsages() {
+  const requestOption ={
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+    const res = await fetch(`${apiUrl}/usages`, requestOption).then((res) => {
+      if (res.status === 200) {
+        return res.json();
+      } else {
+        throw new Error("Response is not JSON format");
+      }
+    });
+    return res;
+}
+
+async function GetUsageByYearMonth({ Year, Month }: { Year: number; Month: number }) {
+  const requestOptions = {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+  const queryParams = new URLSearchParams({ Year: Year.toString(), Month: Month.toString() }).toString();
+  const url = `${apiUrl}/usages/byyearmonth?${queryParams}`;
+
+  try {
+    const response = await fetch(url, requestOptions);
+
+    if (!response.ok) {
+      throw new Error(`Error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error("Failed to fetch usages:", error.message);
+      throw error; // ส่ง error กลับไป
+    } else {
+      console.error("An unexpected error occurred", error);
+      throw new Error("An unexpected error occurred");
+    }
+  }
+}
+async function UpdateUsage(id: number, usageData: Usage) {
+  try {
+    const response = await axios.put(`${apiUrl}/usages/${id}`, usageData, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: getAuthHeader(),
+      },
+    });
+    
+
+    return response.data;
+  } catch (error) {
+    throw new Error("Unable to update usage");
+  }
+}
+async function CreateUsage(data: Usage) {
+  const requestOptions = {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  };
+
+  try {
+    const res = await fetch(`${apiUrl}/usages`, requestOptions);
+    console.log(data);
+
+    if (res.ok) {
+      return await res.json();
+    } else {
+      const errorData = await res.json();
+      console.error("Error creating usage:", errorData);
+      return { success: false, message: errorData.error || "Unknown error" };
+    }
+  } catch (error) {
+    console.error("Network error:", error);
+    return { success: false, message: "Network error occurred" };
+  }
+}
+async function GetUsageLog() {
+  const requestOption ={
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+    const res = await fetch(`${apiUrl}/usagelog`, requestOption).then((res) => {
+      if (res.status === 200) {
+        return res.json();
+      } else {
+        throw new Error("Response is not JSON format");
+      }
+    });
+    return res;
+}
+
+
+async function UpdateUsageLog(RoomID: number, payload: Omit<UsageLog, 'RoomID' | 'ID'>) {
+  try {
+    const response = await axios.put(`${apiUrl}/usagelog/rooms/${RoomID}`, payload, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: getAuthHeader(),
+      },
+    });
+    
+
+    return response.data;
+  } catch (error) {
+    throw new Error("Unable to update usagelog");
+  }
+}
+async function GetServiceCharge() {
+  const requestOption ={
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+    const res = await fetch(`${apiUrl}/service`, requestOption).then((res) => {
+      if (res.status === 200) {
+        return res.json();
+      } else {
+        throw new Error("Response is not JSON format");
+      }
+    });
+    return res;
+}
+async function GetServiceByYearMonth({ Year, Month }: { Year: number; Month: number }) {
+  const requestOptions = {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+  const queryParams = new URLSearchParams({ Year: Year.toString(), Month: Month.toString() }).toString();
+  const url = `${apiUrl}/service/byyearmonth?${queryParams}`;
+
+  try {
+    const response = await fetch(url, requestOptions);
+
+    if (!response.ok) {
+      throw new Error(`Error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error("Failed to fetch usages:", error.message);
+      throw error; // ส่ง error กลับไป
+    } else {
+      console.error("An unexpected error occurred", error);
+      throw new Error("An unexpected error occurred");
+    }
+  }
+}
+async function CreateServiceCharge(data: ServiceCharge) {
+  const requestOptions = {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  };
+
+  try {
+    const res = await fetch(`${apiUrl}/service`, requestOptions);
+    console.log(data);
+
+    if (res.ok) {
+      return await res.json();
+    } else {
+      const errorData = await res.json();
+      console.error("Error creating servicecharge:", errorData);
+      return { success: false, message: errorData.error || "Unknown error" };
+    }
+  } catch (error) {
+    console.error("Network error:", error);
+    return { success: false, message: "Network error occurred" };
+  }
+}
+
+async function UpdateServiceCharge(RoomID: number, payload: Omit<ServiceCharge, 'RoomID' | 'ID'>) {
+  try {
+    const response = await axios.put(`${apiUrl}/service/rooms/${RoomID}`, payload, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: getAuthHeader(),
+      },
+    });
+    
+
+    return response.data;
+  } catch (error) {
+    throw new Error("Unable to update servicecharge");
+  }
+}
+
+// ระบบทำบิล
+async function GetBills() {
+  const requestOption ={
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+    const res = await fetch(`${apiUrl}/billings`, requestOption).then((res) => {
+      if (res.status === 200) {
+        return res.json();
+      } else {
+        throw new Error("Response is not JSON format");
+      }
+    });
+    return res;
+}
+
+async function CreateBill(data: BillInterface) {
+  const requestOptions = {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  };
+
+  try {
+    const res = await fetch(`${apiUrl}/billing`, requestOptions);
+    console.log(data);
+
+    if (res.ok) {
+      return await res.json();
+    } else {
+      const errorData = await res.json();
+      console.error("Error creating bill:", errorData);
+      return { success: false, message: errorData.error || "Unknown error" };
+    }
+  } catch (error) {
+    console.error("Network error:", error);
+    return { success: false, message: "Network error occurred" };
+  }
+}
+
+async function GetBillByMemberID(MemberID: number) {
+  try {
+    const response = await axios.get(`${apiUrl}/bills/${MemberID}`, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: getAuthHeader(),  // เพิ่ม header สำหรับการยืนยันตัวตน
+      },
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error("Unable to get bills:", error);
+    throw new Error("Unable to fetch bills");
+  }
+}
+
+async function GetGeneratedPDFByBillingID(billingID: number) {
+  const requestOptions = {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+  const url = `${apiUrl}/pdf/${billingID}`; // URL Endpoint สำหรับดึงข้อมูล PDF ตาม BillingID
+
+  try {
+    const response = await fetch(url, requestOptions);
+
+    if (!response.ok) {
+      throw new Error(`Error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json(); // แปลงข้อมูลจาก JSON
+    return data; // คืนค่า JSON ของข้อมูล PDF ที่ดึงมา
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error("Failed to fetch generated PDFs:", error.message);
+      throw error; // โยน Error ให้ฝั่งที่เรียกใช้
+    } else {
+      console.error("An unexpected error occurred", error);
+      throw new Error("An unexpected error occurred");
+    }
+  }
+}
+
+
+const UploadGeneratedPDF = async function ({
+  billingID,
+  file,
+}: {
+  billingID: number;
+  file: File;
+}) {
+  try {
+    const formData = new FormData();
+    formData.append("bill", JSON.stringify({ BillingID: billingID })); // ใส่ JSON string ของ BillingID
+    formData.append("file", file);
+
+    const response = await fetch(`${apiUrl}/pdf/upload`, {
+      method: "POST",
+      body: formData,
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to upload file: ${response.statusText}`);
+    }
+
+    // Return JSON response containing filePath from backend
+    return await response.json();
+  } catch (error) {
+    console.error("Error uploading PDF:", error);
+    throw error;
+  }
+};
+
+
+
+
+
+
+async function CreateGeneratedPDF(data: PDFInterface) {
+  const requestOptions = {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  };
+
+  try {
+    const res = await fetch(`${apiUrl}/pdf`, requestOptions);
+    console.log(data);
+
+    if (res.ok) {
+      return await res.json();
+    } else {
+      const errorData = await res.json();
+      console.error("Error creating pdf:", errorData);
+      return { success: false, message: errorData.error || "Unknown error" };
+    }
+  } catch (error) {
+    console.error("Network error:", error);
+    return { success: false, message: "Network error occurred" };
+  }
+}
+
+async function GetPDFstatus() {
+  const requestOption ={
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+    const res = await fetch(`${apiUrl}/pdfstatus`, requestOption).then((res) => {
+      if (res.status === 200) {
+        return res.json();
+      } else {
+        throw new Error("Response is not JSON format");
+      }
+    });
+    return res;
+}
+
+async function SavePDFLog(data: {
+  BillingID: number;
+  PDFStatusID: number;
+  ErrorMessage?: string;
+  MemberID: number;
+}) {
+  console.log("Sending log data to API:", data); 
+
+  try {
+    const res = await axios.post(`${apiUrl}/pdflog`, data, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (res.status === 200) {
+      console.log("Log saved successfully:", res.data);
+      return res.data;
+    } else {
+      console.error("Error saving log:", res);
+      return { success: false, message: "Failed to save log" };
+    }
+  } catch (error) {
+    console.error("Network error while saving log:", error);
+    return { success: false, message: "Network error occurred" };
+  }
+}
+
+
+
+
 export {
   SignIn,
   
@@ -617,5 +1109,32 @@ export {
   // GenerateReceipt,
   // GetAllPayments,
   // UpdatePaymentStatus,
-  ChangeContractStatus
+  ChangeContractStatus,
+
+  //ระบบคำนวณค่าใช้จ่ายหอพัก
+  GetFees,
+  CreateFee,
+  UpdateFee,
+  DeleteFee,
+  GetUsages,
+  GetUsageByYearMonth,
+  UpdateUsage,
+  CreateUsage,
+  GetUsageLog,
+  UpdateUsageLog,
+  GetServiceCharge,
+  GetServiceByYearMonth,
+  CreateServiceCharge,
+  UpdateServiceCharge,
+
+  //ระบบทำบิล
+  GetBills,
+  GetBillByMemberID,
+  CreateBill,
+  GetGeneratedPDFByBillingID,
+  UploadGeneratedPDF,
+  CreateGeneratedPDF,
+  GetPDFstatus,
+  SavePDFLog
+
 }
