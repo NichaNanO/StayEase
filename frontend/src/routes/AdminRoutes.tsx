@@ -45,6 +45,13 @@ const ContractPage = Loadable(lazy(() => import("../components/Pages/contract/in
 const CreateContract = Loadable(lazy(() => import("../components/Pages/contract/create/index")));
 const EditContract = Loadable(lazy(() => import("../components/Pages/contract/edit/index")));
 
+//ระบบคำนวณค่าใช้จ่ายหอพัก
+const Fee = Loadable(lazy(() => import("../components/Pages/Fee/index")));
+const Usage = Loadable(lazy(() => import("../components/Pages/Usage/index")));
+const Additional = Loadable(lazy(() => import("../components/Pages/Additional/index")));
+
+
+
 const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
 
     const employeeRoutes = [
@@ -154,6 +161,22 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
       },
     ];
 
+    //ระบบคำนวณค่าใช้จ่ายหอพัก
+    const CalculatorRoutes = [
+      {
+        path: "/usage",
+        element: <Usage />,
+      },
+      {
+        path: "/fee",
+        element: <Fee />,
+      },
+      {
+        path: "/additional",
+        element: <Additional />,
+      },
+    ];
+
     return {
         path: "/",
         element: isLoggedIn ? <FullLayout /> : <LoginPages />,
@@ -217,6 +240,19 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
           {
             path: "/completeWork",
             children: CompleteWorkRoutes,
+          }
+          ,
+          {
+            path: "/fee",
+            children: CalculatorRoutes,
+          },
+          {
+            path: "/usage",
+            children: CalculatorRoutes,
+          },
+          {
+            path: "/additional",
+            children: CalculatorRoutes,
           },...contractRoutes,
         ] : []),
 
