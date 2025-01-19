@@ -152,7 +152,7 @@ function ParcelCreate() {
     <div>
       {contextHolder}
       <Card>
-        <h1>เพิ่มข้อมูล พัสดุ</h1>
+        <h1>เพิ่มข้อมูลพัสดุ</h1>
         <Divider />
         <Form
           name="basic"
@@ -166,7 +166,7 @@ function ParcelCreate() {
           <Row gutter={[16, 0]}>
             <Col xs={24} sm={24} md={24} lg={24} xl={24}>
                 <Form.Item
-                  label="รูปประจำตัว"
+                  label="รูปพัสดุ"
                   name="ParcelPicture"
                   valuePropName="fileList"
                 >
