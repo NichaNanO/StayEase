@@ -2,7 +2,7 @@
   "id": "ed3b925b-b634-4f8f-94f6-12d2f953585c",
   "version": "2.0",
   "name": "Workentity",
-  "url": "http://localhost:5173/completeWork/edit/9",
+  "url": "http://localhost:5173/",
   "tests": [{
     "id": "363a5c54-1ed7-4dc9-8248-39dec20e71ff",
     "name": "addWorkTrue",
@@ -70,57 +70,64 @@
       ],
       "value": "ห้อง12142 เสียงดัง"
     }, {
-      "id": "ad40194e-9700-4b8f-bb0c-23f358e95e0e",
+      "id": "e1163ff3-2f79-47a4-928e-d58bcb7485c5",
       "comment": "",
       "command": "click",
-      "target": "css=.ant-picker-input",
+      "target": "id=randomRoomID",
       "targets": [
-        ["css=.ant-picker-input", "css:finder"],
-        ["xpath=//form[@id='basic']/div/div[4]/div/div/div[2]/div/div/div/div", "xpath:idRelative"],
-        ["xpath=//div[4]/div/div/div[2]/div/div/div/div", "xpath:position"]
+        ["id=randomRoomID", "id"],
+        ["css=#randomRoomID", "css:finder"],
+        ["xpath=//input[@id='randomRoomID']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[4]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
       ],
       "value": ""
     }, {
-      "id": "f740d5ba-63e8-43a6-98da-c2106b8f4baa",
+      "id": "791cab6c-af0c-4871-bb14-75cec4250a75",
       "comment": "",
       "command": "click",
-      "target": "css=.ant-picker-time-panel-column:nth-child(1) > .ant-picker-time-panel-cell:nth-child(9) > .ant-picker-time-panel-cell-inner",
+      "target": "xpath=//div[3]/div/div/div[2]/div/div/div/div/div",
       "targets": [
-        ["css=.ant-picker-time-panel-column:nth-child(1) > .ant-picker-time-panel-cell:nth-child(9) > .ant-picker-time-panel-cell-inner", "css:finder"],
-        ["xpath=//li[9]/div", "xpath:position"]
+        ["css=div:nth-child(6) .ant-select-item:nth-child(1) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[3]/div/div/div[2]/div/div/div/div/div", "xpath:position"]
       ],
       "value": ""
     }, {
-      "id": "6354ccc0-21b4-4878-8312-1869a4a6002d",
+      "id": "c2d61e48-f777-4cd2-9a5e-4e581fde58b4",
       "comment": "",
       "command": "click",
-      "target": "css=.ant-btn-sm > span",
+      "target": "id=randomStartDate",
       "targets": [
-        ["css=.ant-btn-sm > span", "css:finder"],
-        ["xpath=//li[2]/button/span", "xpath:position"],
-        ["xpath=//span[contains(.,'OK')]", "xpath:innerText"]
+        ["id=randomStartDate", "id"],
+        ["css=#randomStartDate", "css:finder"],
+        ["xpath=//input[@id='randomStartDate']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[5]/div/div/div[2]/div/div/div/div/input", "xpath:idRelative"],
+        ["xpath=//div[2]/div/div/div/div/input", "xpath:position"]
       ],
       "value": ""
     }, {
-      "id": "d2533f2b-ec4e-4d20-b438-b456e080de8e",
+      "id": "97b7e26a-b11b-4010-bdc1-1b69a4cddf6e",
       "comment": "",
       "command": "click",
-      "target": "css=.ant-btn-primary > span:nth-child(1)",
+      "target": "linkText=Now",
       "targets": [
-        ["css=.ant-btn-primary > span:nth-child(1)", "css:finder"],
+        ["linkText=Now", "linkText"],
+        ["css=.ant-picker-now-btn", "css:finder"],
+        ["xpath=//a[contains(text(),'Now')]", "xpath:link"],
+        ["xpath=//li/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Now')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "be7a2060-6a34-4f96-8ff3-413c443ea65d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-space-item > .ant-btn > span",
+      "targets": [
+        ["css=.ant-space-item > .ant-btn > span", "css:finder"],
         ["xpath=//form[@id='basic']/div[2]/div/div/div/div/div/div/div/div[2]/button/span", "xpath:idRelative"],
         ["xpath=//div[2]/button/span", "xpath:position"],
         ["xpath=//span[contains(.,'ยืนยัน')]", "xpath:innerText"]
-      ],
-      "value": ""
-    }, {
-      "id": "66ebd6ef-63ad-4edd-b68c-f81f94da34f2",
-      "comment": "",
-      "command": "click",
-      "target": "css=.ant-message-notice-content",
-      "targets": [
-        ["css=.ant-message-notice-content", "css:finder"],
-        ["xpath=//body/div[4]/div/div/div", "xpath:position"]
       ],
       "value": ""
     }, {
@@ -223,6 +230,29 @@
       ],
       "value": ""
     }, {
+      "id": "f6804a1e-9ed0-469f-a36c-117158506e83",
+      "comment": "",
+      "command": "click",
+      "target": "id=randomRoomID",
+      "targets": [
+        ["id=randomRoomID", "id"],
+        ["css=#randomRoomID", "css:finder"],
+        ["xpath=//input[@id='randomRoomID']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[4]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "24332c6c-8822-4611-a5ce-2c73ead2a377",
+      "comment": "",
+      "command": "click",
+      "target": "xpath=//div/div/div[2]/div/div/div/div/div",
+      "targets": [
+        ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
       "id": "d7d4378f-b029-44b6-ba8c-cc56f9a7f174",
       "comment": "",
       "command": "click",
@@ -312,6 +342,27 @@
         ["xpath=//div/input", "xpath:position"]
       ],
       "value": "ห้อง12142 เสียงดัง"
+    }, {
+      "id": "64f54411-25fc-4f85-a717-312555d8299a",
+      "comment": "",
+      "command": "click",
+      "target": "xpath=//form[@id='basic']/div/div[4]/div/div/div[2]/div/div/div/div/span/span",
+      "targets": [
+        ["css=.ant-select-open .ant-select-selection-search", "css:finder"],
+        ["xpath=//form[@id='basic']/div/div[4]/div/div/div[2]/div/div/div/div/span/span", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div/span/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "72206896-a522-415d-9c27-f7a878a83cd7",
+      "comment": "",
+      "command": "click",
+      "target": "xpath=//div[3]/div/div/div[2]/div/div/div/div/div",
+      "targets": [
+        ["css=div:nth-child(6) .ant-select-item:nth-child(1) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[3]/div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
     }, {
       "id": "e43eaa67-754d-4059-b4a7-767361c5230d",
       "comment": "",
@@ -421,6 +472,29 @@
       ],
       "value": ""
     }, {
+      "id": "001a5527-c01a-43c6-9d59-3c92dccdbeff",
+      "comment": "",
+      "command": "click",
+      "target": "id=randomRoomID",
+      "targets": [
+        ["id=randomRoomID", "id"],
+        ["css=#randomRoomID", "css:finder"],
+        ["xpath=//input[@id='randomRoomID']", "xpath:attributes"],
+        ["xpath=//form[@id='basic']/div/div[4]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "0788fa66-a859-47c2-9441-7d929ef5cf34",
+      "comment": "",
+      "command": "click",
+      "target": "xpath=//div[4]/div/div/div[2]/div/div/div/div/div",
+      "targets": [
+        ["css=div:nth-child(7) .ant-select-item:nth-child(1) > .ant-select-item-option-content", "css:finder"],
+        ["xpath=//div[4]/div/div/div[2]/div/div/div/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
       "id": "b9708f1e-d6c6-49c6-b1a9-3adecfa13271",
       "comment": "",
       "command": "click",
@@ -463,7 +537,7 @@
       "targets": [],
       "value": ""
     }, {
-      "id": "a27361f7-880a-4d4d-b6a4-68ebfa9713bc",
+      "id": "47247b22-ec0a-4c3f-ae22-528470b87aaf",
       "comment": "",
       "command": "click",
       "target": "id=basic_EmployeeID",
@@ -471,18 +545,18 @@
         ["id=basic_EmployeeID", "id"],
         ["css=#basic_EmployeeID", "css:finder"],
         ["xpath=//input[@id='basic_EmployeeID']", "xpath:attributes"],
-        ["xpath=//form[@id='basic']/div/div[5]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
-        ["xpath=//div[5]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
+        ["xpath=//form[@id='basic']/div/div[6]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:idRelative"],
+        ["xpath=//div[6]/div/div/div[2]/div/div/div/div/span/span/input", "xpath:position"]
       ],
       "value": ""
     }, {
-      "id": "7b56dcd6-6b5a-4e61-a41e-e3eb5e48c381",
+      "id": "e39bec26-e107-4b37-bcef-a63e111900ab",
       "comment": "",
       "command": "click",
-      "target": "xpath=//div/div/div[4]/div",
+      "target": "xpath=//div/div/div[2]/div/div/div/div/div",
       "targets": [
         ["css=.ant-select-item-option-active > .ant-select-item-option-content", "css:finder"],
-        ["xpath=//div/div/div[4]/div", "xpath:position"]
+        ["xpath=//div/div/div[2]/div/div/div/div/div", "xpath:position"]
       ],
       "value": ""
     }, {
