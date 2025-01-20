@@ -221,5 +221,52 @@ func TestValidateGeneratedPDF (t *testing.T) {
 					g.Expect(err.Error()).To(ContainSubstring("PDFStatusID is required"))
 				})
 
+				t.Run(`All fields are valid`, func(t *testing.T) {
+					pdf := entity.GeneratedPDF{
+						BillingID: 1,
+						Billing : entity.Billing{
+							BillDate: 		time.Now(),
+							DueDate:       time.Now().Add(24 * time.Hour),
+							Total:         5000.00,
+							InvoiceNumber: "INV0000000",
+							BillStatus:  entity.BillStatus{Status: "Paid" },
+							BillStatusID: 1,
+							Room:        entity.Room{
+								RoomName:   "7101",
+								RoomRent:   2900,
+								RoomLimit:  2,
+								DateCreate: time.Now(),
+								RoomTypeID: uint(1),
+								PetAllowID: uint(1),
+								EmployeeID: uint(1),
+								Employee:   employee,
+							},
+							RoomID: 1,
+							Member:        entity.Member{
+								FirstName:   "Thanawit",
+								LastName:    "Yanangam",
+								PhoneNumber: "0123456789",
+								NationalId:  "1234567890123",
+								Email:       "Thanawit@stayease.com",
+								Password:    "12345",
+								Profile:     "longtext",
+								EmployeeID:  uint(1),
+								Employee:    employee,
+								GenderID:    uint(1),
+								PositionID:  uint(1),
+							},
+							MemberID: 1,
+						},
+						FileName: "eye",
+						FilePath: "eye",
+						PDFStatus:  entity.PDFStatus{Status: "Success" },
+						PDFStatusID: 1,
+					}
+			
+						ok, err := govalidator.ValidateStruct(pdf)
+			
+						g.Expect(ok).To(BeTrue())
+						g.Expect(err).To(BeNil())
+					})
 
 }
