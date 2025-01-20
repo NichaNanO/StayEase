@@ -5,6 +5,7 @@ import (
 	"github.com/sut67/team02/entity"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
+	"time"
 )
 
 var db *gorm.DB
@@ -52,6 +53,20 @@ func SetupDatabase() {
 		&entity.ContractStatus{},
 		&entity.ContractType{},
 		&entity.ContractDocument{},
+
+		
+		//ระบบทำบิล
+		&entity.Billing{},
+		&entity.BillStatus{},
+		&entity.PDFStatus{},
+		&entity.GeneratedPDF{},
+		&entity.PDFLog{},
+
+		//ระบบคำนวณค่าใช้จ่ายหอพัก
+		&entity.Usage{},
+		&entity.UsageLog{},
+		&entity.Fee{},
+		&entity.ServiceCharge{},
 	)
 
 	GenderMale := entity.Gender{Name: "ชาย"}
@@ -185,4 +200,54 @@ func SetupDatabase() {
 
 	db.FirstOrCreate(&contractStatusActive, &entity.ContractStatus{Status: "ยังไม่หมดสัญญา"})
 	db.FirstOrCreate(&contractStatusExpired, &entity.ContractStatus{Status: "หมดสัญญา"})
+
+
+	//ระบบคำนวณค่าใช้จ่ายหอพัก
+	Fee1 := entity.Fee{FeeType: "Electricity", FeeRate: 10, EffectiveDate: time.Now().Truncate(24 * time.Hour)}
+	Fee2 := entity.Fee{FeeType: "Water", FeeRate: 5, EffectiveDate: time.Now().Truncate(24 * time.Hour)}
+
+	db.FirstOrCreate(&Fee1, &entity.Fee{FeeType: "Electricity"})
+	db.FirstOrCreate(&Fee2, &entity.Fee{FeeType: "Water"})
+	Usage1 := entity.Usage{
+		WaterUsed: 100, ElectricityUsed: 100, TotalCost: 1000, Month: 12, Year: 2025, RoomID: 1,
+	}
+	db.FirstOrCreate(&Usage1, &entity.Usage{ RoomID:1,})
+
+	UsageLog1 := entity.UsageLog{
+		WaterUnit: 1003, ElectricityUnit: 1040, DateRecord: time.Now().Truncate(24 * time.Hour), RoomID: 1,
+	}
+	db.FirstOrCreate(&UsageLog1, &entity.UsageLog{RoomID:1})
+
+	UsageLog2 := entity.UsageLog{
+		WaterUnit: 890, ElectricityUnit: 223, DateRecord: time.Now().Truncate(24 * time.Hour), RoomID: 2,
+	}
+	db.FirstOrCreate(&UsageLog2, &entity.UsageLog{RoomID:2})
+
+	Service1 := entity.ServiceCharge{
+		ServiceType: "ส่วนกลาง", Amount: 223, Month:2, Year:12,  RoomID: 2,
+	}
+	db.FirstOrCreate(&Service1, &entity.ServiceCharge{RoomID:2})
+
+
+	//ระบบทำบิล
+	Success := entity.PDFStatus{Status: "Success"}
+	Failure := entity.PDFStatus{Status: "Failure"}
+	//Pending := entity.BillStatus{Status: "Pending"}
+	Paid := entity.BillStatus{Status: "Paid"}
+
+	db.FirstOrCreate(&Success, &entity.PDFStatus{Status: "Success"})
+	db.FirstOrCreate(&Failure, &entity.PDFStatus{Status: "Failure"})
+	db.FirstOrCreate(&Pending, &entity.BillStatus{Status: "Pending"})
+	db.FirstOrCreate(&Paid, &entity.BillStatus{Status: "Paid"})
+	Billing1 := entity.Billing{
+		Total:        6000,
+		BillDate:  time.Now(),
+		Note:         "Electricity and Water charges",
+		DueDate:      time.Now().AddDate(0, 0, 15),
+		MemberID:     1,
+		BillStatusID: 1,
+	}
+	db.FirstOrCreate(&Billing1, &entity.Billing{MemberID: 1})
+
+	db.AutoMigrate(&entity.PDFLog{}, &entity.Billing{}, &entity.Member{}, &entity.PDFStatus{})
 }
