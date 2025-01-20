@@ -390,7 +390,7 @@ func TestBillingValidation(t *testing.T) {
 				GenderID:    uint(1),
 				PositionID:  uint(1),
 			},
-		MemberID: 1,
+			MemberID: 1,
 	}
 	ok, err := govalidator.ValidateStruct(bill)
 		g.Expect(ok).To(BeTrue())
