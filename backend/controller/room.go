@@ -85,6 +85,20 @@ func CreateRoom(c *gin.Context) {
     }
 
     c.JSON(http.StatusCreated, gin.H{"message": "สร้างห้องพักสำเร็จ"})
+
+    usageLog := entity.UsageLog{
+        RoomID:          r.ID,        
+        WaterUnit:       0,           
+        ElectricityUnit: 0,           
+        DateRecord:      time.Now(),  
+    }
+
+    if err := db.Create(&usageLog).Error; err != nil {
+        c.JSON(http.StatusInternalServerError, gin.H{"error": "ไม่สามารถสร้าง UsageLog ได้"})
+        return
+    }
+
+    c.JSON(http.StatusCreated, gin.H{"message": "สร้างห้องพักและ UsageLog สำเร็จ"})
 }
 
 func CheckRoomName (c *gin.Context){

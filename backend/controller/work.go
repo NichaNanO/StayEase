@@ -9,6 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 	//"golang.org/x/crypto/bcrypt"
 	//"gorm.io/gorm"
+	
 )
 
 func GetWorks(c *gin.Context) {
@@ -196,21 +197,5 @@ func DeleteWork(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"message": "ลบคำขอสำเร็จ"})
 }
-func GetWorkByYearAndMount(c *gin.Context){
-	db:=config.DB()
-	var works []entity.Work
 
-	year := c.Query("Year")
-    month := c.Query("Month")
 
-	if year == "" || month == "" {
-        c.JSON(http.StatusBadRequest, gin.H{"error": "กรุณาระบุ Year และ Month"})
-        return
-    }
-//
-	if err := db.Where("year = ? AND month = ?", year, month).Find(&works).Error; err != nil {
-        c.JSON(http.StatusInternalServerError, gin.H{"error": "ไม่สามารถดึงข้อมูลงานได้: " + err.Error()})
-        return
-    }
-	c.JSON(http.StatusOK, gin.H{"data": works})
-}
