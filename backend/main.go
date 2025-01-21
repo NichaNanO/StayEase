@@ -115,11 +115,50 @@ func main() {
 		router.PATCH("/contract/:id", controller.UpdateContract)
 		router.DELETE("/contract/:id", controller.DeleteContract)
 
+        
+
         router.GET("/contracttype", controller.GetContractTypes)
 		// main.go หรือไฟล์ที่ใช้ตั้งค่า router
 		router.Static("/uploads", "./uploads/contracts")
 		router.PUT("/room/:id", controller.UpdateRoomType)
 		router.PUT("/contract/:id/status", controller.ChangeContractStatus)
+
+        //ระบบคำนวณค่าใช้จ่ายหอพัก
+        router.GET("/fees", controller.GetFees)
+		router.POST("/fees", controller.CreateFee)
+		router.GET("/fees/:id", controller.GetFeeByID)
+		router.PUT("/fees/:id", controller.UpdateFee)
+		router.DELETE("/fees/:id", controller.DeleteFee)
+
+		router.GET("/usagelog", controller.GetUsageLog)
+		router.PUT("/usagelog/rooms/:RoomID", controller.UpdateUsageLog)
+
+		router.GET("/usages", controller.GetUsages)
+		router.GET("/usages/byyearmonth", controller.GetUsagesByYearAndMonth)
+		router.GET("/usages/:id", controller.GetUsageByID)
+		router.DELETE("/usages/:id", controller.DeleteUsage)
+		router.POST("/usages", controller.CreateUsage)
+
+		router.GET("/service", controller.GetServiceCharge)
+		router.GET("/service/byyearmonth", controller.GetServiceChargeByYearAndMonth)
+		router.PUT("/service/rooms/:RoomID", controller.UpdateServiceCharge)
+		router.POST("/service", controller.CreateServiceCharge)
+
+        //ระบบทำบิล
+        router.GET("/billings", controller.GetBills)
+		router.POST("/billing", controller.CreateBill)
+		router.GET("/bills/:memberID", controller.GetBillByMemberID)
+
+		router.POST("/pdf/upload", controller.UploadGeneratedPDF)
+		router.GET("/pdf/:billingID", controller.GetGeneratedPDFByBillingID)
+		router.POST("/pdf", controller.CreateGeneratedPDF)
+
+		router.GET("/pdfstatus", controller.GetPDFstatus)
+
+		router.GET("/pdflog", controller.GetPDFLogs)          
+		router.POST("/pdflog", controller.SavePDFLog)      
+		router.GET("/pdflog/:id", controller.GetPDFLogByID) 
+
 
 }
 
