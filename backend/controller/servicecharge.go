@@ -92,7 +92,6 @@ func CreateServiceCharge(c *gin.Context) {
 		Amount:      input.Amount,
 		Month:       input.Month,
 		Year:        input.Year,
-		Note: 		 input.Note,
 	}
 
 	if err := db.Create(&servicecharge).Error; err != nil {
