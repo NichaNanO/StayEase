@@ -207,7 +207,7 @@ func GetWorkByYearAndMount(c *gin.Context){
         c.JSON(http.StatusBadRequest, gin.H{"error": "กรุณาระบุ Year และ Month"})
         return
     }
-
+//
 	if err := db.Where("year = ? AND month = ?", year, month).Find(&works).Error; err != nil {
         c.JSON(http.StatusInternalServerError, gin.H{"error": "ไม่สามารถดึงข้อมูลงานได้: " + err.Error()})
         return
