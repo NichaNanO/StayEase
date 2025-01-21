@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Input, Button, Card, Tabs, Select, DatePicker, message } from 'antd';
+import { Table, Input, Button, Card, Tabs, DatePicker, message , Col , Row} from 'antd';
 import moment from 'moment';
 
-import { GetRooms, GetUsageLog, UpdateUsageLog, CreateUsage, GetUsages, GetFees } from '../../services/https/index.tsx';
-import { Room as RoomInterface } from '../../interfaces/IRoom.ts';
-import { UsageLog as UsageLogInterface } from '../../interfaces/IUsageLog.ts';
-import { Usage as UsageInterface } from '../../interfaces/IUsage.ts';
-import { Fee as FeeInterface } from '../../interfaces/IFee.ts';
+import { GetRooms, GetUsageLog, UpdateUsageLog, CreateUsage, GetFees } from "../../../services/https";
+
+import { UsageLog as UsageLogInterface } from "../../../interfaces/IUsageLog.ts";
+import { Fee as FeeInterface } from "../../../interfaces/IFee.ts";
+import { RoomInterface } from "../../../interfaces/Room.ts";
 
 const { TabPane } = Tabs;
-const { Option } = Select;
+
 
 const UsageTable = () => {
   type RoomData = {
@@ -36,12 +36,15 @@ const UsageTable = () => {
     try {
       const roomsResponse: { data: RoomInterface[] } = await GetRooms();
       const usageLogResponse: { data: UsageLogInterface[] } = await GetUsageLog();
-      const usageResponse: { data: UsageInterface[] } = await GetUsages();
+    //  const usageResponse: { data: UsageInterface[] } = await GetUsages();
       const feesResponse: { data: FeeInterface[] } = await GetFees();
 
       const rooms = roomsResponse?.data || [];
       const usageLogs = usageLogResponse?.data || [];
       const fees = feesResponse?.data || [];
+
+      console.log(usageLogs);
+      console.log(rooms)
 
       setFees(fees);
 
@@ -50,8 +53,8 @@ const UsageTable = () => {
 
         return {
           key: index,
-          roomNumber: room.ID,
-          RoomName: room.RoomName,
+          roomNumber: room.ID ?? 0, 
+          RoomName: room.RoomName ?? "", 
           previousElectricityUnits: roomUsageLog?.ElectricityUnit || 0,
           currentElectricityUnits: 0,
           electricityUnitsUsed: 0,
@@ -254,28 +257,20 @@ const UsageTable = () => {
   ];
 
   return (
-        <div
-          style={{
-            width: "100vw",
-            height: "100vh",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "flex-start",
-            backgroundColor: "#e6f7ff",
-            padding: "20px",
-          }}
-        >
-          <Card
-            style={{
-              borderRadius: "10px",
-              backgroundColor: "#ffffff",
-              width: "100%",
-              maxWidth: "1200px",
-              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-              padding: "20px",
-            }}
-          >
-        <h2 style={{ color: '#096DD9', textAlign: 'center' }}>จดมิเตอร์</h2>
+    <Card
+    style={{
+      borderRadius: "10px",
+      width: "100%", 
+      height: "100%", 
+      boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+      padding: "20px",
+    }}
+  >
+    <Row style={{ marginBottom: "20px", alignItems: "center" }}>
+      <Col span={12}>
+        <h1>จดมิเตอร์</h1>
+      </Col>
+    </Row>
         <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'center', gap: '10px' }}>
         <DatePicker
             placeholder="เลือกเดือนและปี"
@@ -285,18 +280,18 @@ const UsageTable = () => {
           }}
             picker="month"
             format="MMMM YYYY"
-            style={{ width: '200px' }}
+            style={{ width: '350px' }}
           />
           <DatePicker
             placeholder="เลือกวันที่"
             onChange={(date) => setSelectedDate(date ? moment(date.toDate()) : null)}
             format="YYYY-MM-DD"
-            style={{ width: '150px' }}
+            style={{ width: '350px' }}
           />
         </div>
 
         <Tabs>
-          <TabPane tab="💡 จดมิเตอร์ค่าไฟ" key="1">
+          <TabPane tab="💡 จดมิเตอร์ค่าไฟ" key="1" >
             <Table dataSource={roomsData} columns={electricityColumns} pagination={false} bordered loading={loading} />
           </TabPane>
           <TabPane tab="💧 จดมิเตอร์ค่าน้ำ" key="2">
@@ -305,10 +300,9 @@ const UsageTable = () => {
         </Tabs>
 
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
-          <Button style={{ backgroundColor: '#1890FF', color: 'white', border: 'none' }} onClick={handleSave}>บันทึกข้อมูล</Button>
+          <Button style={{ backgroundColor: 'rgb(218, 165, 32)', color: 'white', border: 'none' }} onClick={handleSave}>บันทึกข้อมูล</Button>
         </div>
       </Card>
-    </div>
   );
 };
 
