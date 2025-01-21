@@ -11,6 +11,9 @@
 **B6534554 ณิชา นันกระโทก** ૮˶︶^︶˶ა🧸🐇<3
 
 # Step การ Pull และ Push Code
+*สิ่งที่ต้องติดตั้ง*
+npm install
+npm install ...
 
 1. Clone โปรเจกต์จาก GitHub (ครั้งแรก) ใช้คำสั่งนี้เพื่อดาวน์โหลดโปรเจกต์:
 git clone https://github.com/sut67/team02.git
