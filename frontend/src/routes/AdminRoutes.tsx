@@ -162,20 +162,20 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
     ];
 
     //ระบบคำนวณค่าใช้จ่ายหอพัก
-    const CalculatorRoutes = [
-      {
-        path: "/usage",
-        element: <Usage />,
-      },
-      {
-        path: "/fee",
-        element: <Fee />,
-      },
-      {
-        path: "/additional",
-        element: <Additional />,
-      },
-    ];
+    // const CalculatorRoutes = [
+    //   {
+    //     path: "/usage",
+    //     element: <Usage />,
+    //   },
+    //   {
+    //     path: "/fee",
+    //     element: <Fee />,
+    //   },
+    //   {
+    //     path: "/additional",
+    //     element: <Additional />,
+    //   },
+    // ];
 
     return {
         path: "/",
@@ -244,15 +244,15 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
           ,
           {
             path: "/fee",
-            children: CalculatorRoutes,
+            element: <Fee/>,
           },
           {
             path: "/usage",
-            children: CalculatorRoutes,
+            element: <Usage/>,
           },
           {
             path: "/additional",
-            children: CalculatorRoutes,
+            element: <Additional/>,
           },...contractRoutes,
         ] : []),
 
