@@ -3,8 +3,8 @@ package controller
 import (
 	"net/http"
 
-	"SE-PARI/config"
-	"SE-PARI/entity"
+	"github.com/sut67/team02/config"
+   "github.com/sut67/team02/entity"
 
 	"github.com/gin-gonic/gin"
 )
