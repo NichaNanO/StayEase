@@ -104,6 +104,7 @@ func main() {
         r.PATCH("/assignedWork/:id", controller.AssignedWork)
         r.PATCH("/completedWork/:id", controller.CompletedWork)
         r.DELETE("/work/:id", controller.DeleteWork)
+        r.GET("/worksByYearAndMonth",controller.GetWorkByYearAndMount)
         ///serviceType Routes
         r.GET("/serviceType", controller.ListServiceType)
         ///taskStatus Routes
