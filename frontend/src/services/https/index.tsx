@@ -543,8 +543,9 @@ async function ChangeContractStatus(id: string, newStatus: number) {
 
 //ระบบคำนวณค่าใช้จ่ายหอพัก
 const getAuthHeader = () => {
-  const token = localStorage.getItem("token"); 
-  const tokenType = localStorage.getItem("token_type") || "Bearer"; 
+  const token = localStorage.getItem("token"); // ดึง token จาก localStorage
+  const tokenType = localStorage.getItem("token_type") || "Bearer"; // ตรวจสอบว่ามี token_type หรือไม่ หากไม่มีให้ใช้ Bearer เป็นค่า default
+  return token ? `${tokenType} ${token}` : null;
 };
 
 async function GetFees() {

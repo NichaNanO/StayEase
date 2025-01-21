@@ -121,22 +121,22 @@ function HeaderComponent() {
       popupClassName: "custom-submenu",
       children: [
         {
-          label: <Link to="/">จดมิตเตอร์</Link>,
+          label: <Link to="/usage">จดมิตเตอร์</Link>,
           key: "A",
           icon: <RobotOutlined />,
         },
         {
-          label: <Link to="/">ค่าใช่จ่ายเพิ่มเติม</Link>,
+          label: <Link to="/additional">ค่าใช่จ่ายเพิ่มเติม</Link>,
           key: "B",
           icon: <SmileOutlined />,
         },
         {
-          label: <Link to="/">อัตราค่าบริการ</Link>,
+          label: <Link to="/fee">อัตราค่าบริการ</Link>,
           key: "C",
           icon: <SmileOutlined />,
         },
         {
-          label: <Link to="/">จัดการบิล</Link>,
+          label: <Link to="/billmanagement">จัดการบิล</Link>,
           key: "D",
           icon: <SmileOutlined />,
         },
