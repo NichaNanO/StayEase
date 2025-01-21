@@ -112,27 +112,38 @@ const Fee: React.FC = () => {
 
   return (
      <Card
-          style={{
-            borderRadius: "10px",
-            width: "100%", 
-            height: "100%", 
-            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-            padding: "20px",
-          }}
-        >
-          <Row style={{ marginBottom: "20px", alignItems: "center" }}>
-            <Col span={12}>
-              <h1>จัดการอัตราค่าบริการ</h1>
-            </Col>
-          </Row>
+           style={{
+             borderRadius: "10px",
+             width: "100%",
+             height: "100%",
+             boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+             padding: "20px",
+           }}
+         >
+           <Card
+            style={{
+              border: "3px solid #8f969a",
+              boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+              borderRadius: "12px",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              fontSize: "18px",
+              margin: "20px",
+              width: "100%",
+              height: "20%",
+            }}
+          >
+             <h2 style={{ margin: 0, fontWeight: "bold" }}>จัดการอัตราค่าบริการ</h2>
+           </Card>
         <Space direction="vertical" style={{ width: "100%" }}>
           <div style={{ textAlign: "center"}}>
           <Button
             type="primary"
             onClick={() => openModal(null)}
             style={{
-              backgroundColor: 'rgb(218, 165, 32)',
-              borderColor: 'rgb(218, 165, 32)',
+              backgroundColor: ' #0aa53e',
+              borderColor: ' #0aa53e',
               fontWeight: "bold",
               marginBottom: "20px",
               width: "20%",
@@ -164,7 +175,7 @@ const Fee: React.FC = () => {
                       <Button
                         onClick={() => openModal(record)}
                         type="link"
-                        style={{ color: 'rgb(218, 165, 32)'}}
+                        style={{ color: ' #0aa53e'}}
                       >
                         แก้ไข
                       </Button>

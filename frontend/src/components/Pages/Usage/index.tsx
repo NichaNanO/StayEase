@@ -258,19 +258,30 @@ const UsageTable = () => {
 
   return (
     <Card
-    style={{
-      borderRadius: "10px",
-      width: "100%", 
-      height: "100%", 
-      boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-      padding: "20px",
-    }}
-  >
-    <Row style={{ marginBottom: "20px", alignItems: "center" }}>
-      <Col span={12}>
-        <h1>จดมิเตอร์</h1>
-      </Col>
-    </Row>
+          style={{
+            borderRadius: "10px",
+            width: "100%",
+            height: "100%",
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+            padding: "20px",
+          }}
+        >
+          <Card
+            style={{
+              border: "3px solid #8f969a",
+              boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+              borderRadius: "12px",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              fontSize: "18px",
+              margin: "20px",
+              width: "100%",
+              height: "20%",
+            }}
+          >
+            <h2 style={{ margin: 0, fontWeight: "bold" }}>จดมิเตอร์</h2>
+          </Card>
         <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'center', gap: '10px' }}>
         <DatePicker
             placeholder="เลือกเดือนและปี"
@@ -300,7 +311,7 @@ const UsageTable = () => {
         </Tabs>
 
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
-          <Button style={{ backgroundColor: 'rgb(218, 165, 32)', color: 'white', border: 'none' }} onClick={handleSave}>บันทึกข้อมูล</Button>
+          <Button style={{ backgroundColor: ' #0aa53e', color: 'white', border: 'none' }} onClick={handleSave}>บันทึกข้อมูล</Button>
         </div>
       </Card>
   );

@@ -610,12 +610,9 @@ async function DeleteWorkByID(id: string | undefined) {
     .then((res) => res)
     .catch((e) => e.response);
 }
-async function GetWorksByYearAndMonth() {
-  return await axios
-    .get(`${apiUrl}/worksByYearAndMonth`, requestOptions)
-    .then((res) => res)
-    .catch((e) => e.response);
-}
+
+
+
 
 //ServiceType
 async function GetServiceType() {
@@ -1260,7 +1257,6 @@ export {
   AssignedWork,
   CompletedWork,
   DeleteWorkByID,
-  GetWorksByYearAndMonth,
 
   GetServiceType,
   GetTaskStatus,
