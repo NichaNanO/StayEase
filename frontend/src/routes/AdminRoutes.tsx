@@ -8,6 +8,8 @@ const LoginPages = Loadable(lazy(() => import("../components/Pages/login/login")
 const Dashboard = Loadable(lazy(() => import("../components/Pages/dashboard/dashboard")))
 
 const Room = Loadable(lazy(() => import("../components/Pages/Room/index")))
+const FacilityManager = Loadable(lazy(() => import("../components/Pages/Facility/Manager/index")))
+const FacilityBooking = Loadable(lazy(() => import("../components/Pages/Facility/Member/index")))
 
 const ProfileEdit = Loadable(lazy(() => import("../components/Pages/ProfileEdit/profileEdit")))
 const ChangePassword = Loadable(lazy(() => import("../components/Pages/ProfileEdit/changePassword")))
@@ -194,6 +196,10 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
             element: <ChangePassword />,
         },
         {
+          path: "/booking",
+          element: <FacilityBooking />,
+        },
+        {
           path: "/parcels",
           children: GetParcelRoutes,
         }, 
@@ -229,10 +235,10 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
             path: "/room",
             element: <Room/>,
           },
-          // {
-          //   path: "/facilityarea",
-          //   element: <FacilityManager/>,
-          // }
+          {
+            path: "/facilityarea",
+            element: <FacilityManager/>,
+          },
           {
             path: "/assignWork",
             children: AssignWorkRoutes,

@@ -20,9 +20,7 @@ type Room struct {
 
 	EmployeeID		uint		`valid:"required~EmployeeID is required"`
 	Employee		Employee	`gorm:"foreignKey: employee_id"`
-	
+		
 	Works []Work `gorm:"foreignKey:RoomID"`
 
-	
-	
 }

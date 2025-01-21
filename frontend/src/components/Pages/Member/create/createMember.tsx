@@ -407,28 +407,6 @@ function MemberCreate() {
                 />
               </Form.Item>
             </Col>
-
-            {/* <Col xs={24} sm={24} md={24} lg={24} xl={12}>
-              <Form.Item
-                label="ตำแหน่ง"
-                name="PositionID"
-                rules={[
-                  {
-                    required: true,
-                    message: "กรุณาเลือกตำแหน่ง!",
-                  },
-                ]}
-              >
-                <Select
-                  placeholder="เลือกตำแหน่ง"
-                  style={{ width: "100%" }}
-                  options={positions.map((position) => ({
-                    value: position.ID,
-                    label: position.Name, 
-                  }))}
-                />
-              </Form.Item>
-            </Col> */}
           </Row>
 
           <Row justify="center">

@@ -1,9 +1,17 @@
 import axios from "axios";
 import { LoginInterface  } from "../../interfaces/Login";
+
+// ระบบ สมาชิก
 import { EmployeeInterface } from "../../interfaces/Employee";
 import { ChangePasswordInterface } from "../../interfaces/ChangePassword";
 import { MemberInterface } from "../../interfaces/Member";
+
+// ระบบจัดการห้องพัก
 import { RoomInterface } from "../../interfaces/Room";
+
+// ระบบจัดการพื้นที่ส่วนกลาง
+import { FacilityInterface } from "../../interfaces/Facility";
+
 //ระบบเบิกของ
 import { ApprovalInterface } from "../../interfaces/Approval";
 import { RequestInterface } from "../../interfaces/Request";
@@ -121,6 +129,13 @@ async function GetGenders() {
     .catch((e) => e.response);
 }
 
+async function GetPositionEmployee() {
+  return await axios
+    .get(`${apiUrl}/positionEmployee`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
 async function GetPositions() {
   return await axios
     .get(`${apiUrl}/positions`, requestOptions)
@@ -234,6 +249,129 @@ async function GetRoomTypes() {
 async function GetPetAllows() {
   return await axios
     .get(`${apiUrl}/petallows`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+// Facility
+async function CreateFacility(data: FacilityInterface) {
+  return await axios
+    .post(`${apiUrl}/facility`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function UpdateFacility(id: string | undefined, data: FacilityInterface) {
+  return await axios
+    .patch(`${apiUrl}/facility/${id}`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteFacilityByID(id: string | undefined) {
+  return await axios
+    .delete(`${apiUrl}/facility/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetFacilitys() {
+  return await axios
+    .get(`${apiUrl}/facilitys`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetFacilityOpen() {
+  return await axios
+    .get(`${apiUrl}/facilityOpen`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetFacilityByID(id: string | undefined) {
+  return await axios
+    .get(`${apiUrl}/facility/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function CheckFacilityName(facilityName: string) {
+  return await axios
+    .post(`${apiUrl}/checkFacilityName/${facilityName}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+// FacilityType
+async function GetFacilityType() {
+  return await axios
+    .get(`${apiUrl}/facilitytype`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+// FacilityStatus
+async function GetFacilityStatus() {
+  return await axios
+    .get(`${apiUrl}/facilitystatus`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+// Booking
+async function GetBookingByID(id: string) {
+  return await axios
+    .get(`${apiUrl}/booking/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetBookingFacilityByID(id: string) {
+  return await axios
+    .get(`${apiUrl}/bookingsFacility/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetBookingMemberByID(id: string) {
+  return await axios
+    .get(`${apiUrl}/bookingMembers/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function GetMemberBookingByID(id: string) {
+  return await axios
+    .get(`${apiUrl}/memberBooking/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function CreateBooking(data: RoomInterface) {
+  return await axios
+    .post(`${apiUrl}/booking`, data, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteBookingByID(id: string | undefined) {
+  return await axios
+    .delete(`${apiUrl}/booking/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function DeleteBookingByFacilityID(id: string | undefined) {
+  return await axios
+    .delete(`${apiUrl}/bookings/${id}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function CheckBooking(data: any) {
+  return await axios
+    .put(`${apiUrl}/checkBooking`, data, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
@@ -1027,6 +1165,7 @@ async function SavePDFLog(data: {
 export {
   SignIn,
   
+  // ระบบสมาชิก
   CreateEmployee,
   GetEmployees,
   GetEmployeeByID,
@@ -1039,6 +1178,7 @@ export {
   CheckNationalID,
   GetGenders,
   GetPositions,
+  GetPositionEmployee,
 
   CreateMember,
   GetMembers,
@@ -1047,6 +1187,7 @@ export {
   DeleteMemberByID,
   changePasswordMember,
 
+  //ระบบจัดการห้องพัก
   CreateRoom,
   UpdateRoom,
   DeleteRoomByID,
@@ -1055,6 +1196,26 @@ export {
   GetRoomByID,
   GetPetAllows,
   GetRoomTypes,
+
+  //ระบบจัดการพื้นที่ส่วนกลาง
+  CreateFacility,
+  UpdateFacility,
+  DeleteFacilityByID,
+  GetFacilitys,
+  GetFacilityOpen,
+  GetFacilityByID,
+  CheckFacilityName,
+  GetFacilityType,
+  GetFacilityStatus,
+
+  CreateBooking,
+  DeleteBookingByID,
+  DeleteBookingByFacilityID,
+  GetBookingByID,
+  GetBookingFacilityByID,
+  GetMemberBookingByID,
+  GetBookingMemberByID,
+  CheckBooking,
 
   //ระบบเบิกของ
   GetAllApprovals,

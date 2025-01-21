@@ -68,16 +68,6 @@ function HeaderComponent() {
     
     const items: MenuItem[] = [
       {
-        label: <Link to="/">สมาชิก</Link>, 
-        key: 'employee',
-        icon: <TeamOutlined />,
-      },
-      {
-        label: <Link to="/">คอร์สของฉัน</Link>, 
-        key: 'myCourse',
-        icon: <BookOutlined />,
-      },
-      {
         label: <Link to="/parcels">ตรวจสอบพัสดุ</Link>, 
         key: 'parcels',
         icon: <GiftOutlined />,
@@ -98,11 +88,11 @@ function HeaderComponent() {
             key: "Work",
             icon: <TeamOutlined />,
           },
-          // {
-          //   label: <Link to="/">รายงานการทำงาน</Link>,
-          //   key: "Report",
-          //   icon: <TeamOutlined />,
-          // },
+          {
+            label: <Link to="/booking">จองใช้งานพื้นที่</Link>,
+            key: "Report",
+            icon: <TeamOutlined />,
+          },
         ],
       },
     ];

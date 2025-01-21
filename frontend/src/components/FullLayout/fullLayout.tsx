@@ -10,6 +10,8 @@ import BarEmployee from "../Header/employee.tsx"
 import Dashboard from "../Pages/dashboard/dashboard";
 
 import Room from "../Pages/Room/index.tsx"
+import FacilityManager from "../Pages/Facility/Manager/index.tsx";
+import FacilityBooking from "../Pages/Facility/Member/index.tsx";
 
 import Employee from "../Pages/Employee/employee";
 import EmployeeCreate from "../Pages/Employee/create/createEmployee";
@@ -20,8 +22,6 @@ import ChangePassword from "../Pages/ProfileEdit/changePassword";
 import Member from "../Pages/Member/member"
 import MemberCreate from "../Pages/Member/create/createMember"
 import MemberEdit from "../Pages/Member/edit/editMember"
-
-// import FacilityManager from "../Pages/Facility/Manager/index.tsx";
 
 //ระบบแจ้งรับพัสดุ
 import Parcel from "../Pages/Parcel/parcel"
@@ -103,7 +103,8 @@ const FullLayout: React.FC = () => {
                     <Route path="/member/create" element={<MemberCreate />} />
                     <Route path="/member/edit/:id" element={<MemberEdit />} />
                     <Route path="/room" element={<Room />}></Route>
-                    {/* <Route path="/facilityarea" element={<FacilityManager />}></Route> */}
+                    <Route path="/facilityarea" element={<FacilityManager />}></Route>
+                    <Route path="/booking" element={<FacilityBooking />}></Route>
 
                     <Route path="/parcel" element={<Parcel />} />
                     <Route path="/parcel/create" element={<ParcelCreate />} />

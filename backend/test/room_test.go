@@ -1,7 +1,6 @@
 package unit
 
 import (
-	"fmt"
 	"testing"
 	"time"
 
@@ -43,7 +42,6 @@ func TestRoom(t *testing.T) {
 		g.Expect(ok).To(BeTrue())
 		g.Expect(err).To(BeNil())
 
-		fmt.Printf("Error ที่ได้รับ : %v", err)
 	})
 
 	t.Run(`room_name is required`, func(t *testing.T) {

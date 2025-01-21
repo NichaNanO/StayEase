@@ -56,11 +56,33 @@ func main() {
         r.GET("/roomtypes", controller.GetRoomTypes) //RoomType
         r.GET("/petallows", controller.GetPetAllows) //PetAllow
 
+        // Facility Routes
+        r.POST("/facility", controller.CreateFacility)
+        r.PATCH("/facility/:id", controller.UpdateFacility)
+        r.DELETE("/facility/:id", controller.DeleteFacility)
+        r.GET("/facility/:id", controller.GetFacilityByID)
+        r.GET("/facilitys", controller.GetFacilitys)
+        r.GET("/facilityOpen", controller.GetFacilityOpen)
+        r.POST("/checkFacilityName/:facilityName", controller.CheckFacilityName)
+        r.GET("/facilitystatus", controller.GetFacilityStatus)
+        r.GET("/facilitytype", controller.GetFacilityTypes)
+
+        // Booking Routes
+        r.POST("/booking", controller.CreateBooking)
+        r.DELETE("/booking/:id", controller.DeleteBookingByID)
+        r.DELETE("/bookings/:id", controller.DeleteBookingsByFacilityID)
+        r.GET("/booking/:id", controller.GetBookingByID)
+        r.GET("/bookingsFacility/:id", controller.GetBookingFacilityByID)
+        r.GET("/memberBooking/:id", controller.GetMemberBookingByID)
+        r.GET("/bookingMembers/:id", controller.GetBookingMemberbyID)
+        r.PUT("/checkBooking", controller.CheckBooking)
+
         // Gender Routes
         r.GET("/genders", controller.GetGenders)
 
         // Position Routes
         r.GET("/positions", controller.GetPositions)
+        r.GET("/positionEmployee", controller.GetPositionEmployee)
 
         //Parcel Routes
         r.POST("/parcel", controller.CreateParcel)
