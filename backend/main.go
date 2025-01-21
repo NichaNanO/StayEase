@@ -124,40 +124,40 @@ func main() {
 		router.PUT("/contract/:id/status", controller.ChangeContractStatus)
 
         //ระบบคำนวณค่าใช้จ่ายหอพัก
-        router.GET("/fees", controller.GetFees)
-		router.POST("/fees", controller.CreateFee)
-		router.GET("/fees/:id", controller.GetFeeByID)
-		router.PUT("/fees/:id", controller.UpdateFee)
-		router.DELETE("/fees/:id", controller.DeleteFee)
+        r.GET("/fees", controller.GetFees)
+		r.POST("/fees", controller.CreateFee)
+		r.GET("/fees/:id", controller.GetFeeByID)
+		r.PUT("/fees/:id", controller.UpdateFee)
+		r.DELETE("/fees/:id", controller.DeleteFee)
 
-		router.GET("/usagelog", controller.GetUsageLog)
-		router.PUT("/usagelog/rooms/:RoomID", controller.UpdateUsageLog)
+		r.GET("/usagelog", controller.GetUsageLog)
+		r.PUT("/usagelog/rooms/:RoomID", controller.UpdateUsageLog)
 
-		router.GET("/usages", controller.GetUsages)
-		router.GET("/usages/byyearmonth", controller.GetUsagesByYearAndMonth)
-		router.GET("/usages/:id", controller.GetUsageByID)
-		router.DELETE("/usages/:id", controller.DeleteUsage)
-		router.POST("/usages", controller.CreateUsage)
+		r.GET("/usages", controller.GetUsages)
+		r.GET("/usages/byyearmonth", controller.GetUsagesByYearAndMonth)
+		r.GET("/usages/:id", controller.GetUsageByID)
+		r.DELETE("/usages/:id", controller.DeleteUsage)
+		r.POST("/usages", controller.CreateUsage)
 
-		router.GET("/service", controller.GetServiceCharge)
-		router.GET("/service/byyearmonth", controller.GetServiceChargeByYearAndMonth)
-		router.PUT("/service/rooms/:RoomID", controller.UpdateServiceCharge)
-		router.POST("/service", controller.CreateServiceCharge)
+		r.GET("/service", controller.GetServiceCharge)
+		r.GET("/service/byyearmonth", controller.GetServiceChargeByYearAndMonth)
+		r.PUT("/service/rooms/:RoomID", controller.UpdateServiceCharge)
+		r.POST("/service", controller.CreateServiceCharge)
 
         //ระบบทำบิล
-        router.GET("/billings", controller.GetBills)
-		router.POST("/billing", controller.CreateBill)
-		router.GET("/bills/:memberID", controller.GetBillByMemberID)
+        r.GET("/billings", controller.GetBills)
+		r.POST("/billing", controller.CreateBill)
+		r.GET("/bills/:memberID", controller.GetBillByMemberID)
 
-		router.POST("/pdf/upload", controller.UploadGeneratedPDF)
-		router.GET("/pdf/:billingID", controller.GetGeneratedPDFByBillingID)
-		router.POST("/pdf", controller.CreateGeneratedPDF)
+		r.POST("/pdf/upload", controller.UploadGeneratedPDF)
+		r.GET("/pdf/:billingID", controller.GetGeneratedPDFByBillingID)
+		r.POST("/pdf", controller.CreateGeneratedPDF)
 
-		router.GET("/pdfstatus", controller.GetPDFstatus)
+		r.GET("/pdfstatus", controller.GetPDFstatus)
 
-		router.GET("/pdflog", controller.GetPDFLogs)          
-		router.POST("/pdflog", controller.SavePDFLog)      
-		router.GET("/pdflog/:id", controller.GetPDFLogByID) 
+		r.GET("/pdflog", controller.GetPDFLogs)          
+		r.POST("/pdflog", controller.SavePDFLog)      
+		r.GET("/pdflog/:id", controller.GetPDFLogByID) 
 
 
 }
