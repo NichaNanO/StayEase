@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Layout, ConfigProvider, MenuProps, Menu, message, Modal , Dropdown } from 'antd';
-import { BookOutlined, TeamOutlined, ShopOutlined, LogoutOutlined, SearchOutlined , UserOutlined, GiftOutlined} from '@ant-design/icons';
+import { BookOutlined, TeamOutlined, ShopOutlined, LogoutOutlined, SearchOutlined , UserOutlined, GiftOutlined, MoneyCollectOutlined, MoneyCollectFilled, MoneyCollectTwoTone, BilibiliOutlined, PaperClipOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -67,6 +67,11 @@ function HeaderComponent() {
     };
     
     const items: MenuItem[] = [
+      {
+        label: <Link to="/mybills">บิลของฉัน</Link>, 
+        key: 'mybills',
+        icon: <PaperClipOutlined />,
+      },
       {
         label: <Link to="/parcels">ตรวจสอบพัสดุ</Link>, 
         key: 'parcels',

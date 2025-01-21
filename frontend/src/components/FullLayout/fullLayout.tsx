@@ -48,6 +48,9 @@ import Fee from "../Pages/Fee/index";
 import Usage from "../Pages/Usage/index";
 import Additional from "../Pages/Additional/index";
 
+//ระบบทำบิล
+import BillManagement from "../Pages/BillManagement/index";
+import MyBills from "../Pages/MyBills/index";
 
 const { Content } = Layout;
 
@@ -132,6 +135,8 @@ const FullLayout: React.FC = () => {
                     <Route path="/fee" element={<Fee />} />
                     <Route path="/usage" element={<Usage />} />
                     <Route path="/additional" element={<Additional />} />
+                    <Route path="/billmanagement" element={<BillManagement />} />
+                    <Route path="/mybills" element={<MyBills />} />
 
                 </Routes>
               </div>

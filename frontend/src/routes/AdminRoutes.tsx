@@ -52,7 +52,9 @@ const Fee = Loadable(lazy(() => import("../components/Pages/Fee/index")));
 const Usage = Loadable(lazy(() => import("../components/Pages/Usage/index")));
 const Additional = Loadable(lazy(() => import("../components/Pages/Additional/index")));
 
-
+//ระบบทำบิล
+const BillManagement = Loadable(lazy(() => import("../components/Pages/BillManagement/index")));
+const MyBills = Loadable(lazy(() => import("../components/Pages/MyBills/index")));
 
 const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
 
@@ -207,6 +209,10 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
           path: "/work",
           children: WorkRoutes,
         }, 
+        {
+          path: "/mybills",
+          element: <MyBills/>,
+        }, 
         ...(role === "Employee" || role === "Manager" ? [
           // {
           //   path: "/room",
@@ -259,6 +265,10 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
           {
             path: "/additional",
             element: <Additional/>,
+          },
+          {
+            path: "/billmanagement",
+            element: <BillManagement/>,
           },...contractRoutes,
         ] : []),
 
