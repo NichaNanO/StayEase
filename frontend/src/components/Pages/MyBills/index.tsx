@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Table, Button, Card, Row, Col, Tag, notification, Spin } from "antd";
 import { DownloadOutlined, CreditCardOutlined , PaperClipOutlined} from "@ant-design/icons";
-import { GetBillByMemberID , GetGeneratedPDFByBillingID , SavePDFLog } from "../../services/https/index.tsx";
-import { useNavigate } from "react-router-dom";
+import { GetBillByMemberID , GetGeneratedPDFByBillingID , SavePDFLog } from "../../../services/https";
+
 
 
 const MyBills: React.FC = () => {

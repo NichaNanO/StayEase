@@ -11,9 +11,11 @@ import {
   message,
   Spin,
   InputNumber,
+  Row , Col
 } from "antd";
-import { GetFees, CreateFee, UpdateFee, DeleteFee } from "../../services/https";
-import { Fee as FeeInterface, FeeNoID } from "../../interfaces/IFee";
+import { GetFees, CreateFee, UpdateFee, DeleteFee , } from "../../../services/https";
+
+import { Fee as FeeInterface, FeeNoID } from "../../../interfaces/IFee";
 import moment from "moment";
 
 const Fee: React.FC = () => {
@@ -78,6 +80,7 @@ const Fee: React.FC = () => {
         message.success("แก้ไขข้อมูลอัตราค่าบริการสำเร็จ");
       } else {
         const response = await CreateFee(feeData as FeeNoID);
+        console.log(response);
         fetchFees();
         message.success("เพิ่มประเภทค่าบริการใหม่สำเร็จ");
       }
@@ -108,36 +111,28 @@ const Fee: React.FC = () => {
   };
 
   return (
-    <div
-      style={{
-        width: "100vw",
-        height: "100vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "flex-start",
-        backgroundColor: "#e6f7ff",
-        padding: "20px",
-      }}
-    >
-      <Card
-        title={<h2 style={{ textAlign: "center", color: "#40a9ff" }}>จัดการอัตราค่าบริการ</h2>}
-        style={{
-          borderRadius: "10px",
-          backgroundColor: "#ffffff",
-          width: "100%",
-          maxWidth: "1200px",
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-          padding: "20px",
-        }}
-      >
+     <Card
+          style={{
+            borderRadius: "10px",
+            width: "100%", 
+            height: "100%", 
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+            padding: "20px",
+          }}
+        >
+          <Row style={{ marginBottom: "20px", alignItems: "center" }}>
+            <Col span={12}>
+              <h1>จัดการอัตราค่าบริการ</h1>
+            </Col>
+          </Row>
         <Space direction="vertical" style={{ width: "100%" }}>
           <div style={{ textAlign: "center"}}>
           <Button
             type="primary"
             onClick={() => openModal(null)}
             style={{
-              backgroundColor: "#40a9ff",
-              borderColor: "#40a9ff",
+              backgroundColor: 'rgb(218, 165, 32)',
+              borderColor: 'rgb(218, 165, 32)',
               fontWeight: "bold",
               marginBottom: "20px",
               width: "20%",
@@ -169,7 +164,7 @@ const Fee: React.FC = () => {
                       <Button
                         onClick={() => openModal(record)}
                         type="link"
-                        style={{ color: "#40a9ff" }}
+                        style={{ color: 'rgb(218, 165, 32)'}}
                       >
                         แก้ไข
                       </Button>
@@ -190,11 +185,10 @@ const Fee: React.FC = () => {
             />
           )}
         </Space>
-      </Card>
 
       <Modal
         title={
-          <h3 style={{ textAlign: "center", color: "#40a9ff" }}>
+          <h3 style={{ textAlign: "center", color: 'rgb(218, 165, 32)' }}>
             {editingData
               ? "แก้ไขข้อมูลอัตราค่าบริการ"
               : "เพิ่มประเภทค่าบริการใหม่"}
@@ -244,7 +238,7 @@ const Fee: React.FC = () => {
           </Form.Item>
         </Form>
       </Modal>
-    </div>
+      </Card>
   );
 };
 

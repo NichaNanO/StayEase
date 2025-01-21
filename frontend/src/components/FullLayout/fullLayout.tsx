@@ -43,6 +43,12 @@ import ContractPage from "../Pages/contract/index";
 import CreateContract from "../Pages/contract/create/index.tsx";
 import EditContract from "../Pages/contract/edit/index.tsx";
 
+//ระบบคำนวณค่าใช้จ่ายหอพัก
+import Fee from "../Pages/Fee/index";
+import Usage from "../Pages/Usage/index";
+import Additional from "../Pages/Additional/index";
+
+
 const { Content } = Layout;
 
 const FullLayout: React.FC = () => {
@@ -122,6 +128,10 @@ const FullLayout: React.FC = () => {
                     <Route path="/contracts" element={<ContractPage />} />
                     <Route path="/contract/create" element={<CreateContract />} />
                     <Route path="/contract/edit/:id" element={<EditContract />} />
+
+                    <Route path="/fee" element={<Fee />} />
+                    <Route path="/usage" element={<Usage />} />
+                    <Route path="/additional" element={<Additional />} />
 
                 </Routes>
               </div>

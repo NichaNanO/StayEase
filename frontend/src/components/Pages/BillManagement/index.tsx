@@ -1,4 +1,4 @@
-import React, { useState, useEffect , useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Card,
   Button,
@@ -7,18 +7,18 @@ import {
   Modal,
   DatePicker,
   notification,
+  Row , Col,
 } from "antd";
 import {
   CheckCircleOutlined,
   ExclamationCircleOutlined,
   EyeOutlined,
-  EditOutlined,
   SendOutlined,
 } from "@ant-design/icons";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import moment from "moment";
-import logo from "./assets/logo.png";
+import logo from "../../assets/logo.png";
 import {
   GetRooms,
   GetFees,
@@ -27,16 +27,14 @@ import {
   GetMembers,
   GetContracts,
   CreateBill,
-  UpdateServiceCharge,
   UploadGeneratedPDF,
-  
-} from "../../services/https/index.tsx";
-import { Room as RoomInterface } from "../../interfaces/IRoom.ts";
-import { ServiceCharge as ServiceInterface } from "../../interfaces/IServiceCharge.ts";
-import { Usage as UsageInterface } from "../../interfaces/IUsage.ts";
-import { Fee as FeeInterface } from "../../interfaces/IFee.ts";
-import { ContractInterface } from "../../interfaces/IContract.ts";
-import { BillInterface } from "../../interfaces/IBill.ts";
+} from "../../../services/https/index.tsx";
+import { RoomInterface } from "../../../interfaces/Room.ts";
+import { ServiceCharge as ServiceInterface } from "../../../interfaces/IServiceCharge.ts";
+import { Usage as UsageInterface } from "../../../interfaces/IUsage.ts";
+import { Fee as FeeInterface } from "../../../interfaces/IFee.ts";
+import { ContractInterface } from "../../../interfaces/IContract.ts";
+import { BillInterface } from "../../../interfaces/IBill.ts";
 
 const BillManagement = () => {
   const [selectedBillingCycle, setSelectedBillingCycle] = useState("2023-12");
@@ -46,9 +44,8 @@ const BillManagement = () => {
   const [members, setMembers] = useState([]);
   const [contracts, setContracts] = useState([]);
   const [isPreviewModalVisible, setIsPreviewModalVisible] = useState(false);
-  const [editingBill, setEditingBill] = useState(null);
   const [previewBill, setPreviewBill] = useState(null);
-  const billPreviewRef = useRef(null); 
+  const billPreviewRef = useRef(null);
 
   const fetchData = async () => {
     try {
@@ -220,39 +217,38 @@ const BillManagement = () => {
     );
   };
 
-
   const handleSendBill = async (record) => {
     try {
       // เปิด Modal เพื่อให้พรีวิวเรนเดอร์ก่อน
-    setIsPreviewModalVisible(true);
-    await new Promise((resolve) => setTimeout(resolve, 500)); // รอให้ Modal แสดงผล
-    
-    // ตรวจสอบว่า billPreviewRef มี DOM ที่สมบูรณ์
-    const input = billPreviewRef.current;
-    if (!input) {
-      throw new Error("Cannot find bill preview element");
-    }
-    
-    // ใช้ html2canvas เพื่อสร้าง Canvas จาก DOM
-    const canvas = await html2canvas(input, {
-      scale: 2, // เพิ่มความคมชัดของ Canvas
-      useCORS: true, // ใช้ CORS เพื่อดึงภาพจาก URL อื่น
-      allowTaint: false, // ป้องกันการดึงข้อมูลที่ไม่ปลอดภัย
-    });
-    
-    if (!canvas) {
-      throw new Error("Canvas generation failed.");
-    }
-  
+      setIsPreviewModalVisible(true);
+      await new Promise((resolve) => setTimeout(resolve, 500)); // รอให้ Modal แสดงผล
+
+      // ตรวจสอบว่า billPreviewRef มี DOM ที่สมบูรณ์
+      const input = billPreviewRef.current;
+      if (!input) {
+        throw new Error("Cannot find bill preview element");
+      }
+
+      // ใช้ html2canvas เพื่อสร้าง Canvas จาก DOM
+      const canvas = await html2canvas(input, {
+        scale: 2, // เพิ่มความคมชัดของ Canvas
+        useCORS: true, // ใช้ CORS เพื่อดึงภาพจาก URL อื่น
+        allowTaint: false, // ป้องกันการดึงข้อมูลที่ไม่ปลอดภัย
+      });
+
+      if (!canvas) {
+        throw new Error("Canvas generation failed.");
+      }
+
       const imgData = canvas.toDataURL("image/png");
       const pdf = new jsPDF("p", "mm", [canvas.width / 3, canvas.height / 3]);
       pdf.addImage(imgData, "PNG", 0, 0, canvas.width / 3, canvas.height / 3);
-  
+
       const blob = pdf.output("blob");
       const file = new File([blob], `invoice_${record.room}.pdf`, {
         type: "application/pdf",
       });
-  
+
       // สร้างบิลในฐานข้อมูล
       const today = new Date();
       const dueDate = new Date();
@@ -261,7 +257,7 @@ const BillManagement = () => {
       }
       dueDate.setDate(5);
       dueDate.setHours(17, 0, 0, 0);
-  
+
       const billingPayload: BillInterface = {
         BillDate: today,
         DueDate: dueDate,
@@ -272,34 +268,33 @@ const BillManagement = () => {
         BillStatusID: 1,
         InvoiceNumber: `INV-${record.room}-${moment().format("YYYY-MM-DD")}`,
       };
-  
+
       const createBillResponse = await CreateBill(billingPayload);
       console.log("Billing created successfully:", createBillResponse);
-  
-      const billingID = createBillResponse?.data?.ID; // ตรวจสอบว่า ID ถูกสร้างขึ้นจริง
+
+      const billingID = createBillResponse?.data?.ID; 
       if (!billingID) {
         throw new Error("BillingID is missing or invalid");
       }
-  
-      // อัปโหลด PDF
+
       const uploadResponse = await UploadGeneratedPDF({
         billingID,
         file,
       });
-  
+
       if (!uploadResponse || !uploadResponse.filePath) {
         throw new Error("PDF upload failed or no filePath returned.");
       }
-  
-      const filePath = uploadResponse.filePath; // ใช้ filePath ที่ backend ส่งกลับมา
+
+      const filePath = uploadResponse.filePath; 
       console.log("Uploaded PDF filePath:", filePath);
-  
+
       notification.success({
         message: "ส่งบิลสำเร็จ",
         description: `บิลของห้อง ${record.room} ถูกส่งและอัปโหลดแล้ว`,
       });
-  
-      fetchData(); // อัปเดตข้อมูล
+
+      fetchData(); 
     } catch (error) {
       console.error("Error sending and uploading bill:", error);
       notification.error({
@@ -308,20 +303,22 @@ const BillManagement = () => {
       });
     }
   };
-  
-  
 
   const handlePreviewBill = (record) => {
-    const waterTotal = (record.water.units || 0) * (record.water.unitPrice || 0);
-    const electricityTotal = (record.electricity.units || 0) * (record.electricity.unitPrice || 0);
-    const total = record.roomrent + waterTotal + electricityTotal + record.otherCharges;
-  
+    const waterTotal =
+      (record.water.units || 0) * (record.water.unitPrice || 0);
+    const electricityTotal =
+      (record.electricity.units || 0) * (record.electricity.unitPrice || 0);
+    const total =
+      record.roomrent + waterTotal + electricityTotal + record.otherCharges;
+
     setPreviewBill({
       ...record,
       invoiceNumber: `INV-${record.room}-${moment().format("YYYY-MM-DD")}`,
       invoiceDate: moment().format("DD/MM/YYYY"),
       companyName: "หอพัก EasyEase Apartment",
-      companyAddress: "111 ถนนมหาวิทยาลัย ตำบลสุรนารี อำเภอเมือง จังหวัดนครราชสีมา 30000",
+      companyAddress:
+        "111 ถนนมหาวิทยาลัย ตำบลสุรนารี อำเภอเมือง จังหวัดนครราชสีมา 30000",
       companyTaxId: "1234567890999",
       companyPhone: "02-123-4567",
       companyEmail: "easy@ease.com",
@@ -332,40 +329,9 @@ const BillManagement = () => {
     setIsPreviewModalVisible(true);
   };
 
-
-  const handleDownloadPDF = () => {
-    if (!billPreviewRef.current) {
-      notification.error({
-        message: "เกิดข้อผิดพลาด",
-        description: "ไม่สามารถดาวน์โหลด PDF ได้",
-      });
-      return;
-    }
-  
-    const input = billPreviewRef.current;
-  
-    html2canvas(input, {
-      scale: 2,
-      useCORS: true,
-    }).then((canvas) => {
-      const imgData = canvas.toDataURL("image/png");
-      const pdf = new jsPDF("p", "mm", [canvas.width / 3, canvas.height / 3]);
-  
-      const imgWidth = canvas.width / 3;
-      const imgHeight = canvas.height / 3;
-  
-      pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
-      pdf.save(`invoice_${previewBill.room}.pdf`);
-    });
-  };
-
   useEffect(() => {
     console.log("PreviewBill State Updated:", previewBill);
   }, [previewBill]);
-
-
-
-  
 
   const columns = [
     {
@@ -498,33 +464,26 @@ const BillManagement = () => {
   ];
 
   return (
-    <div
-      style={{
-        width: "100vw",
-        height: "100vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "flex-start",
-        backgroundColor: "#e6f7ff",
-        padding: "20px",
-      }}
-    >
-      <Card
-        style={{
-          backgroundColor: "#ffffff",
-              width: "200%",
-              maxWidth: "1400px",
-              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-              padding: "50px",
-              margin: "50px",
-        }}
-      >
+          <Card
+          style={{
+            borderRadius: "10px",
+            width: "100%", 
+            height: "100%", 
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+            padding: "20px",
+          }}
+        >
+        <Row style={{ marginBottom: "20px", alignItems: "center" }}>
+          <Col span={12}>
+            <h1>รอบบิล</h1>
+          </Col>
+        </Row>
         <div style={{ marginBottom: "20px", textAlign: "center" }}>
-          <h2
+          {/* <h2
             style={{ fontWeight: "bold", fontSize: "24px", color: "#1890ff" }}
           >
             รอบบิล
-          </h2>
+          </h2> */}
 
           <DatePicker
             picker="month"
@@ -540,269 +499,280 @@ const BillManagement = () => {
         </div>
 
         <Table
-        columns={columns}
-        dataSource={data}
-        rowKey={(record) => record.RoomID || record.id}
-        bordered
-        style={{
-          borderRadius: "12px",
-          border: "1px solid #e6f7ff",
-          backgroundColor: "#ffffff",
-          boxShadow: "0 4px 8px rgba(0, 0, 0, 0.05)",
-        }}
+          columns={columns}
+          dataSource={data}
+          rowKey={(record) => record.RoomID || record.id}
+          bordered
+          style={{
+            borderRadius: "12px",
+            border: "1px solid #e6f7ff",
+            backgroundColor: "#ffffff",
+            boxShadow: "0 4px 8px rgba(0, 0, 0, 0.05)",
+          }}
         />
 
-
-        
-<Modal
-  title="พรีวิวบิล"
-  open={isPreviewModalVisible}
-  onCancel={() => setIsPreviewModalVisible(false)}
-  footer={[
-    <Button key="ok" type="primary" onClick={() => setIsPreviewModalVisible(false)}>
-      ตกลง
-    </Button>,
-  ]}
-  width="90%" // ปรับขนาด Modal ให้กว้าง 90% ของหน้าจอ
-  bodyStyle={{
-    padding: "0", // กำหนดให้ไม่มี padding ภายใน Modal
-    display: "flex",
-    justifyContent: "center",
-  }}
-  style={{
-    top: 20, // ปรับตำแหน่ง Modal
-    maxWidth: "100%",
-  }}
->
-  <div
-    ref={billPreviewRef}
-    id="bill-preview"
-    style={{
-      width: "210mm", // Match A4 width in mm
-      height: "297mm", // Match A4 height in mm
-      backgroundColor: "#fff",
-      padding: "20px",
-      border: "1px solid #e0e0e0",
-      borderRadius: "8px",
-      boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
-      fontFamily: "Arial, sans-serif",
-      overflow: "auto", // กรณีเนื้อหาเกินพื้นที่ ให้สามารถเลื่อนดูได้
-    }}
-  >
-    
-    {previewBill && (
-      <div>
-        <div style={{ marginBottom: "20px", textAlign: "center" }}>
-          <img
-            src={logo}
-            alt="Logo"
-            style={{ maxWidth: "100px", marginBottom: "10px" }}
-          />
-          <h2>{previewBill.companyName || "หอพัก EasyEase Apartment"}</h2>
-          <p>
-            ที่อยู่:{" "}
-            {previewBill.companyAddress ||
-              "111 ถนนมหาวิทยาลัย ตำบลสุรนารี อำเภอเมือง จังหวัดนครราชสีมา 30000"}
-          </p>
-          <p>
-            เลขประจำตัวผู้เสียภาษี:{" "}
-            {previewBill.companyTaxId || "1234567890999"}
-          </p>
-          <p>โทร: {previewBill.companyPhone || "0-4422-3000"}</p>
-          <p>อีเมล: {previewBill.companyEmail || "easy@ease.com"}</p>
-        </div>
-
-        <div style={{ marginBottom: "20px", textAlign: "right" }}>
-          <h3>ใบแจ้งหนี้</h3>
-          <p>เลขที่: {previewBill.invoiceNumber}</p>
-          <p>วันที่: {moment(previewBill.BillDate).format("DD/MM/YYYY")}</p>
-          <p>
-            วันครบกำหนดชำระ:{" "}
-            {moment(previewBill.DueDate).format("DD/MM/YYYY")}
-          </p>
-        </div>
-
-        <div style={{ marginBottom: "20px" }}>
-          <h3>ข้อมูลผู้เช่า</h3>
-          <p>ชื่อ: {previewBill.resident}</p>
-          <p>ห้อง: {previewBill.room}</p>
-        </div>
-
-        <table
+        <Modal
+          title="พรีวิวบิล"
+          open={isPreviewModalVisible}
+          onCancel={() => setIsPreviewModalVisible(false)}
+          footer={[
+            <Button
+              key="ok"
+              type="primary"
+              onClick={() => setIsPreviewModalVisible(false)}
+            >
+              ตกลง
+            </Button>,
+          ]}
+          width="90%" 
+          bodyStyle={{
+            padding: "0",
+            display: "flex",
+            justifyContent: "center",
+          }}
           style={{
-            width: "100%",
-            borderCollapse: "collapse",
-            marginBottom: "20px",
-            textAlign: "left",
+            top: 20, 
+            maxWidth: "100%",
           }}
         >
-          <thead>
-            <tr>
-              <th
-                style={{
-                  borderBottom: "1px solid #ddd",
-                  padding: "8px",
-                }}
-              >
-                ลำดับ
-              </th>
-              <th
-                style={{
-                  borderBottom: "1px solid #ddd",
-                  padding: "8px",
-                }}
-              >
-                รายการ
-              </th>
-              <th
-                style={{
-                  borderBottom: "1px solid #ddd",
-                  textAlign: "center",
-                  padding: "8px",
-                }}
-              >
-                จำนวน
-              </th>
-              <th
-                style={{
-                  borderBottom: "1px solid #ddd",
-                  textAlign: "center",
-                  padding: "8px",
-                }}
-              >
-                หน่วย
-              </th>
-              <th
-                style={{
-                  borderBottom: "1px solid #ddd",
-                  textAlign: "right",
-                  padding: "8px",
-                }}
-              >
-                ราคาต่อหน่วย (บาท)
-              </th>
-              <th
-                style={{
-                  borderBottom: "1px solid #ddd",
-                  textAlign: "right",
-                  padding: "8px",
-                }}
-              >
-                จำนวนเงิน (บาท)
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style={{ padding: "8px", textAlign: "center" }}>1</td>
-              <td style={{ padding: "8px" }}>ค่าเช่าห้องพัก</td>
-              <td style={{ padding: "8px", textAlign: "center" }}>1</td>
-              <td style={{ padding: "8px", textAlign: "center" }}>เดือน</td>
-              <td style={{ padding: "8px", textAlign: "right" }}>
-                {previewBill.roomrent}
-              </td>
-              <td style={{ padding: "8px", textAlign: "right" }}>
-                {previewBill.roomrent}
-              </td>
-            </tr>
-            <tr>
-              <td style={{ padding: "8px", textAlign: "center" }}>2</td>
-              <td style={{ padding: "8px" }}>ค่าน้ำ</td>
-              <td style={{ padding: "8px", textAlign: "center" }}>
-                {previewBill.water.units}
-              </td>
-              <td style={{ padding: "8px", textAlign: "center" }}>หน่วย</td>
-              <td style={{ padding: "8px", textAlign: "right" }}>
-                {previewBill.water.unitPrice}
-              </td>
-              <td style={{ padding: "8px", textAlign: "right" }}>
-                {previewBill.totalWater}
-              </td>
-            </tr>
-            <tr>
-              <td style={{ padding: "8px", textAlign: "center" }}>3</td>
-              <td style={{ padding: "8px" }}>ค่าไฟฟ้า</td>
-              <td style={{ padding: "8px", textAlign: "center" }}>
-                {previewBill.electricity.units}
-              </td>
-              <td style={{ padding: "8px", textAlign: "center" }}>หน่วย</td>
-              <td style={{ padding: "8px", textAlign: "right" }}>
-                {previewBill.electricity.unitPrice}
-              </td>
-              <td style={{ padding: "8px", textAlign: "right" }}>
-                {previewBill.totalElectricity}
-              </td>
-            </tr>
-            <tr>
-              <td style={{ padding: "8px", textAlign: "center" }}>4</td>
-              <td style={{ padding: "8px" }}>อื่นๆ</td>
-              <td style={{ padding: "8px", textAlign: "center" }}>1</td>
-              <td style={{ padding: "8px", textAlign: "center" }}>เดือน</td>
-              <td style={{ padding: "8px", textAlign: "right" }}>
-                {previewBill.otherCharges}
-              </td>
-              <td style={{ padding: "8px", textAlign: "right" }}>
-                {previewBill.otherCharges}
-              </td>
-            </tr>
-            <tr>
-              <td
-                colSpan="6"
-                style={{
-                  padding: "8px",
-                  textAlign: "left",
-                  fontStyle: "italic",
-                  color: "#555",
-                }}
-              >
-                หมายเหตุ: {previewBill.note || "ไม่มีหมายเหตุ"}
-              </td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr>
-              <td
-                colSpan="5"
-                style={{
-                  textAlign: "right",
-                  padding: "50px",
-                  fontWeight: "bold",
-                }}
-              >
-                รวมทั้งหมด
-              </td>
-              <td
-                style={{
-                  textAlign: "right",
-                  padding: "8px",
-                  fontWeight: "bold",
-                }}
-              >
-                {previewBill.total}
-              </td>
-            </tr>
-            <tr>
-              <td
-                colSpan="6"
-                style={{
-                  textAlign: "center",
-                  padding: "8px",
-                  fontStyle: "italic",
-                  color: "red",
-                }}
-              >
-                กรุณาชำระภายในวันที่ 5 ของทุกเดือน
-              </td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    )}
-  </div>
-</Modal>
+          <div
+            ref={billPreviewRef}
+            id="bill-preview"
+            style={{
+              width: "210mm", 
+              height: "297mm", 
+              backgroundColor: "#fff",
+              padding: "20px",
+              border: "1px solid #e0e0e0",
+              borderRadius: "8px",
+              boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
+              fontFamily: "Arial, sans-serif",
+              overflow: "auto", 
+            }}
+          >
+            {previewBill && (
+              <div>
+                <div style={{ marginBottom: "20px", textAlign: "center" }}>
+                  <img
+                    src={logo}
+                    alt="Logo"
+                    style={{ maxWidth: "100px", marginBottom: "10px" }}
+                  />
+                  <h2>
+                    {previewBill.companyName || "หอพัก EasyEase Apartment"}
+                  </h2>
+                  <p>
+                    ที่อยู่:{" "}
+                    {previewBill.companyAddress ||
+                      "111 ถนนมหาวิทยาลัย ตำบลสุรนารี อำเภอเมือง จังหวัดนครราชสีมา 30000"}
+                  </p>
+                  <p>
+                    เลขประจำตัวผู้เสียภาษี:{" "}
+                    {previewBill.companyTaxId || "1234567890999"}
+                  </p>
+                  <p>โทร: {previewBill.companyPhone || "0-4422-3000"}</p>
+                  <p>อีเมล: {previewBill.companyEmail || "easy@ease.com"}</p>
+                </div>
 
+                <div style={{ marginBottom: "20px", textAlign: "right" }}>
+                  <h3>ใบแจ้งหนี้</h3>
+                  <p>เลขที่: {previewBill.invoiceNumber}</p>
+                  <p>
+                    วันที่: {moment(previewBill.BillDate).format("DD/MM/YYYY")}
+                  </p>
+                  <p>
+                    วันครบกำหนดชำระ:{" "}
+                    {moment(previewBill.DueDate).format("DD/MM/YYYY")}
+                  </p>
+                </div>
+
+                <div style={{ marginBottom: "20px" }}>
+                  <h3>ข้อมูลผู้เช่า</h3>
+                  <p>ชื่อ: {previewBill.resident}</p>
+                  <p>ห้อง: {previewBill.room}</p>
+                </div>
+
+                <table
+                  style={{
+                    width: "100%",
+                    borderCollapse: "collapse",
+                    marginBottom: "20px",
+                    textAlign: "left",
+                  }}
+                >
+                  <thead>
+                    <tr>
+                      <th
+                        style={{
+                          borderBottom: "1px solid #ddd",
+                          padding: "8px",
+                        }}
+                      >
+                        ลำดับ
+                      </th>
+                      <th
+                        style={{
+                          borderBottom: "1px solid #ddd",
+                          padding: "8px",
+                        }}
+                      >
+                        รายการ
+                      </th>
+                      <th
+                        style={{
+                          borderBottom: "1px solid #ddd",
+                          textAlign: "center",
+                          padding: "8px",
+                        }}
+                      >
+                        จำนวน
+                      </th>
+                      <th
+                        style={{
+                          borderBottom: "1px solid #ddd",
+                          textAlign: "center",
+                          padding: "8px",
+                        }}
+                      >
+                        หน่วย
+                      </th>
+                      <th
+                        style={{
+                          borderBottom: "1px solid #ddd",
+                          textAlign: "right",
+                          padding: "8px",
+                        }}
+                      >
+                        ราคาต่อหน่วย (บาท)
+                      </th>
+                      <th
+                        style={{
+                          borderBottom: "1px solid #ddd",
+                          textAlign: "right",
+                          padding: "8px",
+                        }}
+                      >
+                        จำนวนเงิน (บาท)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style={{ padding: "8px", textAlign: "center" }}>1</td>
+                      <td style={{ padding: "8px" }}>ค่าเช่าห้องพัก</td>
+                      <td style={{ padding: "8px", textAlign: "center" }}>1</td>
+                      <td style={{ padding: "8px", textAlign: "center" }}>
+                        เดือน
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "right" }}>
+                        {previewBill.roomrent}
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "right" }}>
+                        {previewBill.roomrent}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: "8px", textAlign: "center" }}>2</td>
+                      <td style={{ padding: "8px" }}>ค่าน้ำ</td>
+                      <td style={{ padding: "8px", textAlign: "center" }}>
+                        {previewBill.water.units}
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "center" }}>
+                        หน่วย
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "right" }}>
+                        {previewBill.water.unitPrice}
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "right" }}>
+                        {previewBill.totalWater}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: "8px", textAlign: "center" }}>3</td>
+                      <td style={{ padding: "8px" }}>ค่าไฟฟ้า</td>
+                      <td style={{ padding: "8px", textAlign: "center" }}>
+                        {previewBill.electricity.units}
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "center" }}>
+                        หน่วย
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "right" }}>
+                        {previewBill.electricity.unitPrice}
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "right" }}>
+                        {previewBill.totalElectricity}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: "8px", textAlign: "center" }}>4</td>
+                      <td style={{ padding: "8px" }}>อื่นๆ</td>
+                      <td style={{ padding: "8px", textAlign: "center" }}>1</td>
+                      <td style={{ padding: "8px", textAlign: "center" }}>
+                        เดือน
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "right" }}>
+                        {previewBill.otherCharges}
+                      </td>
+                      <td style={{ padding: "8px", textAlign: "right" }}>
+                        {previewBill.otherCharges}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        colSpan="6"
+                        style={{
+                          padding: "8px",
+                          textAlign: "left",
+                          fontStyle: "italic",
+                          color: "#555",
+                        }}
+                      >
+                        หมายเหตุ: {previewBill.note || "ไม่มีหมายเหตุ"}
+                      </td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td
+                        colSpan="5"
+                        style={{
+                          textAlign: "right",
+                          padding: "50px",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        รวมทั้งหมด
+                      </td>
+                      <td
+                        style={{
+                          textAlign: "right",
+                          padding: "8px",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        {previewBill.total}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        colSpan="6"
+                        style={{
+                          textAlign: "center",
+                          padding: "8px",
+                          fontStyle: "italic",
+                          color: "red",
+                        }}
+                      >
+                        กรุณาชำระภายในวันที่ 5 ของทุกเดือน
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            )}
+          </div>
+        </Modal>
       </Card>
-    </div>
   );
 };
 

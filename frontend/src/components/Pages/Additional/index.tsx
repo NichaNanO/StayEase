@@ -4,7 +4,6 @@ import {
   Form,
   Input,
   InputNumber,
-  Typography,
   Button,
   Select,
   Row,
@@ -13,14 +12,20 @@ import {
   DatePicker,
   message,
 } from "antd";
-import { GetRooms, CreateServiceCharge } from "../../services/https/index.tsx";
-import { Room as RoomInterface } from "../../interfaces/IRoom.ts";
+import {
+  GetRooms,
+  CreateServiceCharge,
+  GetServiceType,
+} from "../../../services/https/index.tsx";
+import { RoomInterface } from "../../../interfaces/Room.ts";
+import { ServiceTypeInterface } from "../../../interfaces/IServiceType.ts";
 
-const { Title } = Typography;
 const { Option } = Select;
 
 const AdditionalExpenses: React.FC = () => {
-  const [roomOptions, setRoomOptions] = useState<{ id: number; roomNumber: string }[]>([]);
+  const [roomOptions, setRoomOptions] = useState<
+    { id: number; roomNumber: string }[]
+  >([]);
   const [roomData, setRoomData] = useState<any>({
     month: "",
     roomNumber: "",
@@ -51,18 +56,36 @@ const AdditionalExpenses: React.FC = () => {
     fetchRoomList();
   }, []);
 
+  const [cleaningCost, setCleaningCost] = useState<number>(0);
+
+  const fetchServiceTypes = async () => {
+    try {
+      const response = await GetServiceType();
+      if (response && response.data) {
+        const cleaningService = response.data.find(
+          (service: ServiceTypeInterface) => service.ServiceName === "ทำความสะอาด"
+        );
+        if (cleaningService) {
+          setCleaningCost(cleaningService.Cost || 0);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching service types:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchServiceTypes();
+  }, []);
+
   const handleInputChange = (field: string, value: any) => {
     const updatedData = {
       ...roomData,
       [field]: value,
     };
 
-    if (field === "cleaningCount" || field === "cleaningFee") {
-      updatedData.cleaningFee = (updatedData.cleaningCount || 0) * 500;
-    }
-
-    if (field === "commonAreaCount" || field === "commonAreaFee") {
-      updatedData.commonAreaFee = (updatedData.commonAreaCount || 0) * 100;
+    if (field === "cleaningCount") {
+      updatedData.cleaningFee = (value || 0) * cleaningCost; 
     }
 
     updatedData.totalCost =
@@ -76,7 +99,9 @@ const AdditionalExpenses: React.FC = () => {
 
   const handleSave = async () => {
     if (!roomData.month || !roomData.roomNumber) {
-      message.error("ไม่สามารถบันทึกข้อมูลได้: โปรดเลือกเดือนและหมายเลขห้องพัก");
+      message.error(
+        "ไม่สามารถบันทึกข้อมูลได้: โปรดเลือกเดือนและหมายเลขห้องพัก"
+      );
       return;
     }
 
@@ -140,34 +165,20 @@ const AdditionalExpenses: React.FC = () => {
   };
 
   return (
-        <div
+      <Card
           style={{
-            width: "100vw",
-            height: "100vh",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "flex-start",
-            backgroundColor: "#e6f7ff",
+            borderRadius: "10px",
+            width: "100%", 
+            height: "100%", 
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
             padding: "20px",
           }}
         >
-          <Card
-            style={{
-              borderRadius: "10px",
-              backgroundColor: "#ffffff",
-              width: "100%",
-              maxWidth: "1200px",
-              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-              padding: "20px",
-            }}
-        >
-        <Row justify="center" style={{ marginBottom: "20px" }}>
-          <Col>
-            <Title level={2} style={{ textAlign: "center", color: "#40a9ff" }}>
-              ค่าใช้จ่ายเพิ่มเติม
-            </Title>
-          </Col>
-        </Row>
+          <Row style={{ marginBottom: "20px", alignItems: "center" }}>
+            <Col span={12}>
+              <h1>ค่าใช้จ่ายเพิ่มเติม</h1>
+            </Col>
+          </Row>
         <Form layout="vertical">
           <Row gutter={16}>
             <Col span={12}>
@@ -175,7 +186,9 @@ const AdditionalExpenses: React.FC = () => {
                 <DatePicker
                   placeholder="เลือกเดือนและปี"
                   picker="month"
-                  onChange={(date, dateString) => handleInputChange("month", dateString)}
+                  onChange={(_, dateString) =>
+                    handleInputChange("month", dateString)
+                  }
                   style={{ width: "100%" }}
                 />
               </Form.Item>
@@ -203,7 +216,9 @@ const AdditionalExpenses: React.FC = () => {
                 <InputNumber
                   min={0}
                   value={roomData.cleaningCount || 0}
-                  onChange={(value) => handleInputChange("cleaningCount", value)}
+                  onChange={(value) =>
+                    handleInputChange("cleaningCount", value)
+                  }
                   style={{ width: "100%" }}
                 />
               </Form.Item>
@@ -213,30 +228,7 @@ const AdditionalExpenses: React.FC = () => {
                 <InputNumber
                   min={0}
                   value={roomData.cleaningFee || 0}
-                  onChange={(value) => handleInputChange("cleaningFee", value)}
-                  style={{ width: "100%" }}
-                />
-              </Form.Item>
-            </Col>
-          </Row>
-
-          <Row gutter={16}>
-            <Col span={12}>
-              <Form.Item label="จำนวนครั้งค่าส่วนกลาง">
-                <InputNumber
-                  min={0}
-                  value={roomData.commonAreaCount || 0}
-                  onChange={(value) => handleInputChange("commonAreaCount", value)}
-                  style={{ width: "100%" }}
-                />
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item label="ค่าส่วนกลาง (บาท)">
-                <InputNumber
-                  min={0}
-                  value={roomData.commonAreaFee || 0}
-                  onChange={(value) => handleInputChange("commonAreaFee", value)}
+                  disabled
                   style={{ width: "100%" }}
                 />
               </Form.Item>
@@ -245,7 +237,9 @@ const AdditionalExpenses: React.FC = () => {
 
           <Form.Item label="รายการเพิ่มเติม">
             <Checkbox.Group
-              onChange={(checkedValues) => handleInputChange("additionalItems", checkedValues)}
+              onChange={(checkedValues) =>
+                handleInputChange("additionalItems", checkedValues)
+              }
               style={{ width: "100%" }}
             >
               <Col span={8}>
@@ -260,7 +254,9 @@ const AdditionalExpenses: React.FC = () => {
                 <Input
                   placeholder="โปรดระบุ"
                   value={roomData.otherDetails || ""}
-                  onChange={(e) => handleInputChange("otherDetails", e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("otherDetails", e.target.value)
+                  }
                   disabled={!roomData.additionalItems?.includes("อื่นๆ")}
                   style={{ width: "100%" }}
                 />
@@ -281,7 +277,9 @@ const AdditionalExpenses: React.FC = () => {
           <Form.Item>
             <Checkbox
               checked={roomData.initialDeposit}
-              onChange={(e) => handleInputChange("initialDeposit", e.target.checked)}
+              onChange={(e) =>
+                handleInputChange("initialDeposit", e.target.checked)
+              }
             >
               ค่าประกันแรกเข้า (10,000 บาท)
             </Checkbox>
@@ -301,8 +299,7 @@ const AdditionalExpenses: React.FC = () => {
               onClick={handleSave}
               style={{
                 marginRight: "10px",
-                backgroundColor: "#40a9ff",
-                borderColor: "#40a9ff",
+                backgroundColor: 'rgb(218, 165, 32)',
               }}
             >
               บันทึก
@@ -328,7 +325,6 @@ const AdditionalExpenses: React.FC = () => {
           </div>
         </Form>
       </Card>
-    </div>
   );
 };
 
