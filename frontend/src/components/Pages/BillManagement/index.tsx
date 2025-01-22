@@ -50,6 +50,8 @@ const BillManagement = () => {
   const [previewBill, setPreviewBill] = useState<PreviewBillType | null>(null);
   const billPreviewRef = useRef(null);
 
+  console.log(rooms,members,contracts);
+
   const fetchData = async () => {
     try {
       if (!selectedBillingCycle) return;
