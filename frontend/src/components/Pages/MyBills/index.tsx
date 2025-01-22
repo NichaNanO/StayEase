@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import { Table, Button, Card, Row, Col, Tag, notification, Spin } from "antd";
 import {
   DownloadOutlined,
@@ -15,11 +15,13 @@ import {
   GetServiceByYearMonth,
 } from "../../../services/https";
 import { Fee } from "../../../interfaces/IFee";
+import { BillRecord } from "../../../interfaces/PreviewBillType";
 
 const MyBills: React.FC = () => {
   const apiUrl = "http://localhost:8000";
   const [bills, setBills] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   // ดึงข้อมูล memberID และ employeeID จาก localStorage
   const memberId = localStorage.getItem("memberID");
@@ -33,72 +35,114 @@ const MyBills: React.FC = () => {
       });
       return;
     }
-  
+
     try {
       setLoading(true);
-  
+
       const response = await GetBillByMemberID(Number(memberId));
-  
+
+      // ดึงข้อมูลทั้งหมด
       const billsWithDetails = await Promise.all(
         response.map(async (bill: any) => {
           try {
             const billDate = new Date(bill.BillDate);
             const year = billDate.getFullYear();
             const month = billDate.getMonth() + 1;
-  
-            // ดึงข้อมูล Usage และ ServiceCharge
-            const usageResponse = await GetUsageByYearMonth({ Year: year, Month: month });
-            const serviceResponse = await GetServiceByYearMonth({ Year: year, Month: month });
-  
+
+            // ดึงข้อมูล Usage และ ServiceCharge เฉพาะ RoomID
+            const usageResponse = await GetUsageByYearMonth({
+              Year: year,
+              Month: month,
+            });
+            const serviceResponse = await GetServiceByYearMonth({
+              Year: year,
+              Month: month,
+            });
+
             // ดึงข้อมูลค่าธรรมเนียม
             const feesResponse = await GetFees();
-  
+
             // ดึง FeeRate สำหรับค่าน้ำและค่าไฟ
             const waterRate =
-              feesResponse?.data?.find((fee: Fee) => fee.FeeType === "Water")?.FeeRate || 0;
+              feesResponse?.data?.find((fee: Fee) => fee.FeeType === "Water")
+                ?.FeeRate || 0;
             const electricityRate =
-              feesResponse?.data?.find((fee: Fee) => fee.FeeType === "Electricity")?.FeeRate || 0;
-  
-            // คำนวณการใช้ค่าน้ำและค่าไฟ
-            const waterUsed = usageResponse.data[0]?.WaterUsed || 0;
-            const electricityUsed = usageResponse.data[0]?.ElectricityUsed || 0;
-  
+              feesResponse?.data?.find(
+                (fee: Fee) => fee.FeeType === "Electricity"
+              )?.FeeRate || 0;
+
+            // ดึง RoomID ที่เกี่ยวข้องกับ MemberID
+            const roomId = bill.Room?.ID; // หรือ bill.RoomID
+
+            // คำนวณการใช้ค่าน้ำและค่าไฟเฉพาะ RoomID
+            const usageForRoom = usageResponse.data.find(
+              (usage: any) => usage.RoomID === roomId
+            );
+
+            const waterUsed = usageForRoom?.WaterUsed || 0;
+            const electricityUsed = usageForRoom?.ElectricityUsed || 0;
+
             const waterFee = waterUsed * waterRate;
             const electricityFee = electricityUsed * electricityRate;
-  
-            // คำนวณค่าบริการทั้งหมด
-            const serviceFee = serviceResponse?.data?.reduce((sum: number, service: any) => {
-              return sum + service.Amount;
-            }, 0);
-  
+
+            // คำนวณค่าใช้จ่ายอื่นๆ เฉพาะ RoomID
+            interface Service {
+              RoomID: number;
+              Amount: number;
+            }
+
+            const serviceFee = serviceResponse?.data?.reduce(
+              (sum: number, service: Service) => {
+                if (service.RoomID === roomId) {
+                  return sum + service.Amount;
+                }
+                return sum;
+              },
+              0
+            );
+
             // ดึง PDF ที่เกี่ยวข้อง
             const pdfResponse = await GetGeneratedPDFByBillingID(bill.ID);
-            const filePath = pdfResponse.length > 0 ? pdfResponse[0].FilePath : null;
-  
+            const filePath =
+              pdfResponse.length > 0 ? pdfResponse[0].FilePath : null;
+
             return {
               id: bill.ID,
-              month: bill.BillDate
-                ? new Date(bill.BillDate).toLocaleString("th-TH", {
-                    month: "long",
-                    year: "numeric",
-                  })
-                : "ไม่ระบุ",
+              month: `${billDate.getFullYear()}-${billDate.getMonth() + 1}`,
               rent: bill.Room?.RoomRent || 0,
               water: waterFee,
               electricity: electricityFee,
               serviceFee: serviceFee || 0,
-              total: (bill.Room?.RoomRent || 0) + waterFee + electricityFee + (serviceFee || 0),
+              total:
+                (bill.Room?.RoomRent || 0) +
+                waterFee +
+                electricityFee +
+                (serviceFee || 0),
               status: bill.BillStatus?.StatusName || "unknown",
               filePath,
             };
           } catch (error) {
-            console.error(`Error fetching usage for bill ID ${bill.ID}:`, error);
+            console.error(
+              `Error fetching usage for bill ID ${bill.ID}:`,
+              error
+            );
             return { ...bill, water: 0, electricity: 0, filePath: null };
           }
         })
       );
-  
-      setBills(billsWithDetails);
+
+      const latestBills = billsWithDetails.reduce((acc, bill) => {
+        const existingBill = acc[bill.month];
+        if (
+          !existingBill ||
+          new Date(bill.billDate) > new Date(existingBill.billDate)
+        ) {
+          acc[bill.month] = bill;
+        }
+        return acc;
+      }, {});
+
+      setBills(Object.values(latestBills));
     } catch (error) {
       console.error("Error fetching bills:", error);
       notification.error({
@@ -109,7 +153,6 @@ const MyBills: React.FC = () => {
       setLoading(false);
     }
   };
-  
 
   useEffect(() => {
     fetchBills();
@@ -202,15 +245,17 @@ const MyBills: React.FC = () => {
     }
   };
 
+  const handlePayment = (id: number) => {
+    navigate(`/payment/${id}`);
+  };
+
   const columns = [
     {
-      title: "เดือน",
+      title: "รอบบิล",
       dataIndex: "month",
       key: "month",
       align: "center" as "center",
-      render: (text: string) => (
-        <span style={{ fontWeight: "bold" }}>{text}</span>
-      ),
+      render: (text: string) => <span>{text}</span>,
     },
     {
       title: "ค่าเช่า (THB)",
@@ -280,15 +325,15 @@ const MyBills: React.FC = () => {
       title: "การกระทำ",
       key: "action",
       align: "center" as "center",
-      render: (_, record) => (
-        <Row gutter={16} justify="center">
+      render: (_: unknown, record: BillRecord) => (
+        <Row gutter={8} justify="center">
           <Col>
             <Button
               icon={<PaperClipOutlined />}
               onClick={() => handleViewPDF(record.filePath)}
               disabled={!record.filePath}
               style={{
-                backgroundColor: "#FFCC80",
+                backgroundColor: "rgb(255, 142, 166)",
                 border: "none",
                 color: "#000",
               }}
@@ -308,7 +353,7 @@ const MyBills: React.FC = () => {
               }
               disabled={!record.filePath}
               style={{
-                backgroundColor: "#80DEEA",
+                backgroundColor: "#1890ff",
                 border: "none",
                 color: "#000",
               }}
@@ -321,7 +366,7 @@ const MyBills: React.FC = () => {
               type="primary"
               icon={<CreditCardOutlined />}
               onClick={() => handlePayment(record.id)}
-              style={{ borderRadius: "8px" }}
+              style={{ borderRadius: "8px", backgroundColor: "#eacc55" }}
             >
               ชำระเงิน
             </Button>

@@ -11,7 +11,6 @@ import {
   message,
   Spin,
   InputNumber,
-  Row , Col
 } from "antd";
 import { GetFees, CreateFee, UpdateFee, DeleteFee , } from "../../../services/https";
 
@@ -142,8 +141,7 @@ const Fee: React.FC = () => {
             type="primary"
             onClick={() => openModal(null)}
             style={{
-              backgroundColor: ' #0aa53e',
-              borderColor: ' #0aa53e',
+              backgroundColor: "#1890ff",
               fontWeight: "bold",
               marginBottom: "20px",
               width: "20%",
@@ -175,7 +173,7 @@ const Fee: React.FC = () => {
                       <Button
                         onClick={() => openModal(record)}
                         type="link"
-                        style={{ color: ' #0aa53e'}}
+                        style={{ color: "#1890ff"}}
                       >
                         แก้ไข
                       </Button>
@@ -199,7 +197,7 @@ const Fee: React.FC = () => {
 
       <Modal
         title={
-          <h3 style={{ textAlign: "center", color: 'rgb(218, 165, 32)' }}>
+          <h3 style={{ textAlign: "center", color: " #1890ff" }}>
             {editingData
               ? "แก้ไขข้อมูลอัตราค่าบริการ"
               : "เพิ่มประเภทค่าบริการใหม่"}
@@ -207,6 +205,8 @@ const Fee: React.FC = () => {
         }
         visible={isModalOpen}
         onOk={handleOk}
+        okText="ตกลง"
+        cancelText="ยกเลิก"
         onCancel={() => setIsModalOpen(false)}
         style={{
           borderRadius: "10px",

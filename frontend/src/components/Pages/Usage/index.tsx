@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Table, Input, Button, Card, Tabs, DatePicker, message , Col , Row} from 'antd';
+import { Table, Input, Button, Card, Tabs, DatePicker, message } from 'antd';
 import moment from 'moment';
 
 import { GetRooms, GetUsageLog, UpdateUsageLog, CreateUsage, GetFees } from "../../../services/https";
@@ -311,7 +311,7 @@ const UsageTable = () => {
         </Tabs>
 
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
-          <Button style={{ backgroundColor: ' #0aa53e', color: 'white', border: 'none' }} onClick={handleSave}>บันทึกข้อมูล</Button>
+          <Button style={{ backgroundColor:" #1890ff", color: 'white', border: 'none' }} onClick={handleSave}>บันทึกข้อมูล</Button>
         </div>
       </Card>
   );

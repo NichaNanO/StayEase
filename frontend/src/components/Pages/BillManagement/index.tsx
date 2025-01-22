@@ -7,8 +7,6 @@ import {
   Modal,
   DatePicker,
   notification,
-  Row,
-  Col,
 } from "antd";
 import {
   CheckCircleOutlined,
@@ -36,6 +34,10 @@ import { Usage as UsageInterface } from "../../../interfaces/IUsage.ts";
 import { Fee as FeeInterface } from "../../../interfaces/IFee.ts";
 import { ContractInterface } from "../../../interfaces/IContract.ts";
 import { BillInterface } from "../../../interfaces/IBill.ts";
+import {
+  PreviewBillType,
+  RecordType,
+} from "../../../interfaces/PreviewBillType.ts";
 
 const BillManagement = () => {
   const [selectedBillingCycle, setSelectedBillingCycle] = useState("2023-12");
@@ -45,7 +47,7 @@ const BillManagement = () => {
   const [members, setMembers] = useState([]);
   const [contracts, setContracts] = useState([]);
   const [isPreviewModalVisible, setIsPreviewModalVisible] = useState(false);
-  const [previewBill, setPreviewBill] = useState(null);
+  const [previewBill, setPreviewBill] = useState<PreviewBillType | null>(null);
   const billPreviewRef = useRef(null);
 
   const fetchData = async () => {
@@ -91,18 +93,17 @@ const BillManagement = () => {
           }))
         : [];
 
-        const formattedContract = contractResponse?.data
+      const formattedContract = contractResponse?.data
         ? contractResponse.data.map((c: ContractInterface) => ({
             ...c,
-            roomId: c.room_id || null, // แก้ให้ตรงกับ JSON
-            member: c.member || null, // ตรวจสอบฟิลด์นี้ว่ามีหรือไม่
+            roomId: c.room_id || null,
+            member: c.member || null,
             memberId: c.member_id || null,
             FirstName: c.member?.FirstName || "ไม่ระบุ",
             LastName: c.member?.LastName || "ไม่ระบุ",
           }))
         : [];
-      
-      // ส่วนรวมข้อมูลใน mergedData
+
       const mergedData = roomsResponse.data
         .filter((room: RoomInterface) => {
           const usageExists = formattedUsages.some(
@@ -115,7 +116,8 @@ const BillManagement = () => {
         })
         .map((room: RoomInterface) => {
           const usage =
-            formattedUsages.find((u: UsageInterface) => u.RoomID === room.ID) || {};
+            formattedUsages.find((u: UsageInterface) => u.RoomID === room.ID) ||
+            {};
           const services = formattedServices.filter(
             (s: ServiceInterface) => s.RoomID === room.ID
           );
@@ -126,28 +128,31 @@ const BillManagement = () => {
           const contract = formattedContract.find(
             (c: ContractInterface) => c.roomId === room.ID
           );
-      
-          // แก้ไขส่วนการดึงข้อมูล resident
+
           const resident = contract?.member
-            ? `${contract.member.FirstName || ""} ${contract.member.LastName || ""}`.trim()
+            ? `${contract.member.FirstName || ""} ${
+                contract.member.LastName || ""
+              }`.trim()
             : "ไม่ระบุ";
-      
+
           const memberID = contract?.memberId || null;
-      
+
           // คำนวณค่าต่าง ๆ
           const waterFee =
-            fees.find((fee: FeeInterface) => fee.FeeType === "Water")?.FeeRate || 0;
+            fees.find((fee: FeeInterface) => fee.FeeType === "Water")
+              ?.FeeRate || 0;
           const electricityFee =
             fees.find((fee: FeeInterface) => fee.FeeType === "Electricity")
               ?.FeeRate || 0;
-      
+
           const waterTotal = (usage.WaterUsed || 0) * waterFee;
-          const electricityTotal = (usage.ElectricityUsed || 0) * electricityFee;
+          const electricityTotal =
+            (usage.ElectricityUsed || 0) * electricityFee;
           const serviceTotal = services.reduce(
             (sum: number, service: ServiceInterface) => sum + service.Amount,
             0
           );
-      
+
           return {
             MemberID: memberID,
             RoomID: room.ID,
@@ -171,10 +176,9 @@ const BillManagement = () => {
             status: usage.status || "ยังไม่ชำระ",
           };
         });
-      
+
       setData(mergedData);
-      
-      
+
       setFees(feesResponse.data);
       setRooms(roomsResponse.data);
       setMembers(memberResponses.data);
@@ -203,7 +207,6 @@ const BillManagement = () => {
     };
     roomrent: number;
     otherCharges: number;
-    deposit: number;
   }): number => {
     const waterTotal =
       (record.water.units || 0) * (record.water.unitPrice || 0);
@@ -211,14 +214,11 @@ const BillManagement = () => {
       (record.electricity.units || 0) * (record.electricity.unitPrice || 0);
     const roomRentTotal = record.roomrent || 0;
     const otherCharges = record.otherCharges || 0;
-    const deposit = record.deposit || 0;
 
-    return (
-      waterTotal + electricityTotal + roomRentTotal + otherCharges + deposit
-    );
+    return waterTotal + electricityTotal + roomRentTotal + otherCharges;
   };
 
-  const handleSendBill = async (record) => {
+  const handleSendBill = async (record: RecordType) => {
     try {
       // เปิด Modal เพื่อให้พรีวิวเรนเดอร์ก่อน
       setIsPreviewModalVisible(true);
@@ -257,8 +257,8 @@ const BillManagement = () => {
         dueDate.setMonth(today.getMonth() + 1);
       }
       dueDate.setDate(5);
-      dueDate.setHours(17, 0, 0, 0);
-
+      dueDate.setHours(17, 0, 0, 0); 
+      
       const billingPayload: BillInterface = {
         BillDate: today,
         DueDate: dueDate,
@@ -305,7 +305,7 @@ const BillManagement = () => {
     }
   };
 
-  const handlePreviewBill = (record) => {
+  const handlePreviewBill = (record: RecordType) => {
     const waterTotal =
       (record.water.units || 0) * (record.water.unitPrice || 0);
     const electricityTotal =
@@ -315,6 +315,7 @@ const BillManagement = () => {
 
     setPreviewBill({
       ...record,
+      
       invoiceNumber: `INV-${record.room}-${moment().format("YYYY-MM-DD")}`,
       invoiceDate: moment().format("DD/MM/YYYY"),
       companyName: "หอพัก EasyEase Apartment",
@@ -326,6 +327,7 @@ const BillManagement = () => {
       totalWater: waterTotal,
       totalElectricity: electricityTotal,
       total,
+      resident: record.resident || "ไม่ระบุ",
     });
     setIsPreviewModalVisible(true);
   };
@@ -333,6 +335,8 @@ const BillManagement = () => {
   useEffect(() => {
     console.log("PreviewBill State Updated:", previewBill);
   }, [previewBill]);
+
+  type StatusType = "Paid" | "Unpaid" | "Pending";
 
   const columns = [
     {
@@ -353,7 +357,7 @@ const BillManagement = () => {
     {
       title: "ค่าน้ำ (หน่วย x ราคาต่อหน่วย)",
       key: "water",
-      render: (_, record) => {
+      render: (_: any, record: RecordType) => {
         if (!fees || fees.length === 0) return "กำลังโหลดข้อมูล...";
         if (record.water.units === 0) return "0";
         const waterUnits = record.water.units || "-";
@@ -364,7 +368,7 @@ const BillManagement = () => {
     {
       title: "ค่าน้ำรวม (บาท)",
       key: "totalWater",
-      render: (_, record) => {
+      render: (_: any, record: RecordType) => {
         const waterUnits = record.water.units || 0;
         const waterUnitPrice = record.water.unitPrice || 0;
         const totalWater = waterUnits * waterUnitPrice;
@@ -374,7 +378,7 @@ const BillManagement = () => {
     {
       title: "ค่าไฟ (หน่วย x ราคาต่อหน่วย)",
       key: "electricity",
-      render: (_, record) => {
+      render: (_: any, record: RecordType) => {
         if (!fees || fees.length === 0) return "กำลังโหลดข้อมูล...";
         if (record.electricity.units === 0) return "0";
         const electricityUnits = record.electricity.units || "-";
@@ -385,7 +389,7 @@ const BillManagement = () => {
     {
       title: "ค่าไฟรวม (บาท)",
       key: "totalElectricity",
-      render: (_, record) => {
+      render: (_: any, record: RecordType) => {
         const electricityUnits = record.electricity.units || 0;
         const electricityUnitPrice = record.electricity.unitPrice || 0;
         const totalElectricity = electricityUnits * electricityUnitPrice;
@@ -398,21 +402,16 @@ const BillManagement = () => {
       key: "otherCharges",
     },
     {
-      title: "ค่าประกันแรกเข้า (บาท)",
-      dataIndex: "deposit",
-      key: "deposit",
-    },
-    {
       title: "ยอดรวม (บาท)",
       key: "total",
-      render: (_, record) => calculateTotal(record),
+      render: (_: any, record: RecordType) => calculateTotal(record),
     },
     {
       title: "สถานะ",
       dataIndex: "status",
       key: "status",
-      render: (status) =>
-        status === "paid" ? (
+      render: (status: StatusType) =>
+        status === "Paid" ? (
           <Tag
             icon={<CheckCircleOutlined />}
             color="green"
@@ -433,7 +432,7 @@ const BillManagement = () => {
     {
       title: "จัดการ",
       key: "action",
-      render: (_, record) => (
+      render: (_: any, record: RecordType) => (
         <>
           <Button
             type="default"
@@ -490,7 +489,7 @@ const BillManagement = () => {
       >
         <h2 style={{ margin: 0, fontWeight: "bold" }}>รอบบิล</h2>
       </Card>
-      <div style={{marginBottom: "20px", textAlign: "center" }}>
+      <div style={{ marginBottom: "20px", textAlign: "center" }}>
         <DatePicker
           picker="month"
           onChange={(date) => {
@@ -507,7 +506,7 @@ const BillManagement = () => {
       <Table
         columns={columns}
         dataSource={data}
-        rowKey={(record) => record.RoomID || record.id}
+        rowKey={(record) => record.RoomID}
         bordered
         style={{
           borderRadius: "12px",
@@ -581,7 +580,7 @@ const BillManagement = () => {
                 </p>
                 <p>
                   วันครบกำหนดชำระ:{" "}
-                  {moment(previewBill.DueDate).format("DD/MM/YYYY")}
+                  {moment().add(1, "months").set("date", 5).format("DD/MM/YYYY")}
                 </p>
               </div>
 
@@ -718,7 +717,7 @@ const BillManagement = () => {
                   </tr>
                   <tr>
                     <td
-                      colSpan="6"
+                      colSpan={6}
                       style={{
                         padding: "8px",
                         textAlign: "left",
@@ -733,7 +732,7 @@ const BillManagement = () => {
                 <tfoot>
                   <tr>
                     <td
-                      colSpan="5"
+                      colSpan={5}
                       style={{
                         textAlign: "right",
                         padding: "50px",
@@ -754,7 +753,7 @@ const BillManagement = () => {
                   </tr>
                   <tr>
                     <td
-                      colSpan="6"
+                      colSpan={6}
                       style={{
                         textAlign: "center",
                         padding: "8px",

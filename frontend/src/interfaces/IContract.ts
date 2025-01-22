@@ -13,6 +13,7 @@ export interface ContractInterface {
     room_type_id?: any;
   };
   roomId?: number; // ID ของห้องพัก
+  room_id?:number;
   contractTypeId?: number; // ID ของประเภทสัญญา
   status?:{
     ID?: number;
@@ -21,6 +22,7 @@ export interface ContractInterface {
   EmployeeID?: number; // ID ของพนักงาน
 
   // ความสัมพันธ์กับ Member
+  member_id?: string;
   member?: {
     ID?: number;
     FirstName?: string;

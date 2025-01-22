@@ -354,7 +354,7 @@ const AdditionalExpenses: React.FC = () => {
             onClick={handleSave}
             style={{
               marginRight: "10px",
-              backgroundColor: " #0aa53e",
+              backgroundColor: "#1890ff",
             }}
           >
             บันทึก
