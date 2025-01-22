@@ -1,0 +1,104 @@
+{
+  "id": "34d77a08-aa37-48ec-b5b0-51995d304f3a",
+  "version": "2.0",
+  "name": "TestBillManagement",
+  "url": "http://localhost:5173",
+  "tests": [{
+    "id": "9b2bc428-f73e-48ce-9186-20003c061193",
+    "name": "TestCorrect",
+    "commands": [{
+      "id": "e8228839-17e7-469e-9375-dc188858818d",
+      "comment": "",
+      "command": "open",
+      "target": "/billmanagement",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b1aa04dc-afc6-4cf4-ade3-bc853dc9c37d",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "697x720",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8eccb173-33b8-467a-8671-ae97f009ca3f",
+      "comment": "",
+      "command": "click",
+      "target": "css=input",
+      "targets": [
+        ["css=input", "css:finder"],
+        ["xpath=//input[@value='']", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div/div[2]/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "412b3b33-815a-4306-a47c-904e4afa115e",
+      "comment": "",
+      "command": "click",
+      "target": "xpath=//div[2]/table/tbody/tr/td/div",
+      "targets": [
+        ["css=.ant-picker-cell-hover > .ant-picker-cell-inner", "css:finder"],
+        ["xpath=//div[2]/table/tbody/tr/td/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d6f24a07-8986-4abe-89fa-c017ef2bb4b2",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn:nth-child(2) > span:nth-child(2)",
+      "targets": [
+        ["css=.ant-btn:nth-child(2) > span:nth-child(2)", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div/div[3]/div/div/div/div/div/table/tbody/tr/td[12]/button[2]/span[2]", "xpath:idRelative"],
+        ["xpath=//button[2]/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'ส่งบิล')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a98ebb6e-1002-46d6-b186-366d593b3af3",
+      "comment": "",
+      "command": "runScript",
+      "target": "window.scrollTo(0,83.75)",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b4b35e38-9cb0-4530-b961-b90df4e469c3",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-notification-notice-with-icon",
+      "targets": [
+        ["css=.ant-notification-notice-with-icon", "css:finder"],
+        ["xpath=//div[4]/div/div/div/div", "xpath:position"]
+      ],
+      "value": "ส่งบิลสำเร็จ\\nบิลของห้อง S1 ถูกส่งและอัปโหลดแล้ว"
+    }, {
+      "id": "d21c3d8e-8b9b-4450-ac30-dd3ea3ea53b8",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-notification-notice-close-icon > svg",
+      "targets": [
+        ["css=.ant-notification-notice-close-icon > svg", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "377f2cb2-e307-471d-834a-784fc5c779cb",
+      "comment": "",
+      "command": "click",
+      "target": "css=.anticon-close > svg",
+      "targets": [
+        ["css=.anticon-close > svg", "css:finder"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "a6ae382d-3b87-4938-9764-483dc0bec038",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["9b2bc428-f73e-48ce-9186-20003c061193"]
+  }],
+  "urls": ["http://localhost:5173/"],
+  "plugins": []
+}
