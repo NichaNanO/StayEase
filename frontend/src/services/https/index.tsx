@@ -1028,10 +1028,16 @@ async function GetBillByMemberID(MemberID: number) {
 }
 
 async function GetGeneratedPDFByBillingID(billingID: number) {
+  const token = localStorage.getItem("token"); // ดึง Token จาก LocalStorage
+  if (!token) {
+    throw new Error("No authorization token found. Please log in.");
+  }
+
   const requestOptions = {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`, // เพิ่ม Bearer Token ลงใน Header
     },
   };
 
@@ -1056,6 +1062,7 @@ async function GetGeneratedPDFByBillingID(billingID: number) {
     }
   }
 }
+
 
 
 const UploadGeneratedPDF = async function ({
@@ -1086,8 +1093,6 @@ const UploadGeneratedPDF = async function ({
     throw error;
   }
 };
-
-
 
 
 

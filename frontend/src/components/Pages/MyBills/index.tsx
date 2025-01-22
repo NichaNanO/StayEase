@@ -1,27 +1,80 @@
 import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { Table, Button, Card, Row, Col, Tag, notification, Spin } from "antd";
-import { DownloadOutlined, CreditCardOutlined, PaperClipOutlined } from "@ant-design/icons";
-import { GetBillByMemberID, GetGeneratedPDFByBillingID, SavePDFLog } from "../../../services/https";
+import {
+  DownloadOutlined,
+  CreditCardOutlined,
+  PaperClipOutlined,
+} from "@ant-design/icons";
+import {
+  GetBillByMemberID,
+  GetGeneratedPDFByBillingID,
+  SavePDFLog,
+  GetUsageByYearMonth,
+  GetFees,
+  GetServiceByYearMonth,
+} from "../../../services/https";
+import { Fee } from "../../../interfaces/IFee";
 
 const MyBills: React.FC = () => {
-  const apiUrl = "http://localhost:8000"; // ตั้งค่า API URL
-  const [bills, setBills] = useState<any[]>([]); // เก็บข้อมูลบิล
-  const [loading, setLoading] = useState(true); // สถานะโหลดข้อมูล
-  const [memberId] = useState<number | null>(1); // กำหนดค่า MemberID (ควรรับจากการล็อกอิน)
+  const apiUrl = "http://localhost:8000";
+  const [bills, setBills] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // ดึงข้อมูล memberID และ employeeID จาก localStorage
+  const memberId = localStorage.getItem("memberID");
+  console.log(memberId);
 
   const fetchBills = async () => {
-    if (!memberId) return;
-
+    if (!memberId) {
+      notification.error({
+        message: "ไม่พบข้อมูลสมาชิก",
+        description: "กรุณาเข้าสู่ระบบอีกครั้ง",
+      });
+      return;
+    }
+  
     try {
       setLoading(true);
-      const response = await GetBillByMemberID(memberId);
-
-      // Map ข้อมูลเพื่อเพิ่มไฟล์ PDF
-      const billsWithPDF = await Promise.all(
+  
+      const response = await GetBillByMemberID(Number(memberId));
+  
+      const billsWithDetails = await Promise.all(
         response.map(async (bill: any) => {
           try {
+            const billDate = new Date(bill.BillDate);
+            const year = billDate.getFullYear();
+            const month = billDate.getMonth() + 1;
+  
+            // ดึงข้อมูล Usage และ ServiceCharge
+            const usageResponse = await GetUsageByYearMonth({ Year: year, Month: month });
+            const serviceResponse = await GetServiceByYearMonth({ Year: year, Month: month });
+  
+            // ดึงข้อมูลค่าธรรมเนียม
+            const feesResponse = await GetFees();
+  
+            // ดึง FeeRate สำหรับค่าน้ำและค่าไฟ
+            const waterRate =
+              feesResponse?.data?.find((fee: Fee) => fee.FeeType === "Water")?.FeeRate || 0;
+            const electricityRate =
+              feesResponse?.data?.find((fee: Fee) => fee.FeeType === "Electricity")?.FeeRate || 0;
+  
+            // คำนวณการใช้ค่าน้ำและค่าไฟ
+            const waterUsed = usageResponse.data[0]?.WaterUsed || 0;
+            const electricityUsed = usageResponse.data[0]?.ElectricityUsed || 0;
+  
+            const waterFee = waterUsed * waterRate;
+            const electricityFee = electricityUsed * electricityRate;
+  
+            // คำนวณค่าบริการทั้งหมด
+            const serviceFee = serviceResponse?.data?.reduce((sum: number, service: any) => {
+              return sum + service.Amount;
+            }, 0);
+  
+            // ดึง PDF ที่เกี่ยวข้อง
             const pdfResponse = await GetGeneratedPDFByBillingID(bill.ID);
             const filePath = pdfResponse.length > 0 ? pdfResponse[0].FilePath : null;
+  
             return {
               id: bill.ID,
               month: bill.BillDate
@@ -31,21 +84,23 @@ const MyBills: React.FC = () => {
                   })
                 : "ไม่ระบุ",
               rent: bill.Room?.RoomRent || 0,
-              water: bill.WaterFee || 0,
-              electricity: bill.ElectricityFee || 0,
-              serviceFee: bill.ServiceFee || 0,
-              total: bill.Total || 0,
+              water: waterFee,
+              electricity: electricityFee,
+              serviceFee: serviceFee || 0,
+              total: (bill.Room?.RoomRent || 0) + waterFee + electricityFee + (serviceFee || 0),
               status: bill.BillStatus?.StatusName || "unknown",
               filePath,
             };
-          } catch {
-            return { ...bill, filePath: null };
+          } catch (error) {
+            console.error(`Error fetching usage for bill ID ${bill.ID}:`, error);
+            return { ...bill, water: 0, electricity: 0, filePath: null };
           }
         })
       );
-
-      setBills(billsWithPDF);
+  
+      setBills(billsWithDetails);
     } catch (error) {
+      console.error("Error fetching bills:", error);
       notification.error({
         message: "เกิดข้อผิดพลาด",
         description: "ไม่สามารถโหลดข้อมูลบิลได้",
@@ -54,93 +109,11 @@ const MyBills: React.FC = () => {
       setLoading(false);
     }
   };
+  
 
   useEffect(() => {
     fetchBills();
   }, [memberId]);
-
-  const columns = [
-    {
-      title: "เดือน",
-      dataIndex: "month",
-      key: "month",
-      align: "center",
-    },
-    {
-      title: "ค่าเช่า (THB)",
-      dataIndex: "rent",
-      key: "rent",
-      align: "right",
-    },
-    {
-      title: "ค่าน้ำ (THB)",
-      dataIndex: "water",
-      key: "water",
-      align: "right",
-    },
-    {
-      title: "ค่าไฟ (THB)",
-      dataIndex: "electricity",
-      key: "electricity",
-      align: "right",
-    },
-    {
-      title: "อื่นๆ (THB)",
-      dataIndex: "serviceFee",
-      key: "serviceFee",
-      align: "right",
-    },
-    {
-      title: "ยอดรวม (THB)",
-      dataIndex: "total",
-      key: "total",
-      align: "right",
-    },
-    {
-      title: "สถานะ",
-      dataIndex: "status",
-      key: "status",
-      align: "center",
-      render: (status: string) =>
-        status === "paid" ? <Tag color="green">ชำระแล้ว</Tag> : <Tag color="red">ยังไม่ได้ชำระ</Tag>,
-    },
-    {
-      title: "การกระทำ",
-      key: "action",
-      align: "center",
-      render: (_, record) => (
-        <Row gutter={8} justify="center">
-          <Col>
-            <Button
-              icon={<PaperClipOutlined />}
-              onClick={() => handleViewPDF(record.filePath)}
-              disabled={!record.filePath}
-            >
-              ดู PDF
-            </Button>
-          </Col>
-          <Col>
-            <Button
-              icon={<DownloadOutlined />}
-              onClick={() => handleDownload(record.filePath, `${record.month}_bill.pdf`, record.id)}
-              disabled={!record.filePath}
-            >
-              ดาวน์โหลด PDF
-            </Button>
-          </Col>
-          <Col>
-            <Button
-              type="primary"
-              icon={<CreditCardOutlined />}
-              onClick={() => handlePayment(record.id)}
-            >
-              ชำระเงิน
-            </Button>
-          </Col>
-        </Row>
-      ),
-    },
-  ];
 
   const handleViewPDF = (filePath: string | null) => {
     if (!filePath) {
@@ -150,66 +123,258 @@ const MyBills: React.FC = () => {
       });
       return;
     }
-    const fullUrl = `${apiUrl}/${filePath}`;
-    window.open(fullUrl, "_blank");
+
+    const fullUrl = `${apiUrl}/${filePath}`; // ใช้ URL ที่สมบูรณ์
+    console.log("Full URL:", fullUrl);
+
+    try {
+      window.open(fullUrl, "_blank"); // เปิดไฟล์ในแท็บใหม่
+    } catch (error) {
+      console.error("Error viewing PDF:", error);
+      notification.error({
+        message: "เกิดข้อผิดพลาด",
+        description: "ไม่สามารถแสดงไฟล์ PDF ได้",
+      });
+    }
   };
 
-  const handleDownload = async (filePath: string | null, pdfName: string, billingId: number) => {
-    if (!filePath) return;
-    const response = await fetch(`${apiUrl}/${filePath}`);
-    const blob = await response.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = pdfName;
-    a.click();
-    URL.revokeObjectURL(url);
-    await SavePDFLog({ BillingID: billingId, PDFStatusID: 1, MemberID: memberId || 0 });
+  const handleDownload = async (
+    filePath: string | null,
+    pdfName: string,
+    billingId: number
+  ) => {
+    if (!filePath) {
+      notification.warning({
+        message: "ไม่มีไฟล์ PDF",
+        description: "ไม่พบไฟล์ PDF สำหรับบิลนี้",
+      });
+      return;
+    }
+
+    const fullUrl = `${apiUrl}/${filePath}`; // ใช้ URL ที่สมบูรณ์
+    console.log("Downloading from URL:", fullUrl);
+
+    try {
+      const response = await fetch(fullUrl);
+      if (!response.ok) {
+        throw new Error("Failed to fetch file");
+      }
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = pdfName; // ตั้งชื่อไฟล์
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      // บันทึก log สำหรับการดาวน์โหลดสำเร็จ
+      await SavePDFLog({
+        BillingID: billingId,
+        PDFStatusID: 1, // Success
+        MemberID: Number(memberId) || 0,
+      });
+
+      notification.success({
+        message: "ดาวน์โหลดสำเร็จ",
+        description: `ไฟล์ ${pdfName} ถูกดาวน์โหลดเรียบร้อยแล้ว`,
+      });
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error ? error.message : "Unknown error";
+
+      console.error("Error downloading PDF:", errorMessage);
+
+      // บันทึก log สำหรับการดาวน์โหลดล้มเหลว
+      await SavePDFLog({
+        BillingID: billingId,
+        PDFStatusID: 2, // Failure
+        MemberID: Number(memberId) || 0,
+        ErrorMessage: errorMessage,
+      });
+
+      notification.error({
+        message: "เกิดข้อผิดพลาด",
+        description: "ไม่สามารถดาวน์โหลดไฟล์ PDF ได้",
+      });
+    }
   };
 
-  const handlePayment = (id: number) => {
-    window.location.href = `/payment/${id}`;
-  };
+  const columns = [
+    {
+      title: "เดือน",
+      dataIndex: "month",
+      key: "month",
+      align: "center" as "center",
+      render: (text: string) => (
+        <span style={{ fontWeight: "bold" }}>{text}</span>
+      ),
+    },
+    {
+      title: "ค่าเช่า (THB)",
+      dataIndex: "rent",
+      key: "rent",
+      align: "right" as "right",
+      render: (value: number) => value.toLocaleString("th-TH"),
+    },
+    {
+      title: "ค่าน้ำ (THB)",
+      dataIndex: "water",
+      key: "water",
+      align: "right" as "right",
+      render: (value: number) =>
+        value > 0 ? value.toLocaleString("th-TH") : "-",
+    },
+    {
+      title: "ค่าไฟ (THB)",
+      dataIndex: "electricity",
+      key: "electricity",
+      align: "right" as "right",
+      render: (value: number) =>
+        value > 0 ? value.toLocaleString("th-TH") : "-",
+    },
+    {
+      title: "อื่นๆ (THB)",
+      dataIndex: "serviceFee",
+      key: "serviceFee",
+      align: "right" as "right",
+      render: (value: number) =>
+        value > 0 ? value.toLocaleString("th-TH") : "-",
+    },
+    {
+      title: "ยอดรวม (THB)",
+      dataIndex: "total",
+      key: "total",
+      align: "right" as "right",
+      render: (value: number) => (
+        <span style={{ fontWeight: "bold" }}>
+          {value.toLocaleString("th-TH")}
+        </span>
+      ),
+    },
+    {
+      title: "สถานะ",
+      dataIndex: "status",
+      key: "status",
+      align: "center" as "center",
+      render: (status: string) =>
+        status === "paid" ? (
+          <Tag
+            color="green"
+            style={{ borderRadius: "12px", padding: "4px 10px" }}
+          >
+            ชำระแล้ว
+          </Tag>
+        ) : (
+          <Tag
+            color="red"
+            style={{ borderRadius: "12px", padding: "4px 10px" }}
+          >
+            ยังไม่ได้ชำระ
+          </Tag>
+        ),
+    },
+    {
+      title: "การกระทำ",
+      key: "action",
+      align: "center" as "center",
+      render: (_, record) => (
+        <Row gutter={16} justify="center">
+          <Col>
+            <Button
+              icon={<PaperClipOutlined />}
+              onClick={() => handleViewPDF(record.filePath)}
+              disabled={!record.filePath}
+              style={{
+                backgroundColor: "#FFCC80",
+                border: "none",
+                color: "#000",
+              }}
+            >
+              ดู PDF
+            </Button>
+          </Col>
+          <Col>
+            <Button
+              icon={<DownloadOutlined />}
+              onClick={() =>
+                handleDownload(
+                  record.filePath,
+                  `${record.month}_bill.pdf`,
+                  record.id
+                )
+              }
+              disabled={!record.filePath}
+              style={{
+                backgroundColor: "#80DEEA",
+                border: "none",
+                color: "#000",
+              }}
+            >
+              ดาวน์โหลด
+            </Button>
+          </Col>
+          <Col>
+            <Button
+              type="primary"
+              icon={<CreditCardOutlined />}
+              onClick={() => handlePayment(record.id)}
+              style={{ borderRadius: "8px" }}
+            >
+              ชำระเงิน
+            </Button>
+          </Col>
+        </Row>
+      ),
+    },
+  ];
 
   return (
-    <div
+    <Card
       style={{
+        borderRadius: "10px",
         width: "100%",
-        minHeight: "100vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "#f0f2f5",
+        height: "100%",
+        boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
         padding: "20px",
       }}
     >
       <Card
-        title={<h2 style={{ textAlign: "center", color: "#40a9ff" }}>บิลค่าใช้จ่ายของฉัน</h2>}
         style={{
-          backgroundColor: "#fff",
-          width: "90%",
-          maxWidth: "1200px",
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-          padding: "20px",
+          border: "3px solid #8f969a",
+          boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+          borderRadius: "12px",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          fontSize: "18px",
+          margin: "20px",
+          width: "100%",
+          height: "20%",
         }}
       >
-        {loading ? (
-          <div style={{ textAlign: "center", padding: "20px" }}>
-            <Spin size="large" tip="กำลังโหลดบิล..." />
-          </div>
-        ) : bills.length > 0 ? (
-          <Table
-            columns={columns}
-            dataSource={bills}
-            rowKey="id"
-            bordered
-            pagination={{ pageSize: 5 }}
-          />
-        ) : (
-          <p style={{ textAlign: "center", color: "gray" }}>ไม่มีบิลค่าใช้จ่ายในขณะนี้</p>
-        )}
+        <h2 style={{ margin: 0, fontWeight: "bold" }}>บิลของฉัน</h2>
       </Card>
-    </div>
+      {loading ? (
+        <div style={{ textAlign: "center", padding: "20px" }}>
+          <Spin size="large" tip="กำลังโหลดบิล..." />
+        </div>
+      ) : bills.length > 0 ? (
+        <Table
+          columns={columns}
+          dataSource={bills}
+          rowKey="id"
+          bordered
+          pagination={{ pageSize: 5 }}
+        />
+      ) : (
+        <p style={{ textAlign: "center", color: "gray" }}>
+          ไม่มีบิลค่าใช้จ่ายในขณะนี้
+        </p>
+      )}
+    </Card>
   );
 };
 
