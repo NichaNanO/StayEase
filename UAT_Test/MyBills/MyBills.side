@@ -1,0 +1,61 @@
+{
+  "id": "a3367a50-0c6e-416c-b6b0-791ce00e99d0",
+  "version": "2.0",
+  "name": "MyBills",
+  "url": "http://localhost:5173",
+  "tests": [{
+    "id": "29176676-d036-41d2-9efa-a973acbcf19e",
+    "name": "TestCorrect",
+    "commands": [{
+      "id": "68c015e1-845f-4098-8102-c9dba5193555",
+      "comment": "",
+      "command": "open",
+      "target": "/mybills",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "f716a063-e323-4dc6-9678-38cc1f8a0acc",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "697x720",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8008235b-c62e-4b0b-9a7a-fb03b0459d92",
+      "comment": "",
+      "command": "click",
+      "target": "css=.anticon-download > svg",
+      "targets": [
+        ["css=.anticon-download > svg", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "611ceda3-8f1d-4463-9769-025180859771",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-notification-notice-description",
+      "targets": [
+        ["css=.ant-notification-notice-description", "css:finder"],
+        ["xpath=//div/div/div/div/div[2]", "xpath:position"]
+      ],
+      "value": "ไฟล์ มกราคม 2568_bill.pdf ถูกดาวน์โหลดเรียบร้อยแล้ว"
+    }, {
+      "id": "1d535e5d-a3ce-4e7e-9084-c1f5ebb83225",
+      "comment": "",
+      "command": "close",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "19eeffef-da91-4f4c-9c12-b340ed7718c1",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["29176676-d036-41d2-9efa-a973acbcf19e"]
+  }],
+  "urls": ["http://localhost:5173/"],
+  "plugins": []
+}
