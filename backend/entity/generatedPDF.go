@@ -12,6 +12,6 @@ type GeneratedPDF struct {
 	PDFStatusID uint      `valid:"required~PDFStatusID is required"`
 
 	// ความสัมพันธ์
-	Billing    Billing    `gorm:"foreignKey:BillingID`
-	PDFStatus  PDFStatus  `gorm:"foreignKey:PDFStatusID`
+	Billing    Billing    `gorm:"foreignKey:BillingID"`
+	PDFStatus  PDFStatus  `gorm:"foreignKey:PDFStatusID"`
 }
