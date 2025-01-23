@@ -97,7 +97,7 @@ func SetupDatabase() {
 
 	PositionDormitoryAdmin := entity.Position{Name: "ไอที"}
 	PositionDormitoryCaretaker := entity.Position{Name: "ผู้ดูแลหอพัก"}
-	PositionDormitorySecurityGuard := entity.Position{Name: "ผู้ดูแลรักษาความปลอดภัยหอพัก"}
+	PositionDormitorySecurityGuard := entity.Position{Name: "รปภ"}
 	PositionDormitoryMaid := entity.Position{Name: "แม่บ้าน"}
 	PositionDormitoryMaintenanceTechnician := entity.Position{Name: "ช่างซ่อมบำรุง"}
 	PositionDormitoryMember := entity.Position{Name: "ผู้พักอาศัย"}
@@ -122,7 +122,7 @@ func SetupDatabase() {
 
 	db.FirstOrCreate(&PositionDormitoryAdmin, &entity.Position{Name: "ไอที"})
 	db.FirstOrCreate(&PositionDormitoryCaretaker, &entity.Position{Name: "ผู้ดูแลหอพัก"})
-	db.FirstOrCreate(&PositionDormitorySecurityGuard, &entity.Position{Name: "ผู้ดูแลรักษาความปลอดภัยหอพัก"})
+	db.FirstOrCreate(&PositionDormitorySecurityGuard, &entity.Position{Name: "รปภ"})
 	db.FirstOrCreate(&PositionDormitoryMaid, &entity.Position{Name: "แม่บ้าน"})
 	db.FirstOrCreate(&PositionDormitoryMaintenanceTechnician, &entity.Position{Name: "ช่างซ่อมบำรุง"})
 	db.FirstOrCreate(&PositionDormitoryMember, &entity.Position{Name: "ผู้พักอาศัย"})

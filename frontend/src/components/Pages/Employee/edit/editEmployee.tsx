@@ -205,15 +205,14 @@ function EmployeeEdit() {
     }
 };
 
-
-
   const handleNationalIDChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
+    let value = e.target.value;
+    if (value.length === 1 && value === "0") {
+      value = ""; // ล้างค่าถ้ากรอกเลข 0 เป็นตัวแรก
+    }
     form.setFieldsValue({ NationalId: value });
-    setNationalIDInvalid(false); // Reset invalid flag when ID changes
-  
+    setNationalIDInvalid(false);
     if (value.length === 13) {
-      // ตรวจสอบรหัสบัตรประชาชนเมื่อมี 13 หลัก
       await checkNationalID(value);
     }
   };

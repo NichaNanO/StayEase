@@ -211,6 +211,53 @@ func UpdateEmployee(c *gin.Context) {
 	 c.JSON(http.StatusOK, gin.H{"message": "เปลี่ยนรหัสผ่านสำเร็จ"})
  }
  
+ func EmergencyPasswordResetEmployee(c *gin.Context) {
+    var employee entity.Employee
+    employeeID := c.Param("id")
+
+    // Struct for receiving JSON payload
+    var payload struct {
+        NewPassword     string `json:"new_password"`
+        ConfirmPassword string `json:"confirm_password"`
+    }
+
+    db := config.DB()
+    result := db.First(&employee, employeeID)
+    if result.Error != nil {
+        c.JSON(http.StatusNotFound, gin.H{"error": "ไม่พบพนักงาน"})
+        return
+    }
+
+    // Bind the incoming JSON to the payload struct
+    if err := c.ShouldBindJSON(&payload); err != nil {
+        c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+        return
+    }
+
+    // Check if new password and confirm password match
+    if payload.NewPassword != payload.ConfirmPassword {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "รหัสผ่านใหม่และการยืนยันรหัสผ่านไม่ตรงกัน"})
+        return
+    }
+
+    // Hash the new password
+    hashedPassword, err := config.HashPassword(payload.NewPassword)
+    if err != nil {
+        c.JSON(http.StatusInternalServerError, gin.H{"error": "เข้ารหัส รหัสผ่านไม่สำเร็จ"})
+        return
+    }
+
+    // Update the employee's password in the database
+    result = db.Model(&employee).Update("password", hashedPassword)
+    if result.Error != nil {
+        c.JSON(http.StatusInternalServerError, gin.H{"error": "เปลี่ยนรหัสผ่านไม่สำเร็จ"})
+        return
+    }
+
+    // Respond with success message
+    c.JSON(http.StatusOK, gin.H{"message": "รีเซ็ตรหัสผ่านสำเร็จ"})
+}
+ 
  func CheckEmail(c *gin.Context) {
 	 var employee entity.Employee
 	 var member entity.Member

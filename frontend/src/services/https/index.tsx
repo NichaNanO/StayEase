@@ -5,6 +5,7 @@ import { LoginInterface  } from "../../interfaces/Login";
 import { EmployeeInterface } from "../../interfaces/Employee";
 import { ChangePasswordInterface } from "../../interfaces/ChangePassword";
 import { MemberInterface } from "../../interfaces/Member";
+import { ResetPasswordInterface } from "../../interfaces/ResetPassword";
 
 // ระบบจัดการห้องพัก
 import { RoomInterface } from "../../interfaces/Room";
@@ -122,6 +123,20 @@ async function changePasswordEmployee(
     .catch((e) => e.response);
 }
 
+async function resetPasswordEmployee(
+  employeeID: string,
+  payload: ResetPasswordInterface
+) {
+  return await axios
+    .patch(
+      `${apiUrl}/employee/${employeeID}/resetPasswordEmployee`,
+      payload,
+      requestOptions
+    )
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
 async function GetGenders() {
   return await axios
     .get(`${apiUrl}/genders`, requestOptions)
@@ -186,6 +201,20 @@ async function changePasswordMember(
   return await axios
     .patch(
       `${apiUrl}/member/${memberID}/chanagePasswordMember`,
+      payload,
+      requestOptions
+    )
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function resetPasswordMember(
+  memberID: string,
+  payload: ResetPasswordInterface
+) {
+  return await axios
+    .patch(
+      `${apiUrl}/member/${memberID}/resetPasswordMember`,
       payload,
       requestOptions
     )
@@ -1180,6 +1209,7 @@ export {
   UpdateEmployee,
   DeleteEmployeeByID,
   changePasswordEmployee,
+  resetPasswordEmployee,
 
   CheckEmail,
   CheckPhone,
@@ -1194,6 +1224,7 @@ export {
   UpdateMember,
   DeleteMemberByID,
   changePasswordMember,
+  resetPasswordMember,
 
   //ระบบจัดการห้องพัก
   CreateRoom,

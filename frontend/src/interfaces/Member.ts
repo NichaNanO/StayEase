@@ -10,4 +10,14 @@ export interface MemberInterface {
     GenderID?: number;
     PositionID?: number;
     EmployeeID?: number;
+
+    Gender? : {
+        ID?: number;
+        Name?: string;
+    }
+
+    Employee? : {
+        FirstName?: string;
+        LastName?: string;
+    }
 }

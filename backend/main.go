@@ -36,6 +36,7 @@ func main() {
         r.PATCH("/employee/:id", controller.UpdateEmployee)
         r.DELETE("/employee/:id", controller.DeleteEmployee)
         r.PATCH("/employee/:id/changePasswordEmployee", controller.ChangePasswordEmployee)
+        r.PATCH("/employee/:id/resetPasswordEmployee", controller.EmergencyPasswordResetEmployee)
         r.POST("/checkEmail/:email", controller.CheckEmail)
         r.POST("/checkPhone/:phoneNumber", controller.CheckPhone)
         r.POST("/checkNationalID/:nationalID", controller.CheckNationalID)
@@ -47,6 +48,7 @@ func main() {
         r.PATCH("/member/:id", controller.UpdateMember)
         r.DELETE("/member/:id", controller.DeleteMember)
         r.PATCH("/member/:id/chanagePasswordMember", controller.ChangePasswordMember)
+        r.PATCH("/member/:id/resetPasswordMember", controller.EmergencyPasswordResetMember)
 
         //Room Routes
         r.POST("/room", controller.CreateRoom)

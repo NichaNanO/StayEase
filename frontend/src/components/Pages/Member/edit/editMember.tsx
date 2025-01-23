@@ -10,11 +10,17 @@ import {
   Card,
   message,
   Select,
+  Upload,
+  Modal,
 } from "antd";
+import { PlusOutlined } from "@ant-design/icons";
 import { MemberInterface } from "../../../../interfaces/Member";
 import { GenderInterface } from "../../../../interfaces/Gender";
 import { GetMemberByID, UpdateMember, CheckPhone , CheckNationalID , GetGenders} from "../../../../services/https";
 import { useNavigate, Link, useParams } from "react-router-dom";
+
+import type { UploadFile, UploadProps } from "antd";
+import ImgCrop from "antd-img-crop";
 
 function MemberEdit() {
   const navigate = useNavigate();
@@ -23,10 +29,15 @@ function MemberEdit() {
 
   const [form] = Form.useForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [previewVisible, setPreviewVisible] = useState(false);
+  const [previewImage, setPreviewImage] = useState("");
+  const [previewTitle, setPreviewTitle] = useState("");
+
+  const [fileList, setFileList] = useState<UploadFile[]>([]);
 
   const [genders, setGenders] = useState<GenderInterface[]>([]);
-  const [initialPhoneNumber, setInitialPhoneNumber] = useState<string>("");
-  const [initialNationalID, setInitialNationalID] = useState<string>("");
+  const [currentPhoneNumber, setCurrentPhoneNumber] = useState<string>("");
+  const [currentNationalID, setCurrentNationalID] = useState<string>("");
   const [phoneNumberInvalid, setPhoneNumberInvalid] = useState(false);
   const [nationalIDInvalid, setNationalIDInvalid] = useState(false);
 
@@ -35,8 +46,6 @@ function MemberEdit() {
     if (res.status === 200) {
       const phoneNumber = res.data.PhoneNumber;
       const nationalId = res.data.NationalId
-      setInitialPhoneNumber(phoneNumber); // Store the initial phone number
-      setInitialNationalID(nationalId)
       form.setFieldsValue({
         FirstName: res.data.FirstName,
         LastName: res.data.LastName,
@@ -44,6 +53,19 @@ function MemberEdit() {
         NationalId: nationalId,
         GenderID: res.data.GenderID,
       });
+      setCurrentPhoneNumber(phoneNumber);
+      setCurrentNationalID(nationalId);
+
+      if (res.data.Profile) {
+        setFileList([
+          {
+            uid: '-1',
+            name: 'profile-image.png',
+            status: 'done',
+            url: res.data.Profile, // Set the profile image URL
+          },
+        ]);
+      }
     } else {
       messageApi.open({
         type: "error",
@@ -71,39 +93,55 @@ function MemberEdit() {
     }
   };
 
-  const checkPhone = async (phoneNumber: string) => {
-    if (phoneNumber === initialPhoneNumber) {
-      return true; // Allow submission if the phone number hasn't changed
-    }
-    try {
-      const res = await CheckPhone(phoneNumber);
-      if (res.status === 200) {
-        if (res.data.isValid) {
-          setPhoneNumberInvalid(false); // Phone number is valid
-          return true;
-        } else {
-          messageApi.error("เบอร์โทรศัพท์นี้มีอยู่ในระบบแล้ว");
-          setPhoneNumberInvalid(true); // Set invalid flag if phone number is in use
-          return false;
-        }
-      } else {
-        messageApi.error(res.data.error || "ไม่สามารถตรวจสอบเบอร์โทรศัพท์ได้");
-        return false;
-      }
-    } catch (error) {
-      messageApi.error("เกิดข้อผิดพลาดในการตรวจสอบเบอร์โทรศัพท์");
-      return false;
-    }
+  const onChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
+    setFileList(newFileList);
   };
 
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    form.setFieldsValue({ PhoneNumber: e.target.value });
+  const onPreview = async (file: UploadFile) => {
+    if (!file.url && !file.preview) {
+      file.preview = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file.originFileObj as Blob);
+        reader.onload = () => resolve(reader.result as string);
+      });
+    }
+    setPreviewImage(file.url || file.preview as string);
+    setPreviewVisible(true);
+    setPreviewTitle(file.name || file.url!.substring(file.url!.lastIndexOf("/") + 1));
+  };
+
+  const handlePhoneChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value;
+
+    // ตรวจสอบว่าตัวแรกเป็น "0"
+    if (value.length > 0 && value[0] !== "0") {
+      value = "0" + value.substring(1); // เพิ่ม "0" ข้างหน้าหากผู้ใช้กรอกเลขที่ไม่ใช่ "0"
+    }
+
+    form.setFieldsValue({ PhoneNumber: value });
     setPhoneNumberInvalid(false); // Reset invalid flag when phone changes
+
+    // ตรวจสอบเมื่อเบอร์โทรมีความยาวครบ 10 หลัก
+    if (value.length === 10) {
+      await checkPhone(value);
+    }
+};
+
+  const handleNationalIDChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value;
+    if (value.length === 1 && value === "0") {
+      value = ""; // ล้างค่าถ้ากรอกเลข 0 เป็นตัวแรก
+    }
+    form.setFieldsValue({ NationalId: value });
+    setNationalIDInvalid(false);
+    if (value.length === 13) {
+      await checkNationalID(value);
+    }
   };
 
   const checkNationalID = async (nationalID: string) => {
 
-    if (nationalID === initialNationalID) {
+    if (nationalID === currentNationalID) {
       return true;
     }
 
@@ -128,14 +166,31 @@ function MemberEdit() {
     }
   };
 
-  const handleNationalIDChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    form.setFieldsValue({ NationalId: value });
-    setNationalIDInvalid(false); // Reset invalid flag when ID changes
-  
-    if (value.length === 13) {
-      // ตรวจสอบรหัสบัตรประชาชนเมื่อมี 13 หลัก
-      await checkNationalID(value);
+  const checkPhone = async (phoneNumber: string) => {
+
+    if (phoneNumber === currentPhoneNumber) {
+      // ถ้าเบอร์ที่กรอกเข้ามาเป็นเบอร์เดียวกับที่มีอยู่ ให้ข้ามการตรวจสอบ
+      return true;
+    }
+
+    try {
+      const res = await CheckPhone(phoneNumber);
+      if (res.status === 200) {
+        if (res.data.isValid) {
+          setPhoneNumberInvalid(false); // Phone number is valid
+          return true;
+        } else {
+          messageApi.error("เบอร์โทรศัพท์นี้มีอยู่ในระบบแล้ว");
+          setPhoneNumberInvalid(true); // Set invalid flag if phone number is in use
+          return false;
+        }
+      } else {
+        messageApi.error(res.data.error || "ไม่สามารถตรวจสอบเบอร์โทรศัพท์ได้");
+        return false;
+      }
+    } catch (error) {
+      messageApi.error("เกิดข้อผิดพลาดในการตรวจสอบเบอร์โทรศัพท์");
+      return false;
     }
   };
 
@@ -143,13 +198,19 @@ function MemberEdit() {
     if (isSubmitting) return;
     setIsSubmitting(true);
 
+    const nationalIDIsValid = await checkNationalID(values.PhoneNumber || "");
+    if (!nationalIDIsValid) {
+      setIsSubmitting(false);
+      return; // Exit if phone number is invalid
+    }
+
     const phoneIsValid = await checkPhone(values.PhoneNumber || "");
-    
     if (!phoneIsValid) {
       setIsSubmitting(false);
       return; // Exit if phone number is invalid
     }
 
+    values.Profile = fileList[0].thumbUrl;
     const res = await UpdateMember(id, values);
     if (res.status === 200) {
       messageApi.open({
@@ -189,6 +250,30 @@ function MemberEdit() {
           autoComplete="off"
         >
           <Row gutter={[16, 0]}>
+          <Col xs={24} sm={24} md={24} lg={24} xl={24}>
+              <Form.Item
+                label="รูปประจำตัว"
+                name="Profile"
+                valuePropName="fileList"
+              >
+                <ImgCrop rotationSlider>
+                  <Upload
+                    fileList={fileList}
+                    onChange={onChange}
+                    onPreview={onPreview}
+                    maxCount={1}
+                    multiple={false}
+                    listType="picture-card"
+                  >
+                    <div>
+                      <PlusOutlined />
+                      <div style={{ marginTop: 8 }}>อัพโหลด</div>
+                    </div>
+                  </Upload>
+                </ImgCrop>
+              </Form.Item>
+            </Col>
+            <Divider/>
             <Col xs={24} sm={24} md={24} lg={24} xl={12}>
               <Form.Item
                 label="ชื่อจริง"
@@ -323,6 +408,14 @@ function MemberEdit() {
           </Row>
         </Form>
       </Card>
+      <Modal
+        visible={previewVisible}
+        title={previewTitle}
+        footer={null}
+        onCancel={() => setPreviewVisible(false)}
+      >
+        <img alt="profile" style={{ width: "100%" }} src={previewImage} />
+      </Modal>
     </div>
   );
 }

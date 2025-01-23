@@ -293,71 +293,6 @@ export default function Room() {
             setRoomLimitInvalid(true);
         }
     };
-
-    // const columns: ColumnsType<RoomInterface> = [
-    //     {
-    //         title: "ชื่อห้องพัก",
-    //         dataIndex: "RoomName",
-    //         key: "room_name",
-    //         sorter: (a, b) => {
-    //             const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
-    //             return collator.compare(a.RoomName || "", b.RoomName || "");
-    //         },
-    //         defaultSortOrder: "ascend", // เรียงจากน้อยไปมากโดยอัตโนมัติ
-    //     },
-    //     {
-    //         title: "ค่าเช่าห้องพัก [เดือน]",
-    //         dataIndex: "RoomRent",
-    //         key: "room_rent",
-    //     },
-    //     {
-    //         title: "จำนวนคนในการพักอาศัย",
-    //         dataIndex: "RoomLimit",
-    //         key: "room_limit",
-    //     },
-    //     {
-    //         title: "สถานะห้องพัก",
-    //         key: "RoomType",
-    //         render: (record) => <>{record.RoomType?.Name || "N/A"}</>,
-    //     },
-    //     {
-    //         title: "สถานะเลี้ยงสัตว์",
-    //         key: "PetAllow",
-    //         render: (record) => <>{record.PetAllow?.Name || "N/A"}</>,
-    //     },
-    //     {
-    //         title: "แก้ไข",
-    //         key: "Employee",
-    //         render: (record) => <>{record.Employee?.FirstName || "ไม่เจอ"}</>,
-    //     },
-    //     {
-    //       title: "จัดการ",
-    //       render: (_record) => (
-    //         <Dropdown
-    //           menu={{
-    //             items: [
-    //               {
-    //                 label: "แก้ไขข้อมูล",
-    //                 key: "1",
-    //                 icon: <EditOutlined />,
-    //                 onClick: () => showModalUpdateRoom(_record.ID),
-    //               },
-    //               {
-    //                 label: "ลบข้อมูล",
-    //                 key: "2",
-    //                 icon: <DeleteOutlined />,
-    //                 onClick: () => showDeleteConfirmModal(_record.ID),
-    //                 danger: true,
-    //               },
-    //             ],
-    //           }}
-    //         >
-    //           <Button type="primary" icon={<DashOutlined />} size={"small"} className="btn" />
-    //         </Dropdown>
-    //       ),
-    //     },
-    
-    // ];
     
 const getRooms = async () => {
     try {
@@ -520,13 +455,6 @@ return (
                         </Space>
                     </Col>
                     <Divider/>
-                    {/* <Table
-                        rowKey="ID"
-                        columns={columns}
-                        dataSource={rooms} // Data from the API
-                        pagination={{ pageSize: 5 }}
-                        style={{ width: "100%", overflowX: "auto" }}
-                    /> */}
                 </Row>
                 <Row gutter={[16, 16]}>
                     {paginatedRooms.length > 0 ? (

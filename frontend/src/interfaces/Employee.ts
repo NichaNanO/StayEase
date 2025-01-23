@@ -9,4 +9,14 @@ export interface EmployeeInterface {
     Profile?: string;
     PositionID?: number;
     GenderID?: number;
+
+    Gender? : {
+        ID?: number;
+        Name?: string;
+    }
+
+    Position? : {
+        ID?: number;
+        Name?: string;
+    }
 }
