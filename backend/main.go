@@ -136,6 +136,28 @@ func main() {
         r.GET("/types", controller.GetAllTypes)
         r.GET("/type/:id", controller.GetTypeByID)
 
+        //ระบบแจ้งข่าวสาร
+        // เส้นทาง API สำหรับการจัดการ Tags (News Types)
+        r.GET("/tags", controller.GetAllTags)       // ดึงข้อมูลทั้งหมดของ Tag
+        r.GET("/tag/:id", controller.GetTagByID)    // ดึงข้อมูล Tag ตาม ID
+        r.POST("/tag", controller.CreateTag)        // สร้าง Tag
+        r.PUT("/tag/:id", controller.UpdateTag)     // อัพเดต Tag ตาม ID
+        r.DELETE("/tag/:id", controller.DeleteTag)  // ลบ Tag ตาม ID
+
+        // เส้นทาง API สำหรับการจัดการ News
+        r.GET("/news", controller.GetAllNews)       // ดึงข้อมูลทั้งหมดของ News
+        r.GET("/news/:id", controller.GetNewsByID)  // ดึงข้อมูล News ตาม ID
+        r.POST("/news", controller.CreateNews)      // สร้าง News
+        r.PUT("/news/:id", controller.UpdateNews)   // อัพเดต News ตาม ID
+        r.DELETE("/news/:id", controller.DeleteNews)// ลบ News ตาม ID
+
+        // เส้นทาง API สำหรับการจัดการ AudienceGroup
+        r.GET("/audiencegroups", controller.GetAllAudienceGroups)    // ดึงข้อมูลทั้งหมดของ AudienceGroup
+        r.GET("/audiencegroup/:id", controller.GetAudienceGroupByID) // ดึงข้อมูล AudienceGroup ตาม ID
+        r.POST("/audiencegroup", controller.CreateAudienceGroup)     // สร้าง AudienceGroup
+        r.PUT("/audiencegroup/:id", controller.UpdateAudienceGroup)  // อัพเดต AudienceGroup ตาม ID
+        r.DELETE("/audiencegroup/:id", controller.DeleteAudienceGroup) // ลบ AudienceGroup ตาม ID
+
         router.GET("/contracts", controller.GetContracts)
 		router.GET("/contract/:id", controller.GetContractByID)
 		router.POST("/contract", controller.CreateContract)
