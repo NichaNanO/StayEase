@@ -257,8 +257,10 @@ const MyBills: React.FC = () => {
     }
   };
 
-  const handlePayment = (id: number) => {
-    navigate(`/payment/${id}`);
+  const handlePayment = (billingID: number) => {
+    console.log("Navigating with billID:", billingID); // ตรวจสอบค่าก่อน
+    navigate(`/payment/create/${billingID}`, { state: { billID: billingID, memberID: memberId } });
+
   };
 
   const columns = [
@@ -374,11 +376,11 @@ const MyBills: React.FC = () => {
             </Button>
           </Col>
           <Col>
-            <Button
+          <Button
               type="primary"
               icon={<CreditCardOutlined />}
-              onClick={() => handlePayment(record.id)}
-              style={{ borderRadius: "8px", backgroundColor: "#eacc55" }}
+              onClick={() => handlePayment(record.id)} // เพิ่มการเรียก handlePayment
+              style={{ borderRadius: "8px" }}
             >
               ชำระเงิน
             </Button>
