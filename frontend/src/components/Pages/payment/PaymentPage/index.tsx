@@ -40,7 +40,7 @@ const PaymentPage: React.FC = () => {
           throw new Error("ไม่พบ Token โปรดเข้าสู่ระบบใหม่");
         }
 
-        const response = await axios.get(`http://localhost:8000/payment/create/${billID}`, {
+        const response = await axios.get(`https://api.stay-ease.online/payment/create/${billID}`, {
           headers: {
             Authorization: `${tokenType} ${token}`,
             Accept: "application/json",

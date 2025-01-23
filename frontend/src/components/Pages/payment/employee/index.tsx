@@ -83,7 +83,7 @@ const AdminCheckSlipPage: React.FC = () => {
       dataIndex: "slip",
       key: "slip",
       render: (slip: string) => (
-        slip ? <Image width={100} src={`http://localhost:8000/slip/payment_slips/${slip.split('\\').pop()}`} /> : "ไม่มีสลิป"
+        slip ? <Image width={100} src={`https://api.stay-ease.online/slip/payment_slips/${slip.split('\\').pop()}`} /> : "ไม่มีสลิป"
       )
     },
     {
