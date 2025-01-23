@@ -38,7 +38,7 @@ import { AudienceGroupInterface } from "../../interfaces/Audiencegroup.ts";
 import { NewsInterface } from "../../interfaces/News.ts";
 import { TagInterface } from "../../interfaces/Tag.ts";
 
-const apiUrl = "https://www.stay-ease.online/";
+const apiUrl = "https://api.stay-ease.online/";
 const Authorization = localStorage.getItem("token");
 const Bearer = localStorage.getItem("token_type");
 
