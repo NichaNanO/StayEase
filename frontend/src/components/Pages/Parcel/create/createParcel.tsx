@@ -28,6 +28,7 @@ import {  CreateParcel, GetIdentifyStatus, GetMembers, GetEmployees  } from "../
 
 import { useNavigate, Link } from "react-router-dom";
 import ImgCrop from "antd-img-crop";
+import moment from 'moment';
 
 //import dayjs from "dayjs";
 
@@ -220,7 +221,10 @@ function ParcelCreate() {
                   <DatePicker 
                   placeholder="กรุณาระบุวันที่พัสดุถึงหอพัก"
                   id="randomEmployeeReceivedDate"
-                  style={{ width: "100%" }} />
+                  style={{ width: "100%" }} 
+                  disabledDate={(current) => current && current > moment().endOf('day')}
+                  />
+                 
                 </Form.Item>
               </Col>              
               <Col xs={24} sm={24} md={24} lg={24} xl={12}>
@@ -321,7 +325,7 @@ function ParcelCreate() {
                   <Button
                     type="primary"
                     htmlType="submit"
-                    style={{ backgroundColor: "rgb(218, 165, 32)" }}
+                    // style={{ backgroundColor: "rgb(218, 165, 32)" }}
                   >
                     ยืนยัน
                   </Button>

@@ -26,6 +26,7 @@ import { ServiceTypeInterface } from "../../../../interfaces/IServiceType";
 import { PositionInterface } from "../../../../interfaces/Position";
 import { RoomInterface } from "../../../../interfaces/Room";
 
+import moment from "moment";
 import dayjs from "dayjs";
 import "dayjs/locale/th";
 //ไปเวลาไทย
@@ -213,7 +214,7 @@ function CompleteWork() {
     <div>
       {contextHolder}
       <Card>
-        <h1>มอบหมายงาน</h1>
+        <h1>รายงานผลการทำงาน</h1>
         <Divider />
         <Form
           name="basic"
@@ -345,9 +346,31 @@ function CompleteWork() {
                   style={{ width: "100%" }} 
                   showTime // เพิ่มตัวเลือกเวลา
                   placeholder="กรุณาเลือกวันและเวลา"
-                  />
-                </Form.Item>
-              </Col>
+                  disabledDate={(current) => current && current < moment().startOf('day')}
+                  disabledTime={(current) => {
+                    // If the date is today, disable future hours, minutes, and seconds
+                    if (current && current.isSame(dayjs(), 'day')) {
+                      return {
+                        disabledHours: () => [...Array(24).keys()].slice(dayjs().hour() + 1),
+                        disabledMinutes: () => {
+                          if (current.hour() === dayjs().hour()) {
+                            return [...Array(60).keys()].slice(dayjs().minute() + 1);
+                          }
+                          return [];
+                        },
+                        disabledSeconds: () => {
+                          if (current.hour() === dayjs().hour() && current.minute() === dayjs().minute()) {
+                            return [...Array(60).keys()].slice(dayjs().second() + 1);
+                          }
+                          return [];
+                        },
+                      };
+                    }
+                    return {}; // No time restrictions for other days
+                  }}
+                />
+              </Form.Item>
+            </Col>
               <Col xs={24} sm={24} md={24} lg={24} xl={12}>
                 <Form.Item
                   label="ค่าใช้จ่าย (บาท)"
@@ -375,7 +398,7 @@ function CompleteWork() {
                   <Button
                     type="primary"
                     htmlType="submit"
-                    style={{ backgroundColor: "rgb(218, 165, 32)" }}
+                    // style={{ backgroundColor: "rgb(218, 165, 32)" }}
                   >
                     ยืนยัน
                   </Button>
