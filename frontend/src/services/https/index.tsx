@@ -537,6 +537,134 @@ async function DeleteTypeById(id: string) {
     .catch((e) => e.response);
 }
 
+//ระบบแจ้งข่าวสาร
+// Get all audience groups
+async function GetAllAudienceGroups() {
+  return await axios
+    .get(`${apiUrl}/audiencegroups`, requestOptions)
+    .then((res) => res.data)
+    .catch((e) => e.response);
+}
+
+// Get a specific audience group by ID
+async function GetAudienceGroupByID(id: string) {
+  return await axios
+    .get(`${apiUrl}/audiencegroup/${id}`, requestOptions)
+    .then((res) => res.data)
+    .catch((e) => e.response);
+}
+
+// Create a new audience group
+async function CreateAudienceGroup(data: AudienceGroupInterface) {
+  return await axios
+    .post(`${apiUrl}/audiencegroup`, data, requestOptions)
+    .then((res) => res.data)
+    .catch((e) => e.response);
+}
+
+// Update an existing audience group
+async function UpdateAudienceGroup(id: string, data: AudienceGroupInterface) {
+  return await axios
+    .put(`${apiUrl}/audiencegroup/${id}`, data, requestOptions)
+    .then((res) => res.data)
+    .catch((e) => e.response);
+}
+
+// Delete an audience group
+async function DeleteAudienceGroup(id: string) {
+  return await axios
+    .delete(`${apiUrl}/audiencegroup/${id}`, requestOptions)
+    .then((res) => res.data)
+    .catch((e) => e.response);
+}
+
+// Get all news
+async function GetAllNews() {
+    return await axios
+      .get(`${apiUrl}/news`, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
+  
+  // Get a specific news by ID
+  async function GetNewsByID(id: string) {
+    return await axios
+      .get(`${apiUrl}/news/${id}`, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
+  
+  // Create a new news
+  async function CreateNews(data: NewsInterface) {
+    return await axios
+      .post(`${apiUrl}/news`, data, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
+  
+  // Update an existing news
+  async function UpdateNews(id: string, data: NewsInterface) {
+    return await axios
+      .put(`${apiUrl}/news/${id}`, data, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
+  
+  // Soft delete a news
+  async function DeleteNews(id: string) {
+    return await axios
+      .delete(`${apiUrl}/news/${id}`, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
+  
+  // Get all deleted news
+  async function GetAllDeletedNews() {
+    return await axios
+      .get(`${apiUrl}/deleted-news`, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
+
+  // Get all tags
+async function GetAllTags() {
+    return await axios
+      .get(`${apiUrl}/tags`, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
+  
+  // Get a specific tag by ID
+  async function GetTagByID(id: string) {
+    return await axios
+      .get(`${apiUrl}/tags/${id}`, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
+  
+  // Create a new tag
+  async function CreateTag(data: TagInterface) {
+    return await axios
+      .post(`${apiUrl}/tags`, data, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
+  
+  // Update an existing tag
+  async function UpdateTag(id: string, data: TagInterface) {
+    return await axios
+      .put(`${apiUrl}/tags/${id}`, data, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
+  
+  // Delete a tag
+  async function DeleteTag(id: string) {
+    return await axios
+      .delete(`${apiUrl}/tags/${id}`, requestOptions)
+      .then((res) => res.data)
+      .catch((e) => e.response);
+  }
 
 //Parcel
 async function CreateParcel(data: ParcelInterface) {
@@ -1275,6 +1403,24 @@ export {
   CreateType,
   UpdateTypeById,
   DeleteTypeById,
+
+  //ระบบแจ้งข่าวสาร
+  GetAllAudienceGroups,
+  GetAudienceGroupByID,
+  CreateAudienceGroup,
+  UpdateAudienceGroup,
+  DeleteAudienceGroup,
+  GetAllNews,
+  GetNewsByID,
+  CreateNews,
+  UpdateNews,
+  DeleteNews,
+  GetAllDeletedNews,
+  GetAllTags,
+  GetTagByID,
+  CreateTag,
+  UpdateTag,
+  DeleteTag,
 
   //ระบบแจ้งรับพัสดุ
   CreateParcel,
