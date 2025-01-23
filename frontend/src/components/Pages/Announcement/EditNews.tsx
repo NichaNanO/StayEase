@@ -131,6 +131,7 @@ function EditNews() {
         release_date: dayjs(newsData.release_date),
         tag_id: newsData.tag?.ID,
         audiencegroup_id: newsData.audience_group?.ID,
+        content: newsData.content || "",
       });
       setContent(newsData.content || "");
       setFileList(

@@ -147,7 +147,24 @@ function NewsCreate() {
           <Row gutter={[16, 16]}>
             {/* Upload Picture */}
             <Col span={12}>
-              <Form.Item label="ภาพข่าว" name="picture">
+              <Form.Item
+                label="ภาพข่าว"
+                name="picture"
+                rules={[
+                  {
+                    required: true,
+                    message: "กรุณาอัปโหลดภาพข่าว !",
+                    validator: () => {
+                      if (fileList.length === 0) {
+                        return Promise.reject(
+                          new Error("กรุณาอัปโหลดภาพข่าว !")
+                        );
+                      }
+                      return Promise.resolve();
+                    },
+                  },
+                ]}
+              >
                 <Upload
                   listType="picture-card"
                   fileList={fileList}
