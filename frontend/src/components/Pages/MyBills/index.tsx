@@ -54,6 +54,7 @@ const MyBills: React.FC = () => {
               Year: year,
               Month: month,
             });
+            
             const serviceResponse = await GetServiceByYearMonth({
               Year: year,
               Month: month,
@@ -74,16 +75,25 @@ const MyBills: React.FC = () => {
             // ดึง RoomID ที่เกี่ยวข้องกับ MemberID
             const roomId = bill.Room?.ID; // หรือ bill.RoomID
 
-            // คำนวณการใช้ค่าน้ำและค่าไฟเฉพาะ RoomID
-            const usageForRoom = usageResponse.data.find(
+            // ดึงข้อมูล Usage ทั้งหมดที่เกี่ยวข้องกับ RoomID นี้
+            const usagesForRoom = usageResponse.data.filter(
               (usage: any) => usage.RoomID === roomId
             );
 
-            const waterUsed = usageForRoom?.WaterUsed || 0;
-            const electricityUsed = usageForRoom?.ElectricityUsed || 0;
+            // รวมหน่วยค่าน้ำและค่าไฟทั้งหมด
+            const totalWaterUsed = usagesForRoom.reduce(
+              (sum: number, usage: any) => sum + (usage.WaterUsed || 0),
+              0
+            );
 
-            const waterFee = waterUsed * waterRate;
-            const electricityFee = electricityUsed * electricityRate;
+            const totalElectricityUsed = usagesForRoom.reduce(
+              (sum: number, usage: any) => sum + (usage.ElectricityUsed || 0),
+              0
+            );
+
+            // คำนวณค่าธรรมเนียม
+            const waterFee = totalWaterUsed * waterRate;
+            const electricityFee = totalElectricityUsed * electricityRate;
 
             const statusbill = bill.BillStatusID;
 
@@ -306,7 +316,7 @@ const MyBills: React.FC = () => {
       dataIndex: "status",
       key: "status",
       align: "center" as "center",
-      render: (status: number)  =>
+      render: (status: number) =>
         status === 2 ? (
           <Tag
             color="green"

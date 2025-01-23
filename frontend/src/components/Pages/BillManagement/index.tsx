@@ -106,17 +106,35 @@ const BillManagement = () => {
       const mergedData = roomsResponse.data
         .filter((room: RoomInterface) => {
           const usageExists = formattedUsages.some(
-            (u: UsageInterface) => u.RoomID === room.ID
+            (u: UsageInterface) => room.ID && u.Year === Year && u.Month === Month
           );
           const serviceExists = formattedServices.some(
-            (s: ServiceInterface) => s.RoomID === room.ID
+            (s: ServiceInterface) => room.ID && s.Year === Year && s.Month === Month
           );
           return usageExists || serviceExists;
         })
         .map((room: RoomInterface) => {
-          const usage =
-            formattedUsages.find((u: UsageInterface) => u.RoomID === room.ID) ||
-            {};
+          // const usage =
+          //   formattedUsages.find((u: UsageInterface) => u.RoomID === room.ID) ||
+          //   {};
+
+          const usagesForRoom = formattedUsages.filter(
+            (u: UsageInterface) => room.ID && u.Year === Year && u.Month === Month
+          );
+      
+         
+          const totalWaterUsed = usagesForRoom.reduce(
+            (sum: number, usage: UsageInterface) => sum + (usage.WaterUsed || 0),
+            0
+          );
+          
+          const totalElectricityUsed = usagesForRoom.reduce(
+            (sum: number, usage: UsageInterface) => sum + (usage.ElectricityUsed || 0),
+            0
+          );
+          
+
+        
           const services = formattedServices.filter(
             (s: ServiceInterface) => s.RoomID === room.ID
           );
@@ -144,9 +162,13 @@ const BillManagement = () => {
             fees.find((fee: FeeInterface) => fee.FeeType === "Electricity")
               ?.FeeRate || 0;
 
-          const waterTotal = (usage.WaterUsed || 0) * waterFee;
+
+          const waterTotal = (totalWaterUsed || 0) * waterFee;
           const electricityTotal =
-            (usage.ElectricityUsed || 0) * electricityFee;
+            (totalElectricityUsed || 0) * electricityFee;
+
+
+
           const serviceTotal = services.reduce(
             (sum: number, service: ServiceInterface) => sum + service.Amount,
             0
@@ -159,11 +181,11 @@ const BillManagement = () => {
             resident: resident,
             roomrent: room.RoomRent || 0,
             water: {
-              units: usage.WaterUsed || 0,
+              units: totalElectricityUsed || 0,
               unitPrice: waterFee,
             },
             electricity: {
-              units: usage.ElectricityUsed || 0,
+              units: totalElectricityUsed || 0,
               unitPrice: electricityFee,
             },
             otherCharges: serviceTotal,
@@ -172,7 +194,7 @@ const BillManagement = () => {
             note: services
               .map((s: ServiceInterface) => s.ServiceType)
               .join(", "),
-            status: usage.status || "ยังไม่ชำระ",
+            
           };
         });
 
