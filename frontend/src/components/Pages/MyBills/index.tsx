@@ -85,6 +85,8 @@ const MyBills: React.FC = () => {
             const waterFee = waterUsed * waterRate;
             const electricityFee = electricityUsed * electricityRate;
 
+            const statusbill = bill.BillStatusID;
+
             // คำนวณค่าใช้จ่ายอื่นๆ เฉพาะ RoomID
             interface Service {
               RoomID: number;
@@ -118,7 +120,7 @@ const MyBills: React.FC = () => {
                 waterFee +
                 electricityFee +
                 (serviceFee || 0),
-              status: bill.BillStatus?.StatusName || "unknown",
+              status: statusbill,
               filePath,
             };
           } catch (error) {
@@ -304,8 +306,8 @@ const MyBills: React.FC = () => {
       dataIndex: "status",
       key: "status",
       align: "center" as "center",
-      render: (status: string) =>
-        status === "paid" ? (
+      render: (status: number)  =>
+        status === 2 ? (
           <Tag
             color="green"
             style={{ borderRadius: "12px", padding: "4px 10px" }}
