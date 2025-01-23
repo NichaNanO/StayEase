@@ -187,10 +187,10 @@ const BillManagement = () => {
       setContracts(contractResponse.data);
     } catch (error) {
       console.error("Error fetching data:", error);
-      notification.error({
-        message: "เกิดข้อผิดพลาด",
-        description: "ไม่สามารถดึงข้อมูลได้",
-      });
+      // notification.error({
+      //   message: "เกิดข้อผิดพลาด",
+      //   description: "ไม่สามารถดึงข้อมูลได้",
+      // });
     }
   };
 

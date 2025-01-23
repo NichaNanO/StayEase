@@ -169,7 +169,7 @@ function Employee() {
           <Col span={12} style={{ textAlign: "end", alignSelf: "center" }}>
             <Space>
               <Link to="/employee/create">
-                <Button type="primary" icon={<UserAddOutlined />} style={{ backgroundColor: "#213555" }}>
+                <Button type="primary" icon={<UserAddOutlined />} style={{ backgroundColor: "#515b6c" }}>
                   ลงทะเบียน
                 </Button>
               </Link>
@@ -354,7 +354,7 @@ function Employee() {
                   <Button 
                     type="primary" 
                     htmlType="submit" 
-                    style={{ backgroundColor: "#FF7D29"}}
+                    style={{ backgroundColor: "#515b6c"}}
                     loading={isSubmitting}
                     disabled={isSubmitting}
                     >

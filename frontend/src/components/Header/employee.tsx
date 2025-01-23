@@ -68,7 +68,7 @@ function HeaderComponent() {
   
   const items: MenuItem[] = [
     {
-      label: "การจัดการ",
+      label: <span style={{fontSize: "18px" }}>การจัดการ</span>,
       key: "Mangae",
       icon: <AppstoreOutlined />,
       popupClassName: "custom-submenu",
@@ -79,13 +79,6 @@ function HeaderComponent() {
           icon: <FormOutlined />,
         },
         {
-          label: <Link to="/">B</Link>,
-          key: "B",
-          icon: <ProductOutlined />,
-        },
-
-        //เบิกของ
-        {
           label: <Link to="/request">เบิกของ</Link>,
           key: "request",
           icon: <GroupOutlined />,
@@ -93,33 +86,11 @@ function HeaderComponent() {
       ],
     },
     {
-      label: "บริการ",
-      key: "Serve",
-      icon: <TeamOutlined />,
-      popupClassName: "custom-submenu",
-      children: [
-        // {
-        //   label: <Link to="/">ตรวจสอบการเงิน</Link>,
-        //   key: "Money",
-        //   icon: <RobotOutlined />,
-        // },
-        // {
-        //   label: <Link to="/assignWork">มอบหมายงาน</Link>,
-        //   key: "assignWork",
-        //   icon: <SolutionOutlined />,
-        // },
-        {
-          label: <Link to="/completeWork">รายงานการทำงาน</Link>,
-          key: "completeWork",
-          icon: <CheckSquareOutlined />,
-        },
-      ],
+      label: <Link to="/completeWork"><span style={{fontSize: "18px" }}>รายงานการทำงาน</span></Link>,
+      key: "completeWork",
+      icon: <CheckSquareOutlined />,
     },
-    // {
-    //   label: <Link to="/">รายงานการทำงาน</Link>,
-    //   key: "C",
-    //   icon: <HomeOutlined />,
-    // },
+
   ];
   
   const onClick: MenuProps['onClick'] = (e) => {
@@ -170,7 +141,7 @@ function HeaderComponent() {
         // }}
 
         style={{
-          background: '#333D51',
+          background: '#213555',
           padding: '0 20px',
           height: '65px',
           display: 'flex',
@@ -220,7 +191,7 @@ function HeaderComponent() {
 
             <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} 
               style={{
-                backgroundColor: '#333D51',
+                backgroundColor: '#213555',
               }}
             />
 

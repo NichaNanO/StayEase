@@ -166,7 +166,7 @@ export default function Member() {
         <Col span={12} style={{ textAlign: "end", alignSelf: "center" }}>
           <Space>
             <Link to="/member/create">
-              <Button type="primary" icon={<UserAddOutlined />} style={{ backgroundColor: "rgb(218, 165, 32)" }}>
+              <Button type="primary" icon={<UserAddOutlined />} style={{ backgroundColor: "#515b6c" }}>
                 สมัครสมาชิก
               </Button>
             </Link>
@@ -185,7 +185,7 @@ export default function Member() {
                     <Card className="card-room">
                         <Row justify="center" align="middle" >
                           <Col xl={6}>
-                          <img src={member.Profile} className="profile" />
+                            <img src={member.Profile} className="profile" />
                           </Col>
                           <Col xl={18}>
                             <Row gutter={[10,10]} justify="center" align="middle">
@@ -356,7 +356,7 @@ export default function Member() {
                   <Button 
                     type="primary" 
                     htmlType="submit" 
-                    style={{ backgroundColor: "#FF7D29"}}
+                    style={{ backgroundColor: "#515b6c"}}
                     loading={isSubmitting}
                     disabled={isSubmitting}
                     >

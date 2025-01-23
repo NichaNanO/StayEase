@@ -219,10 +219,11 @@ export default function Room() {
         try {
             const res = await CreateRoom(values);
             if (res.status === 201) {
-                messageApi.open({
-                    type: "success",
-                    content: res.data.message,
-                });
+                // messageApi.open({
+                //     type: "success",
+                //     content: res.data.message,
+                // });
+                messageApi.success("สร้างห้องพักสำเร็จ");
             } else {
                 messageApi.open({
                     type: "error",
