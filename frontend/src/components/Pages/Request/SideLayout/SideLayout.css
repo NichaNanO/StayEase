@@ -1,0 +1,38 @@
+.sider-layout {
+    min-height: 100vh;
+  }
+  
+  .sider {
+    width: 200px;
+    background-color: #fff;
+    
+  }
+  
+  .logo {
+    height: 64px;
+    margin: 8px;
+    color: rgb(0, 0, 0);
+    text-align: center;
+  }
+  
+  .content {
+    margin: 16px;
+  }
+  
+  .content-container {
+    padding: 24px;
+    background: #fff;
+    min-height: 360px;
+  }
+
+  .footer {
+    text-align: center;
+  }
+
+  .sider .ant-layout-sider-trigger {
+    background-color: white;
+    color: black; /* เปลี่ยนสีตัวอักษรถ้าต้องการ */
+    border-top: 1px solid #f0f0f0; /* เส้นแบ่งด้านบนเพื่อความสวยงาม */
+  }
+  
+  
