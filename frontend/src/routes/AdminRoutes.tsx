@@ -56,6 +56,14 @@ const Additional = Loadable(lazy(() => import("../components/Pages/Additional/in
 const BillManagement = Loadable(lazy(() => import("../components/Pages/BillManagement/index")));
 const MyBills = Loadable(lazy(() => import("../components/Pages/MyBills/index")));
 
+//ระบบเบิกของ
+const Request = Loadable(lazy(() => import("../components/Pages/Request/Request")));
+const RequestCreate = Loadable(lazy(() => import("../components/Pages/Request/Createrequest")));
+const ApprovalEmployee = Loadable(lazy(() => import("../components/Pages/Request/ApprovedRequest")));
+const UpdateRequest = Loadable(lazy(() => import("../components/Pages/Request/UpdateRequest")));
+const ApprovalCreate = Loadable(lazy(() => import("../components/Pages/Request/CreateApproval")));
+const Approval = Loadable(lazy(() => import("../components/Pages/Request/Approval")));
+
 const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
 
     const employeeRoutes = [
@@ -181,6 +189,36 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
     //   },
     // ];
 
+    //ระบบเบิกของ
+    const RequestRoutes = [
+      {
+        path: "/request",
+        element: <Request />,
+      },
+      {
+        path: "/request/create",
+        element: <RequestCreate />,
+      },
+      {
+        path: "/request/edit/:id",
+        element: <UpdateRequest />,
+      },
+      {
+        path: "/request/approved",
+        element: <ApprovalEmployee />,
+      },
+    ];
+    const ApproveRoutes = [
+      {
+        path: "/approval",
+        element: <Approval />,
+      },
+      {
+        path: "/approval/create/:id",
+        element: <ApprovalCreate />
+      },
+      ];
+
     return {
         path: "/",
         element: isLoggedIn ? <FullLayout /> : <LoginPages />,
@@ -226,6 +264,12 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
             path: "/completeWork",
             children: CompleteWorkRoutes,
           },
+
+          //ระบบเบิกของ
+          {
+            path: "/request",
+            children: RequestRoutes,
+          },
         ] : []),
 
         ...(role === "Manager" ? [
@@ -270,6 +314,12 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
             path: "/billmanagement",
             element: <BillManagement/>,
           },...contractRoutes,
+
+          //ระบบเบิกของ
+          {
+            path: "/approval",
+            children: ApproveRoutes,
+          },
         ] : []),
 
         ]
