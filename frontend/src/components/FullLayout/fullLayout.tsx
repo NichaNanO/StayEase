@@ -52,6 +52,15 @@ import Additional from "../Pages/Additional/index";
 import BillManagement from "../Pages/BillManagement/index";
 import MyBills from "../Pages/MyBills/index";
 
+//ระบบเบิกของ
+import Request from "../Pages/Request/Request.tsx";
+import SideLayout from "../Pages/Request/SideLayout/SideLayout.tsx";
+import RequestCreate from "../Pages/Request/Createrequest.tsx";
+import ApprovalEmployee from "../Pages/Request/ApprovedRequest.tsx";
+import UpdateRequest from "../Pages/Request/UpdateRequest.tsx";
+import Approval from "../Pages/Request/Approval.tsx";
+import ApprovalCreate from "../Pages/Request/CreateApproval.tsx";
+
 const { Content } = Layout;
 
 const FullLayout: React.FC = () => {
@@ -137,6 +146,23 @@ const FullLayout: React.FC = () => {
                     <Route path="/additional" element={<Additional />} />
                     <Route path="/billmanagement" element={<BillManagement />} />
                     <Route path="/mybills" element={<MyBills />} />
+
+                    {/* ระบบเบิกของ */}
+                    <Route
+                      element={
+                      <SideLayout />
+                    }
+                    >
+                      <Route path="/request" element={<Request />} />
+                      <Route path="/request/create" element={<RequestCreate />} />
+                      <Route path="/request/edit/:id" element={<UpdateRequest />} />
+                      <Route path="/request/approved" element={<ApprovalEmployee />} />
+                    </Route>
+
+                    <Route path="/approval" element={<Approval />} />
+                    <Route path="/approval/create/:id" element={<ApprovalCreate />} />
+
+                    {/* ระบบเบิกของ */}
 
                 </Routes>
               </div>
