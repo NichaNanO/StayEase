@@ -1,4 +1,3 @@
-import React from "react";
 import { Layout, Menu } from "antd";
 import { Link, Outlet } from "react-router-dom";
 import { CheckOutlined, CloseOutlined, PlusOutlined, UnorderedListOutlined } from "@ant-design/icons";

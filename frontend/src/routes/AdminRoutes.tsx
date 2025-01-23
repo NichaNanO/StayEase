@@ -24,8 +24,6 @@ const Member = Loadable(lazy(() => import("../components/Pages/Member/member")))
 const CreateMember = Loadable(lazy(() => import("../components/Pages/Member/create/createMember")))
 const EditMember = Loadable(lazy(() => import("../components/Pages/Member/edit/editMember")))
 
-// const FacilityManager = Loadable(lazy(() => import("../components/Pages/Facility/Manager/index")))
-
 // const ProfileEdit = Loadable(lazy(() => import("")))
 
 //ระบบแจ้งรับพัสดุ
@@ -181,29 +179,6 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
         element: <EditContract />,
       },
     ];
-    const paymentRoutes: RouteObject[] = [
-      {
-        path: "/payments",
-        element: <AdminCheckSlipPage />,
-      },
-      
-    ];
-
-    //ระบบคำนวณค่าใช้จ่ายหอพัก
-    // const CalculatorRoutes = [
-    //   {
-    //     path: "/usage",
-    //     element: <Usage />,
-    //   },
-    //   {
-    //     path: "/fee",
-    //     element: <Fee />,
-    //   },
-    //   {
-    //     path: "/additional",
-    //     element: <Additional />,
-    //   },
-    // ];
 
     //ระบบเบิกของ
     const RequestRoutes = [
@@ -389,6 +364,10 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
           {
             path: "/news",
             children: NewsRoutes,
+          },
+          {
+            path: "/payments",
+            element: <AdminCheckSlipPage />,
           }
         ] : []),
 

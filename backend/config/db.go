@@ -83,7 +83,6 @@ func SetupDatabase() {
 
 		&entity.Payment{},
 		&entity.PaymentSlip{},
-		&entity.Receipt{},
 
 	)
 

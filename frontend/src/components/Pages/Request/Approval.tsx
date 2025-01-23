@@ -109,7 +109,7 @@ function Approval() {
       title: "หมายเหตุ",
       dataIndex: "Note",
       key: "Note",
-      render: (text, record) => (
+      render: (_text, record) => (
         <Button
           className="note-request"
           type="primary"

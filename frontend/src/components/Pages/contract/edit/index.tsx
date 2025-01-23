@@ -1,10 +1,10 @@
 import { useEffect, useState, useRef } from "react";
-import { Form, Input, Button, DatePicker, Select, Upload, message, UploadFile, UploadProps, Modal } from "antd";
-import { UploadOutlined, PlusOutlined } from "@ant-design/icons";
+import { Form, Button, DatePicker, Select, Upload, message, UploadFile, UploadProps, Modal } from "antd";
+import {  PlusOutlined } from "@ant-design/icons";
 import SignatureCanvas from "react-signature-canvas";
 import dayjs from "dayjs";
 import { useNavigate, useParams } from "react-router-dom";
-import { GetContractByID, GetRooms, GetContractTypes, GetMembers, UpdateContract } from "../../../../services/https";
+import {  GetRooms, GetContractTypes, GetMembers, UpdateContract } from "../../../../services/https";
 import { ContractInterface } from "../../../../interfaces/IContract";
 import { ContractTypeInterface } from "../../../../interfaces/IContractType";
 import axios from "axios";
@@ -19,9 +19,9 @@ const EditContract: React.FC = () => {
   const [contractTypes, setContractTypes] = useState<ContractTypeInterface[]>([]);
   const [employeeId, setEmployeeId] = useState<number | null>(null);
   const [members, setMembers] = useState<{ value: number; label: string }[]>([]);
-  const [contractData, setContractData] = useState<ContractInterface | null>(null);
+  const [_ontractData, setContractData] = useState<ContractInterface | null>(null);
   const [fileList, setFileList] = useState<UploadFile[]>([]);
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [_imageUrl, setImageUrl] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
@@ -49,6 +49,7 @@ const EditContract: React.FC = () => {
 
   const token = localStorage.getItem("token");
   const type = localStorage.getItem("token_type") || "Bearer";
+  void type ;
   const requestOptions = {
     headers: {
       'Content-Type': 'application/json',
@@ -145,17 +146,17 @@ const EditContract: React.FC = () => {
   };
   
 
-  const handlePreview = async (file: UploadFile) => {
-    if (!file.url && !file.preview) {
-      file.preview = await new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file.originFileObj as Blob);
-        reader.onload = () => resolve(reader.result as string);
-      });
-    }
-    const imgWindow = window.open(file.url || (file.preview as string));
-    if (imgWindow) imgWindow.document.write(`<img src="${file.url || file.preview}" style="width: 100%;" />`);
-  };
+  // const handlePreview = async (file: UploadFile) => {
+  //   if (!file.url && !file.preview) {
+  //     file.preview = await new Promise((resolve) => {
+  //       const reader = new FileReader();
+  //       reader.readAsDataURL(file.originFileObj as Blob);
+  //       reader.onload = () => resolve(reader.result as string);
+  //     });
+  //   }
+  //   const imgWindow = window.open(file.url || (file.preview as string));
+  //   if (imgWindow) imgWindow.document.write(`<img src="${file.url || file.preview}" style="width: 100%;" />`);
+  // };
 
   const onFinish = async (values: any) => {
     setIsSubmitting(true);
@@ -198,7 +199,7 @@ const EditContract: React.FC = () => {
     }
   };
 
-  function clearSignature(event: React.MouseEvent<HTMLElement>): void {
+  function clearSignature(_event: React.MouseEvent<HTMLElement>): void {
     // Implementation of the function
     console.log("Signature cleared!");
   }

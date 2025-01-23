@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Layout, ConfigProvider, MenuProps, Menu, message, Modal , Dropdown } from 'antd';
-import { BookOutlined, HomeOutlined, AppstoreOutlined, LogoutOutlined, SearchOutlined , UserOutlined , ProductOutlined,FormOutlined,TeamOutlined,CheckSquareOutlined, GroupOutlined} from '@ant-design/icons';
+import { Layout, ConfigProvider, MenuProps, Menu, message , Dropdown } from 'antd';
+import { AppstoreOutlined, LogoutOutlined , UserOutlined ,FormOutlined,CheckSquareOutlined, GroupOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';

@@ -47,10 +47,10 @@ const AdminCheckSlipPage: React.FC = () => {
     }
   };
 
-  const handleStatusChange = (value: string) => {
-    const statusMap: Record<string, number> = { approved: 2, rejected: 3, pending: 1 };  // mapping text to ID
-    setStatus(statusMap[value] || 1);  // set the status to the corresponding ID
-  };
+  // const handleStatusChange = (value: string) => {
+  //   const statusMap: Record<string, number> = { approved: 2, rejected: 3, pending: 1 };  // mapping text to ID
+  //   setStatus(statusMap[value] || 1);  // set the status to the corresponding ID
+  // };
 
   const handleUpdateStatus = async () => {
     if (!selectedPayment || !status) {
@@ -126,9 +126,9 @@ const AdminCheckSlipPage: React.FC = () => {
             <p>สถานะปัจจุบัน: {selectedPayment?.status || "กำลังตรวจสอบ"}</p>
             <Select
               placeholder="เลือกสถานะ"
-              onChange={handleStatusChange}
+              // onChange={handleStatusChange}
               className={styles.statusSelect}
-              value={status === 2 ? "approved" : status === 3 ? "rejected" : "pending"} // map number back to text
+              // value={status === 2 ? "approved" : status === 3 ? "rejected" : "pending"} // map number back to text
             >
               <Select.Option value="approved">ชำระเสร็จสิ้น</Select.Option>
               <Select.Option value="rejected">ปฏิเสธการชำระ</Select.Option>

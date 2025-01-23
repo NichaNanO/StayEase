@@ -14,7 +14,7 @@ function ContractPage() {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedContractId, setSelectedContractId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [pdfUrl, setPdfUrl] = useState("");
+  const [_pdfUrl, setPdfUrl] = useState("");
 
   const columns: ColumnsType<ContractInterface> = [
     {
