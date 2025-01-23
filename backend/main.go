@@ -8,7 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-const PORT = "8000"
+// const PORT = "8000"
 
 func main() {
    // open connection database
@@ -220,11 +220,11 @@ func main() {
 }
 
     r.GET("/", func(c *gin.Context) {
-        c.String(http.StatusOK, "API RUNNING... PORT: %s", PORT)
+        c.String(http.StatusOK, "API RUNNING...")
     })
 
     // Run the server
-    r.Run("localhost:" + PORT)
+    r.Run()
 }
 
 func CORSMiddleware() gin.HandlerFunc {
