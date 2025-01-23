@@ -40,11 +40,13 @@ export default function GetParcel() {
         dataIndex: "ParcelPicture",
         key: "parcelPicture",
         width: "15%",
-        render: (text, record, index) => <>
-        {
-        record.ParcelPicture?
-          <img src={record.ParcelPicture}  /> 
-          : <img src={ParcelNull}  width={200} height={200} alt="Parcel"/>}</>
+        render: (text, record, index) => (
+          text&&record.ParcelPicture ? (
+            <img src={text} width={200} height={200} alt={`Parcel ${index}`} />
+          ) : (
+            <img src={ParcelNull} width={200} height={200} alt="Parcel" />
+          )
+        )
       },
       {
         title: "รายละเอียด",
