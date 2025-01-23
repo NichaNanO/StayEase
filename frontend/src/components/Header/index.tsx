@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Layout, ConfigProvider, MenuProps, Menu, message  , Dropdown } from 'antd';
-import { IdcardOutlined, TeamOutlined, AppstoreOutlined , LogoutOutlined , HomeOutlined , SmileOutlined , RobotOutlined , ProductOutlined ,FormOutlined,CheckSquareOutlined,SolutionOutlined,FileTextOutlined} from '@ant-design/icons';
+import { IdcardOutlined, TeamOutlined, AppstoreOutlined , LogoutOutlined , HomeOutlined , SmileOutlined , RobotOutlined , ProductOutlined ,FormOutlined,CheckSquareOutlined,SolutionOutlined,FileTextOutlined, ScheduleOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -111,6 +111,13 @@ function HeaderComponent() {
           label: <Link to="/parcel">พัสดุ</Link>,
           key: "Parcel",
           icon: <FormOutlined />,
+        },
+
+        //ระบบเบิกของ
+        {
+          label: <Link to="/approval">อนุมัติคำขอเบิกของ</Link>,
+          key: "approval",
+          icon: <ScheduleOutlined />,
         },
       ],
     },
