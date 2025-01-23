@@ -84,11 +84,6 @@ function HeaderComponent() {
         popupClassName: "custom-submenu",
         children: [
           {
-            label: <Link to="/">ตรวจสอบการเงิน</Link>,
-            key: "Money",
-            icon: <TeamOutlined />,
-          },
-          {
             label: <Link to="/work">ขอรับบริการ</Link>,
             key: "Work",
             icon: <TeamOutlined />,

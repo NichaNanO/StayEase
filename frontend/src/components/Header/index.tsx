@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Layout, ConfigProvider, MenuProps, Menu, message  , Dropdown } from 'antd';
-import { IdcardOutlined, TeamOutlined, AppstoreOutlined , LogoutOutlined , HomeOutlined , SmileOutlined , RobotOutlined , ProductOutlined ,FormOutlined,CheckSquareOutlined,SolutionOutlined,FileTextOutlined, ScheduleOutlined, NotificationOutlined} from '@ant-design/icons';
+import { IdcardOutlined, TeamOutlined, AppstoreOutlined , LogoutOutlined , HomeOutlined , SmileOutlined , RobotOutlined , ProductOutlined ,FormOutlined,CheckSquareOutlined,SolutionOutlined,FileTextOutlined, ScheduleOutlined, NotificationOutlined ,CreditCardOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -162,9 +162,9 @@ function HeaderComponent() {
       popupClassName: "custom-submenu",
       children: [
         {
-          label: <Link to="/">ตรวจสอบการเงิน</Link>,
+          label: <Link to="/payments">ตรวจสอบการเงิน</Link>,
           key: "Money",
-          icon: <RobotOutlined />,
+          icon: <CreditCardOutlined />,
         },
         {
           label: <Link to="/assignWork">มอบหมายงาน</Link>,

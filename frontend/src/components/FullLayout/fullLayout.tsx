@@ -43,6 +43,8 @@ import ContractPage from "../Pages/contract/index";
 import CreateContract from "../Pages/contract/create/index.tsx";
 import EditContract from "../Pages/contract/edit/index.tsx";
 
+import PaymentPage from "../Pages/payment/PaymentPage/index.tsx";
+import AdminCheckSlipPage from "../Pages/payment/employee/index.tsx";
 //ระบบคำนวณค่าใช้จ่ายหอพัก
 import Fee from "../Pages/Fee/index";
 import Usage from "../Pages/Usage/index";
@@ -154,6 +156,8 @@ const FullLayout: React.FC = () => {
                     <Route path="/billmanagement" element={<BillManagement />} />
                     <Route path="/mybills" element={<MyBills />} />
 
+                    <Route path="/payment/create/:id" element={<PaymentPage />} />
+                    <Route path="/payments" element={<AdminCheckSlipPage />} />
                     {/* ระบบเบิกของ */}
                     <Route
                       element={
