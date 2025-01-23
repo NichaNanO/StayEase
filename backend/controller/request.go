@@ -15,7 +15,7 @@ func GetAllRequests(c *gin.Context) {
 	db := config.DB()
 
 	// ดึงข้อมูลที่ยังไม่ถูกลบ
-	result := db.Preload("Type").Preload("Status").Where("deleted_at IS NULL").Find(&requests)
+	result := db.Preload("Type").Preload("Status").Preload("Employee").Where("deleted_at IS NULL").Find(&requests)
 	if result.Error != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": result.Error.Error()})
 		return
@@ -30,7 +30,7 @@ func GetAllDeletedRequests(c *gin.Context) {
 	db := config.DB()
 
 	// ดึงข้อมูลที่ถูกลบแล้ว (soft deleted)
-	result := db.Unscoped().Preload("Type").Preload("Status").Where("deleted_at IS NOT NULL").Find(&requests)
+	result := db.Unscoped().Preload("Type").Preload("Status").Preload("Employee").Where("deleted_at IS NOT NULL").Find(&requests)
 	if result.Error != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": result.Error.Error()})
 		return
@@ -46,7 +46,7 @@ func GetRequestByID(c *gin.Context) {
 	db := config.DB()
 
 	// ดึงข้อมูลที่ยังไม่ถูกลบ
-	result := db.Preload("Type").Preload("Status").Where("deleted_at IS NULL").First(&request, id)
+	result := db.Preload("Type").Preload("Status").Preload("Employee").Where("deleted_at IS NULL").First(&request, id)
 	if result.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Request not found"})
 		return
@@ -62,7 +62,7 @@ func GetDeletedRequestByID(c *gin.Context) {
 	db := config.DB()
 
 	// ดึงข้อมูลที่ถูกลบแล้ว
-	result := db.Unscoped().Preload("Type").Preload("Status").Where("deleted_at IS NOT NULL").First(&request, id)
+	result := db.Unscoped().Preload("Type").Preload("Status").Preload("Employee").Where("deleted_at IS NOT NULL").First(&request, id)
 	if result.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Request not found"})
 		return

@@ -200,7 +200,7 @@ function ApprovalEmployee() {
               {selectedRecord?.Status?.Status || "ไม่ระบุ"}
             </p>
             <p>
-              <strong>สถานะการอนุมัติ:</strong>{" "}
+              <strong>ผู้อนุมัติ:</strong>{" "}
               {selectedRecord?.Employee
                 ? `${selectedRecord.Employee.FirstName} ${selectedRecord.Employee.LastName}`
                 : "ไม่ระบุ"}

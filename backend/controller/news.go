@@ -12,7 +12,7 @@ import (
 func GetAllNews(c *gin.Context) {
 	var news []entity.News
 	db := config.DB()
-	result := db.Preload("Tag").Preload("AudienceGroup").Find(&news)
+	result := db.Preload("Tag").Preload("AudienceGroup").Preload("Employee").Find(&news)
 
 	if result.Error != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": result.Error.Error()})
@@ -28,7 +28,7 @@ func GetNewsByID(c *gin.Context) {
 	var news entity.News
 	db := config.DB()
 
-	result := db.Preload("Tag").Preload("AudienceGroup").First(&news, id)
+	result := db.Preload("Tag").Preload("AudienceGroup").Preload("Employee").First(&news, id)
 	if result.Error != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "News not found"})
 		return

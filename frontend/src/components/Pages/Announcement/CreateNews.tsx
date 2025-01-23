@@ -69,6 +69,17 @@ function NewsCreate() {
     // แทรกเนื้อหา ReactQuill เข้ากับ values
     values.content = content;
 
+    // ดึง employeeID จาก localStorage
+  const employeeID = localStorage.getItem("employeeID");
+  if (!employeeID) {
+    messageApi.open({
+      type: "error",
+      content: "ไม่พบข้อมูล Employee ID ในระบบ",
+    });
+    return;
+  }
+  values.EmployeeID = parseInt(employeeID, 10); // แปลงเป็นตัวเลข
+
     if (fileList.length > 0) {
       const file = fileList[0].originFileObj;
       try {

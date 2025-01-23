@@ -6,8 +6,7 @@ import dayjs from "dayjs";
 import { GetNewsByID } from "../../../services/https/index";
 import { NewsInterface } from "../../../interfaces/News";
 import "./NewsDetail.css";
-import "quill/dist/quill.snow.css";  // หรือ quill.bubble.css ตามที่ใช้งาน
-
+import "quill/dist/quill.snow.css"; // หรือ quill.bubble.css ตามที่ใช้งาน
 
 function NewsDetail() {
   const { id } = useParams<{ id: string }>();
@@ -18,6 +17,7 @@ function NewsDetail() {
   const fetchNews = async (id: string) => {
     try {
       const res = await GetNewsByID(id);
+      console.log(res);
       if (res.status === "success") {
         setNews(res.data);
       } else {
@@ -87,6 +87,12 @@ function NewsDetail() {
                 <p>
                   <strong> </strong>{" "}
                   {dayjs(news.release_date).format("DD MMMM YYYY")}
+                </p>
+                <p>
+                  <p>
+                    <strong>ผู้เผยแพร่:</strong> {news.Employee?.FirstName}{" "}
+                    {news.Employee?.LastName}
+                  </p>
                 </p>
               </Col>
               <Divider />
