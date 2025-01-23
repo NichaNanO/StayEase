@@ -5,6 +5,7 @@ import type { ColumnsType } from "antd/es/table";
 import { GetParcels, DeleteParcelByID} from "../../../services/https/index";
 import { ParcelInterface } from "../../../interfaces/IParcel";
 import { Link, useNavigate } from "react-router-dom";
+import ParcelNull from  '../../../assets/parcelNull.png'
 
 import dayjs from "dayjs";
 import "dayjs/locale/th";
@@ -21,18 +22,28 @@ export default function Parcel() {
   // const positionID = parseInt(localStorage.getItem("positionID") || "0");
 
   const columns: ColumnsType<ParcelInterface> = [
+      // {
+      //   title: "รูปพัสดุ",
+      //   dataIndex: "ParcelPicture",
+      //   key: "parcelPicture",
+      //   width: "15%",
+      //   render: (text, record, index) => {
+      //     void text;
+      //     void index;
+      //     // void เป็นการอ่านค่าตัวแปร แต่ไม่ต้องการใช้งานช่วยแก้ปัญหา declared but never read
+      //   return (
+      //     <img src={record.ParcelPicture} />
+      //   )}
+      // },
       {
         title: "รูปพัสดุ",
         dataIndex: "ParcelPicture",
         key: "parcelPicture",
         width: "15%",
-        render: (text, record, index) => {
-          void text;
-          void index;
-          // void เป็นการอ่านค่าตัวแปร แต่ไม่ต้องการใช้งานช่วยแก้ปัญหา declared but never read
-        return (
-          <img src={record.ParcelPicture} className="profile" />
-        )}
+        render: (text, record, index) => <>
+        {record.ParcelPicture?
+          <img src={record.ParcelPicture}  /> 
+          : <img src={ParcelNull}  width={200} height={200} alt="Parcel"/>}</>
       },
       {
         title: "รายละเอียด",

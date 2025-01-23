@@ -6,6 +6,8 @@ import { GetParcels} from "../../../../services/https/index";
 import { ParcelInterface } from "../../../../interfaces/IParcel";
 import {  useNavigate } from "react-router-dom";
 
+import ParcelNull from  '../../../../assets/parcelNull.png'
+
 import dayjs from "dayjs";
 import "dayjs/locale/th";
 //ไปเวลาไทย
@@ -20,18 +22,29 @@ export default function GetParcel() {
   const memberID = localStorage.getItem("memberID");
 
   const columns: ColumnsType<ParcelInterface> = [
+      // {
+      //   title: "รูปพัสดุ",
+      //   dataIndex: "ParcelPicture",
+      //   key: "parcelPicture",
+      //   width: "15%",
+      //   render: (text, record, index) => {
+      //     void text;
+      //     void index;
+      //     // void เป็นการอ่านค่าตัวแปร แต่ไม่ต้องการใช้งานช่วยแก้ปัญหา declared but never read
+      //   return (
+      //     <img src={record.ParcelPicture} className="profile" />
+      //   )}
+      // },
       {
         title: "รูปพัสดุ",
         dataIndex: "ParcelPicture",
         key: "parcelPicture",
         width: "15%",
-        render: (text, record, index) => {
-          void text;
-          void index;
-          // void เป็นการอ่านค่าตัวแปร แต่ไม่ต้องการใช้งานช่วยแก้ปัญหา declared but never read
-        return (
-          <img src={record.ParcelPicture} className="profile" />
-        )}
+        render: (text, record, index) => <>
+        {
+        record.ParcelPicture?
+          <img src={record.ParcelPicture}  /> 
+          : <img src={ParcelNull}  width={200} height={200} alt="Parcel"/>}</>
       },
       {
         title: "รายละเอียด",
