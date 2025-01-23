@@ -1,0 +1,71 @@
+.table-container {
+    margin: 0 20px; /* เพิ่ม margin ซ้ายและขวา 20px */
+    margin-top: 20px; /* เพิ่ม margin ด้านบน 20px */
+    overflow-x: auto;
+  }
+
+.header-container{
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.custom-tag {
+  font-size: 15px; /* ขนาดตัวอักษร */
+  padding: 6px 12px; /* ระยะห่างด้านใน */
+  border-radius: 8px; /* มุมโค้งของกรอบ */
+  height: auto; /* ทำให้ Tag ขยายตามเนื้อหา */
+}
+
+/* ปรับการจัดระเบียบภายใน Modal */
+.approval-details {
+  font-size: 16px;
+  color: #333;
+}
+
+.approval-details p {
+  margin-bottom: 16px;
+}
+
+.approval-details strong {
+  color: #1890ff; /* สีหลักของหัวข้อ */
+}
+
+/* ปรับการจัดการส่วน Footer */
+.modal-footer {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.modal-footer button {
+  padding: 10px;
+  font-size: 16px;
+  background-color: #f04545;
+  border-color: #ffffff;
+}
+
+/* ตกแต่งพื้นหลังของ Modal */
+.ant-modal-content {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ปรับขนาดและมุมของ Modal */
+.ant-modal {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.note-request {
+  background-color: #6EC207;
+  transition: background-color 0.3s ease; /* เพิ่มการเปลี่ยนสีที่นุ่มนวล */
+}
+
+.note-request:hover {
+  background-color: #b0ef95 !important; /* เปลี่ยนเป็นสีที่เข้มขึ้นเมื่อ hover */
+  cursor: pointer; /* แสดง cursor แบบ pointer เมื่อ hover */
+}
+
+
+
+
+  
