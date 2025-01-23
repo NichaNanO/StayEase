@@ -61,6 +61,13 @@ import UpdateRequest from "../Pages/Request/UpdateRequest.tsx";
 import Approval from "../Pages/Request/Approval.tsx";
 import ApprovalCreate from "../Pages/Request/CreateApproval.tsx";
 
+//ระบบแจ้งข่าวสาร
+import NewsManagement from "../Pages/Announcement/NewsManagement.tsx";
+import EditNews from "../Pages/Announcement/EditNews.tsx";
+import NewsDetail from "../Pages/Announcement/NewsDetail.tsx";
+import NewsList from "../Pages/Announcement/NewsList.tsx";
+import NewsCreate from "../Pages/Announcement/CreateNews.tsx";
+
 const { Content } = Layout;
 
 const FullLayout: React.FC = () => {
@@ -163,6 +170,14 @@ const FullLayout: React.FC = () => {
                     <Route path="/approval/create/:id" element={<ApprovalCreate />} />
 
                     {/* ระบบเบิกของ */}
+
+                    {/* ระบบแจ้งข่าวสาร */}
+                    <Route path="/news" element={<NewsManagement />} />
+                    <Route path="/news/create" element={<NewsCreate />} />
+                    <Route path="/news/list" element={<NewsList />} />
+                    <Route path="/news/detail/:id" element={<NewsDetail />} />
+                    <Route path="/news/edit/:id" element={<EditNews />} />
+                    {/* ระบบแจ้งข่าวสาร */}
 
                 </Routes>
               </div>

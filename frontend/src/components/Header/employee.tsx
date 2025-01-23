@@ -83,7 +83,7 @@ function HeaderComponent() {
           key: "B",
           icon: <ProductOutlined />,
         },
-        
+
         //เบิกของ
         {
           label: <Link to="/request">เบิกของ</Link>,
@@ -187,7 +187,7 @@ function HeaderComponent() {
             height: '100%',
           }}
         >
-          <Link to="/dashboard">
+          <Link to="/news/list">
             <img
               src={Logo}
               alt="Logo"
