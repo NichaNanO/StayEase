@@ -455,7 +455,7 @@ function EmployeeEdit() {
                   <Button 
                     type="primary" 
                     htmlType="submit" 
-                    style={{backgroundColor:"rgb(218, 165, 32)"}} 
+                    style={{backgroundColor:"#515b6c"}} 
                     loading={isSubmitting}
                     disabled={isSubmitting || phoneNumberInvalid || nationalIDInvalid}
                   >

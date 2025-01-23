@@ -80,11 +80,11 @@ function LoginPages() {
         <Card className="card-login">
           <Form form={form} name="login" onFinish={onFinish} layout="vertical">
             <Row gutter={[16, 8]} style={{ padding: "30px", justifyContent: "center" }}>
-              <h2>ลงชื่อเข้าใช้</h2>
-
+              {/* <h2>ลงชื่อเข้าใช้</h2> */}
+              <span style={{fontSize: "24px" , fontWeight: "bold"}}>เข้าสู่ระบบ</span>
               <Col xs={24} sm={24} md={24} lg={24} xl={24}>
                 <Form.Item
-                  label="Email"
+                  label={<span style={{fontSize: "16px" , fontWeight: "bold"}}>Email</span>}
                   name="email"
                   rules={[{ required: true, message: "Please input your email!" }]}
                 >
@@ -94,7 +94,7 @@ function LoginPages() {
 
               <Col xs={24} sm={24} md={24} lg={24} xl={24}>
                 <Form.Item
-                  label="Password"
+                  label={<span style={{fontSize: "16px" , fontWeight: "bold"}}>Password</span>}
                   name="password"
                   rules={[{ required: true, message: "Please input your password!" }]}
                 >

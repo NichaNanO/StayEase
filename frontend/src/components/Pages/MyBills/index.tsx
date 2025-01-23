@@ -147,10 +147,10 @@ const MyBills: React.FC = () => {
       setBills(Object.values(latestBills));
     } catch (error) {
       console.error("Error fetching bills:", error);
-      notification.error({
-        message: "เกิดข้อผิดพลาด",
-        description: "ไม่สามารถโหลดข้อมูลบิลได้",
-      });
+      // notification.error({
+      //   message: "เกิดข้อผิดพลาด",
+      //   description: "ไม่สามารถโหลดข้อมูลบิลได้",
+      // });
     } finally {
       setLoading(false);
     }

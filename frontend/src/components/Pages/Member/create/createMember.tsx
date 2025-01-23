@@ -139,7 +139,7 @@ function MemberCreate() {
       value = ""; // ล้างค่าถ้ากรอกเลข 0 เป็นตัวแรก
     }
     form.setFieldsValue({ NationalId: value });
-    setNationalIDInvalid(false);
+      setNationalIDInvalid(false);
     if (value.length === 13) {
       await checkNationalID(value);
     }
@@ -422,7 +422,7 @@ function MemberCreate() {
                   <Button
                     type="primary"
                     htmlType="submit"
-                    style={{ backgroundColor: "rgb(218, 165, 32)" }}
+                    style={{ backgroundColor: "#515b6c" }}
                     loading={isSubmitting}
                     disabled={isSubmitting || emailInvalid || phoneNumberInvalid || nationalIDInvalid || fileList.length === 0} // Disable if submitting or phone is invalid
                   >

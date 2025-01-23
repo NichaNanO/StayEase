@@ -69,7 +69,7 @@ function HeaderComponent() {
   
   const items: MenuItem[] = [
     {
-      label: "สมาชิก", // ชื่อเมนูหลัก
+      label: <span style={{fontSize: "18px" }}>สมาชิก</span>, // ชื่อเมนูหลัก
       key: "Member",
       icon: <TeamOutlined />,
       popupClassName: "custom-submenu", // คลาสสำหรับเมนูย่อย
@@ -87,7 +87,7 @@ function HeaderComponent() {
       ],
     },
     {
-      label: "การจัดการ",
+      label: <span style={{fontSize: "18px" }}>การจัดการ</span>,
       key: "Mangae",
       icon: <AppstoreOutlined />,
       popupClassName: "custom-submenu",
@@ -128,7 +128,7 @@ function HeaderComponent() {
       ],
     },
     {
-      label: "ค่าใช้จ่ายและบิล",
+      label: <span style={{fontSize: "18px" }}>ค่าใช้จ่ายและบิล</span>,
       key: "Bill",
       icon: <TeamOutlined />,
       popupClassName: "custom-submenu",
@@ -156,7 +156,7 @@ function HeaderComponent() {
       ],
     },
     {
-      label: "บริการ",
+      label: <span style={{fontSize: "18px" }}>บริการ</span>,
       key: "Serve",
       icon: <TeamOutlined />,
       popupClassName: "custom-submenu",
@@ -228,7 +228,7 @@ function HeaderComponent() {
         // }}
 
         style={{
-          background: '#333D51',
+          background: '#213555',
           padding: '0 20px',
           height: '65px',
           display: 'flex',
@@ -279,7 +279,7 @@ function HeaderComponent() {
 
             <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} 
               style={{
-                backgroundColor: '#333D51',
+                backgroundColor: '#213555',
               }}
             />
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Layout, ConfigProvider, MenuProps, Menu, message, Modal , Dropdown } from 'antd';
-import { BookOutlined, TeamOutlined, ShopOutlined, LogoutOutlined, SearchOutlined , UserOutlined, GiftOutlined, MoneyCollectOutlined, MoneyCollectFilled, MoneyCollectTwoTone, BilibiliOutlined, PaperClipOutlined} from '@ant-design/icons';
+import { Layout, ConfigProvider, MenuProps, Menu, message , Dropdown } from 'antd';
+import { TeamOutlined , LogoutOutlined , UserOutlined, GiftOutlined , PaperClipOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -68,17 +68,17 @@ function HeaderComponent() {
     
     const items: MenuItem[] = [
       {
-        label: <Link to="/mybills">บิลของฉัน</Link>, 
+        label: <Link to="/mybills"><span style={{fontSize: "18px" }}>บิลของฉัน</span></Link>, 
         key: 'mybills',
         icon: <PaperClipOutlined />,
       },
       {
-        label: <Link to="/parcels">ตรวจสอบพัสดุ</Link>, 
+        label: <Link to="/parcels"><span style={{fontSize: "18px" }}>ตรวจสอบพัสดุ</span></Link>, 
         key: 'parcels',
         icon: <GiftOutlined />,
       },
       {
-        label: "บริการ",
+        label: <span style={{fontSize: "18px" }}>บริการ</span>,
         key: "Serve",
         icon: <TeamOutlined />,
         popupClassName: "custom-submenu",
@@ -150,7 +150,7 @@ function HeaderComponent() {
           // }}
   
           style={{
-            background: '#333D51',
+            background: '#213555',
             padding: '0 20px',
             height: '65px',
             display: 'flex',
@@ -180,8 +180,8 @@ function HeaderComponent() {
               components: {
                 Menu: {
                   iconSize: 18,
-                  itemColor: '#f0f0f0',
-                  itemHoverColor: '#D3AC2B',
+                  itemColor: '#FFFFFF', 
+                  itemHoverColor: '#FFFFFF',
                   colorPrimary: 'none',
                 },
               },
@@ -200,7 +200,7 @@ function HeaderComponent() {
   
               <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} 
                 style={{
-                  backgroundColor: '#333D51',
+                  backgroundColor: '#213555',
                 }}
               />
   

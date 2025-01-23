@@ -255,7 +255,7 @@ function ProfileEdit() {
                   <Button
                     type="primary"
                     htmlType="submit"
-                    style={{backgroundColor:"#FF7D29"}}
+                    style={{backgroundColor:"#515b6c"}}
                   >
                     บันทึก
                   </Button>

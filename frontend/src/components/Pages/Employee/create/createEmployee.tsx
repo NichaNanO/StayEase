@@ -484,7 +484,7 @@ function EmployeeCreate() {
                   <Button 
                     type="primary" 
                     htmlType="submit" 
-                    style={{backgroundColor:"rgb(218, 165, 32)"}} 
+                    style={{backgroundColor:"#515b6c"}} 
                     loading={isSubmitting}
                     disabled={isSubmitting || emailInvalid || phoneNumberInvalid || nationalIDInvalid || fileList.length === 0}>
                     ยืนยัน

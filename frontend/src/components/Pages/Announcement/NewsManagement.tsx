@@ -1,6 +1,11 @@
 import { useState, useEffect } from "react";
-import { Space, Table, Button, Col, Row, Divider, message } from "antd";
-import { PlusOutlined, DeleteOutlined, EditOutlined, ProfileOutlined } from "@ant-design/icons";
+import { Space, Table, Button, Col, Row, Divider, message, Modal } from "antd";
+import {
+  PlusOutlined,
+  DeleteOutlined,
+  EditOutlined,
+  ProfileOutlined,
+} from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import { GetAllNews, DeleteNews } from "../../../services/https/index";
 import { NewsInterface } from "../../../interfaces/News";
@@ -63,7 +68,6 @@ function NewsManagement() {
       title: "การจัดการ",
       render: (record) => (
         <Space>
-
           <Button
             type="primary"
             icon={<ProfileOutlined />}
@@ -110,40 +114,46 @@ function NewsManagement() {
   //   }
   // };
 
-  const handleDeleteNews = async (id: number) => {
-    try {
-      const res = await DeleteNews(id.toString());
-      console.log("Response from DeleteNews:", res); // Debug จุดนี้
-      console.log("Type of res.status:", typeof res.status); // ตรวจสอบชนิดข้อมูล
-      if (res.status === 'success') {
-        messageApi.open({
-          type: "success",
-          content: res.message || "ลบข้อมูลสำเร็จ",
-        });
-        await getNews();
-      } else {
-        messageApi.open({
-          type: "error",
-          content: res.message || "เกิดข้อผิดพลาดในการลบข่าว",
-        });
-      }
-    } catch (error) {
-      console.error("Error in handleDeleteNews:", error);
-      messageApi.open({
-        type: "error",
-        content: "เกิดข้อผิดพลาดที่ไม่คาดคิด",
-      });
-    }
+  const handleDeleteNews = (id: number) => {
+    Modal.confirm({
+      title: "ยืนยันการลบ",
+      content: "คุณแน่ใจหรือไม่ว่าต้องการลบข่าวนี้?",
+      okText: "ยืนยัน",
+      cancelText: "ยกเลิก",
+      onOk: async () => {
+        try {
+          const res = await DeleteNews(id.toString());
+          console.log("Response from DeleteNews:", res);
+          if (res.status === "success") {
+            messageApi.open({
+              type: "success",
+              content: res.message || "ลบข้อมูลสำเร็จ",
+            });
+            await getNews();
+          } else {
+            messageApi.open({
+              type: "error",
+              content: res.message || "เกิดข้อผิดพลาดในการลบข่าว",
+            });
+          }
+        } catch (error) {
+          console.error("Error in handleDeleteNews:", error);
+          messageApi.open({
+            type: "error",
+            content: "เกิดข้อผิดพลาดที่ไม่คาดคิด",
+          });
+        }
+      },
+    });
   };
-  
 
   const getNews = async () => {
     const res = await GetAllNews();
-    console.log(res)
-    console.log(res.data)
-    if (res.status == 'success') {
+    console.log(res);
+    console.log(res.data);
+    if (res.status == "success") {
       setNews(res.data);
-    }else{
+    } else {
       setNews([]);
       messageApi.open({
         type: "error",
@@ -159,7 +169,7 @@ function NewsManagement() {
   return (
     <>
       {contextHolder}
-      <div className="header-container" style={{ margin: "15px"}}>
+      <div className="header-container" style={{ margin: "15px" }}>
         <Row>
           <Col span={12}>
             <h2>จัดการข่าว</h2>

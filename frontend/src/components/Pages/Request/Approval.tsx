@@ -1,8 +1,21 @@
 import { useState, useEffect } from "react";
-import { Space, Table, Button, Col, Row, Divider, message, Tag, Modal } from "antd";
+import {
+  Space,
+  Table,
+  Button,
+  Col,
+  Row,
+  Divider,
+  message,
+  Tag,
+  Modal,
+} from "antd";
 import { DeleteOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
-import { GetAllRequests, DeleteRequestById } from "../../../services/https/index";
+import {
+  GetAllRequests,
+  DeleteRequestById,
+} from "../../../services/https/index";
 import { RequestInterface } from "../../../interfaces/Request";
 import { useNavigate } from "react-router-dom";
 import dayjs from "dayjs";
@@ -26,10 +39,13 @@ function Approval() {
     {
       title: "ผู้ขอ",
       key: "EmployeeID",
-      render: (record) => <>
-        {record.Employee?.FirstName && record.Employee?.LastName
-          ? `${record.Employee.FirstName} ${record.Employee.LastName}` 
-          : "ไม่ระบุ"}</>,
+      render: (record) => (
+        <>
+          {record.Employee?.FirstName && record.Employee?.LastName
+            ? `${record.Employee.FirstName} ${record.Employee.LastName}`
+            : "ไม่ระบุ"}
+        </>
+      ),
     },
 
     {
@@ -117,8 +133,7 @@ function Approval() {
 
           {myId !== record?.ID && (
             <Button
-              color="danger"
-              variant="outlined"
+              danger
               icon={<DeleteOutlined />}
               onClick={() => handleDeleteRequest(record.ID)}
             >
@@ -135,20 +150,28 @@ function Approval() {
     setModalVisible(true); // เปิด Modal
   };
 
-  const handleDeleteRequest = async (id: string) => {
-    const res = await DeleteRequestById(id);
-    if (res.status == 200) {
-      messageApi.open({
-        type: "success",
-        content: res.data.message,
-      });
-      await getRequest();
-    } else {
-      messageApi.open({
-        type: "error",
-        content: res.data.error,
-      });
-    }
+  const handleDeleteRequest = (id: string) => {
+    Modal.confirm({
+      title: "ยืนยันการลบ",
+      content: "คุณแน่ใจหรือไม่ว่าต้องการลบคำขอนี้?",
+      okText: "ยืนยัน",
+      cancelText: "ยกเลิก",
+      onOk: async () => {
+        const res = await DeleteRequestById(id);
+        if (res.status === 200) {
+          messageApi.open({
+            type: "success",
+            content: res.data.message,
+          });
+          await getRequest();
+        } else {
+          messageApi.open({
+            type: "error",
+            content: res.data.error,
+          });
+        }
+      },
+    });
   };
 
   const getRequest = async () => {
