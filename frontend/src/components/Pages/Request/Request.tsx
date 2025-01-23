@@ -128,20 +128,32 @@ function Request() {
     },
   ];
 
-  const handleDeleteRequest = async (id: string) => {
-    const res = await DeleteRequestById(id);
-    if (res.status === 200) {
-      messageApi.open({
-        type: "success",
-        content: res.data.message,
-      });
-      await getRequest();
-    } else {
-      messageApi.open({
-        type: "error",
-        content: res.data.error,
-      });
-    }
+  const handleDeleteRequest = (id: string) => {
+    Modal.confirm({
+      title: "ยืนยันการลบข้อมูล",
+      content: "คุณแน่ใจหรือไม่ที่จะลบคำขอนี้?",
+      okText: "ยืนยัน",
+      okType: "danger",
+      cancelText: "ยกเลิก",
+      onOk: async () => {
+        const res = await DeleteRequestById(id);
+        if (res.status === 200) {
+          messageApi.open({
+            type: "success",
+            content: res.data.message,
+          });
+          await getRequest();
+        } else {
+          messageApi.open({
+            type: "error",
+            content: res.data.error,
+          });
+        }
+      },
+      onCancel() {
+        console.log("การลบถูกยกเลิก");
+      },
+    });
   };
   // const getRequest = async () => {
   //   const res = await GetAllRequests();

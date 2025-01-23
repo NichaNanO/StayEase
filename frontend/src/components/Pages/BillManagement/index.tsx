@@ -3,14 +3,11 @@ import {
   Card,
   Button,
   Table,
-  Tag,
   Modal,
   DatePicker,
   notification,
 } from "antd";
 import {
-  CheckCircleOutlined,
-  ExclamationCircleOutlined,
   EyeOutlined,
   SendOutlined,
 } from "@ant-design/icons";
@@ -338,7 +335,6 @@ const BillManagement = () => {
     console.log("PreviewBill State Updated:", previewBill);
   }, [previewBill]);
 
-  type StatusType = "Paid" | "Unpaid" | "Pending";
 
   const columns = [
     {
@@ -407,29 +403,6 @@ const BillManagement = () => {
       title: "ยอดรวม (บาท)",
       key: "total",
       render: (_: any, record: RecordType) => calculateTotal(record),
-    },
-    {
-      title: "สถานะ",
-      dataIndex: "status",
-      key: "status",
-      render: (status: StatusType) =>
-        status === "Paid" ? (
-          <Tag
-            icon={<CheckCircleOutlined />}
-            color="green"
-            style={{ borderRadius: "8px", padding: "5px 10px" }}
-          >
-            ชำระแล้ว
-          </Tag>
-        ) : (
-          <Tag
-            icon={<ExclamationCircleOutlined />}
-            color="red"
-            style={{ borderRadius: "8px", padding: "5px 10px" }}
-          >
-            ยังไม่ชำระ
-          </Tag>
-        ),
     },
     {
       title: "จัดการ",
