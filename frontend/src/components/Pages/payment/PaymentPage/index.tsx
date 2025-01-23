@@ -122,7 +122,7 @@ const handlePaymentSubmit = async () => {
     formData.append("payment_slip", file);
 
     const response = await axios.post(
-      `http://localhost:8000/payment/create/${billID}`,
+      `https://api.stay-ease.online/payment/create/${billID}`,
       formData,
       {
         headers: {

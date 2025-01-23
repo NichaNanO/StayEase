@@ -279,7 +279,7 @@ if err != nil {
 }
 
 // URL ที่ถูกต้องสำหรับไฟล์ PDF
-pdfURL := fmt.Sprintf("http://localhost:8000/%s", pdfOutputFile)
+pdfURL := fmt.Sprintf("https://api.stay-ease.online/%s", pdfOutputFile)
 
 // บันทึกข้อมูล PDF ลงในฐานข้อมูล
 contractDocument := entity.ContractDocument{
