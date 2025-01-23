@@ -26,7 +26,7 @@ const CreateContract: React.FC = () => {
   const [fileList, setFileList] = useState<UploadFile[]>([]);
 
   const [messageApi, contextHolder] = message.useMessage();
-  const apiUrl = "http://localhost:8000";
+  const apiUrl = "https://api.stay-ease.online";
 
   const [previewVisible, setPreviewVisible] = useState(false);
   const [previewImage, setPreviewImage] = useState("");

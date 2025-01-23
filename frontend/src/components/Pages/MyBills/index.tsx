@@ -18,7 +18,7 @@ import { Fee } from "../../../interfaces/IFee";
 import { BillRecord } from "../../../interfaces/PreviewBillType";
 
 const MyBills: React.FC = () => {
-  const apiUrl = "http://localhost:8000";
+  const apiUrl = "https://api.stay-ease.online";
   const [bills, setBills] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();

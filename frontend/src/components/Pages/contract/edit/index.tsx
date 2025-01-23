@@ -25,7 +25,7 @@ const EditContract: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
-  const apiUrl = "http://localhost:8000";
+  const apiUrl = "https://api.stay-ease.online";
   const [previewVisible, setPreviewVisible] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
   const [previewTitle, setPreviewTitle] = useState("");
