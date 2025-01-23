@@ -245,7 +245,7 @@ function HeaderComponent() {
             height: '100%',
           }}
         >
-          <Link to="/news/list">
+          <Link to="/dashboard">
             <img
               src={Logo}
               alt="Logo"
