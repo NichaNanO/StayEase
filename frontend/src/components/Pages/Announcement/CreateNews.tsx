@@ -18,7 +18,11 @@ import { PlusOutlined } from "@ant-design/icons";
 import { NewsInterface } from "../../../interfaces/News";
 import { TagInterface } from "../../../interfaces/Tag";
 import { AudienceGroupInterface } from "../../../interfaces/Audiencegroup";
-import { CreateNews, GetAllAudienceGroups, GetAllTags } from "../../../services/https";
+import {
+  CreateNews,
+  GetAllAudienceGroups,
+  GetAllTags,
+} from "../../../services/https";
 import { Link, useNavigate } from "react-router-dom";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css"; // ใช้ธีม Snow ของ ReactQuill
@@ -33,16 +37,16 @@ function NewsCreate() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [fileList, setFileList] = useState<any[]>([]); // ใช้เก็บข้อมูลไฟล์ที่อัปโหลด
   const [content, setContent] = useState<string>(""); // ใช้จัดการค่าของ ReactQuill
-
+  const [form] = Form.useForm();
   const modules = {
     toolbar: [
-      [{ 'header': '1' }, { 'header': '2' }, { 'font': [] }],
-      [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-      ['bold', 'italic', 'underline'],
-      ['link'],
-      [{ 'align': [] }],
-      ['image'],
-      ['blockquote'],
+      [{ header: "1" }, { header: "2" }, { font: [] }],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["bold", "italic", "underline"],
+      ["link"],
+      [{ align: [] }],
+      ["image"],
+      ["blockquote"],
     ],
   };
 
@@ -82,7 +86,7 @@ function NewsCreate() {
 
     const res = await CreateNews(values);
     console.log(res);
-    if (res.status == 'success') {
+    if (res.status == "success") {
       messageApi.open({
         type: "success",
         content: "บันทึกข้อมูลสำเร็จ",
@@ -242,12 +246,24 @@ function NewsCreate() {
             <Col span={24} style={{ marginBottom: "32px" }}>
               <Form.Item
                 label="เนื้อหาข่าว"
-                rules={[{ required: true, message: "กรุณากรอกเนื้อหาข่าว !" }]}
+                name="content"
+                rules={[
+                  {
+                    validator: (_, value) =>
+                      value
+                        ? Promise.resolve()
+                        : Promise.reject(new Error("กรุณากรอกเนื้อหาข่าว")),
+                  },
+                ]}
               >
                 <ReactQuill
                   theme="snow"
                   value={content}
-                  onChange={setContent}
+                  onChange={(value) => {
+                    setContent(value);
+                    // Trigger form validation
+                    form.setFields([{ name: "content", errors: [] }]);
+                  }}
                   modules={modules}
                   style={{ height: "200px" }}
                 />

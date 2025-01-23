@@ -43,13 +43,13 @@ function EditNews() {
 
   const modules = {
     toolbar: [
-      [{ 'header': '1' }, { 'header': '2' }, { 'font': [] }],
-      [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-      ['bold', 'italic', 'underline'],
-      ['link'],
-      [{ 'align': [] }],
-      ['image'],
-      ['blockquote'],
+      [{ header: "1" }, { header: "2" }, { font: [] }],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["bold", "italic", "underline"],
+      ["link"],
+      [{ align: [] }],
+      ["image"],
+      ["blockquote"],
     ],
   };
 
@@ -63,13 +63,18 @@ function EditNews() {
   };
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const handleUploadChange = ({ fileList: newFileList }: { fileList: any[] }) => {
+  const handleUploadChange = ({
+    fileList: newFileList,
+  }: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    fileList: any[];
+  }) => {
     setFileList(newFileList);
   };
 
   const onFinish = async (values: NewsInterface) => {
     values.content = content;
-  
+
     // ตรวจสอบว่า fileList มีภาพใหม่หรือไม่
     if (fileList.length > 0) {
       const file = fileList[0]?.originFileObj; // ดึง originFileObj ของภาพ
@@ -78,7 +83,7 @@ function EditNews() {
         try {
           const base64Image = await convertToBase64(file);
           values.picture = base64Image;
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
           messageApi.error("เกิดข้อผิดพลาดในการแปลงไฟล์");
           return;
@@ -88,7 +93,7 @@ function EditNews() {
         values.picture = fileList[0]?.url; // ใช้ URL เดิม
       }
     }
-  
+
     // เรียก API เพื่ออัปเดตข้อมูล
     const res = await UpdateNews(id || "", values);
     if (res.status === "success") {
@@ -98,7 +103,6 @@ function EditNews() {
       messageApi.error("เกิดข้อผิดพลาด !");
     }
   };
-  
 
   const fetchTags = async () => {
     const res = await GetAllTags();
@@ -285,14 +289,24 @@ function EditNews() {
             <Col span={24} style={{ marginBottom: "32px" }}>
               <Form.Item
                 label="เนื้อหาข่าว"
+                name="content"
                 rules={[
-                  { required: true, message: "กรุณากรอกเนื้อหาข่าว !" },
+                  {
+                    validator: (_, value) =>
+                      value
+                        ? Promise.resolve()
+                        : Promise.reject(new Error("กรุณากรอกเนื้อหาข่าว")),
+                  },
                 ]}
               >
                 <ReactQuill
                   theme="snow"
                   value={content}
-                  onChange={setContent}
+                  onChange={(value) => {
+                    setContent(value);
+                    // Trigger form validation
+                    form.setFields([{ name: "content", errors: [] }]);
+                  }}
                   modules={modules}
                   style={{ height: "200px" }}
                 />
