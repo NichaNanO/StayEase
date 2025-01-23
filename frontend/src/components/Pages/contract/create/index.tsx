@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Form, Input, Button, DatePicker, Select, Upload, message, UploadFile, Modal, UploadProps } from "antd";
-import { UploadOutlined, PlusOutlined } from "@ant-design/icons";
+import { Form, Button, DatePicker, Select, Upload, message, UploadFile, Modal } from "antd";
+import {PlusOutlined } from "@ant-design/icons";
 import SignatureCanvas from "react-signature-canvas";
 import dayjs from "dayjs";
 import { GetRooms, GetContractTypes, GetMembers } from "../../../../services/https";
@@ -20,8 +20,8 @@ const CreateContract: React.FC = () => {
   const [contractTypes, setContractTypes] = useState<ContractTypeInterface[]>([]);
   const [members, setMembers] = useState<{ value: number; label: string }[]>([]);
   const [employeeId, setEmployeeId] = useState<number | null>(null);
-  const [securityDeposit, setSecurityDeposit] = useState<number>(0);
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [, setSecurityDeposit] = useState<number>(0);
+  const [, setImageUrl] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fileList, setFileList] = useState<UploadFile[]>([]);
 
@@ -31,11 +31,8 @@ const CreateContract: React.FC = () => {
   const [previewVisible, setPreviewVisible] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
   const [previewTitle, setPreviewTitle] = useState("");
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const [, setPdfUrl] = useState<string | null>(null);
 
-  const onChange: UploadProps["onChange"] = ({ fileList: newFileList }) => {
-    setFileList(newFileList);
-  };
 
   const onPreview = async (file: UploadFile) => {
     if (!file.url && !file.preview) {
@@ -278,17 +275,17 @@ const CreateContract: React.FC = () => {
         </div>
 
         <div style={{ marginTop: "20px", display: "flex", justifyContent: "space-between" }}>
-          <Button type="primary" htmlType="submit" loading={isSubmitting} style={{ width: "32%", fontSize: "16px", fontWeight: "500" }}>
+          <Button type="primary" htmlType="submit" loading={isSubmitting} style={{ width: "28%", fontSize: "16px", fontWeight: "500" }}>
             บันทึกข้อมูล
           </Button>
-          <Button style={{ width: "32%", fontSize: "16px", fontWeight: "500" }} onClick={() => form.resetFields()}>
+          <Button style={{ width: "28%", fontSize: "16px", fontWeight: "500" }} onClick={() => form.resetFields()}>
             รีเซ็ตข้อมูล
           </Button>
-          <Button
-            style={{ width: "32%", fontSize: "16px", fontWeight: "500" }}
+          <Button danger
+            style={{ width: "28%", fontSize: "16px", fontWeight: "500" }}
             onClick={() => navigate("/contracts")}
           >
-            ย้อนกลับ
+            ยกเลิก
           </Button>
         </div>
       </Form> 
