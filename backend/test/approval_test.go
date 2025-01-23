@@ -12,6 +12,18 @@ import (
 func TestApprovalInput(t *testing.T) {
 	g := NewGomegaWithT(t)
 
+	employee := entity.Employee{
+		FirstName:"Thanawit",
+		LastName:"Yanangam",
+		PhoneNumber:"0123456789",		
+		NationalId:"1234567890123",
+		Email:"Thanawit@stayease.com",
+		Password:"12345",
+		Profile:"longtext",
+		GenderID:uint(1),
+		PositionID:uint(1),
+	}
+	
 	request := entity.Request{
 		ItemName:"Thanawit",
 		Quantity:1,
@@ -19,7 +31,10 @@ func TestApprovalInput(t *testing.T) {
 		DateRequested:time.Now(),
 		TypeID: 1,
 		StatusID: 1,
+		EmployeeID: 1,
+		Employee: employee,
 	}
+
 	t.Run("all fields are valid", func(t *testing.T) {
 		
 
@@ -28,6 +43,8 @@ func TestApprovalInput(t *testing.T) {
 			Notes:        "Approved by the dorm supervisor",
 			RequestID:    1,
 			Request: request,
+			EmployeeID: 1,
+			Employee: employee,
 		}
 
 		ok, err := govalidator.ValidateStruct(approval)
@@ -43,6 +60,8 @@ func TestApprovalInput(t *testing.T) {
 			Notes:        "Approved by the dorm supervisor",
 			RequestID:    1,
 			Request: request,
+			EmployeeID: 1,
+			Employee: employee,
 		}
 
 		ok, err := govalidator.ValidateStruct(approval)
@@ -59,6 +78,8 @@ func TestApprovalInput(t *testing.T) {
 			Notes:        "", // Invalid Notes (empty)
 			RequestID:    1,
 			Request: request,
+			EmployeeID: 1,
+			Employee: employee,
 		}
 
 		ok, err := govalidator.ValidateStruct(approval)
@@ -75,6 +96,8 @@ func TestApprovalInput(t *testing.T) {
 			Notes:        "Approved by the dorm supervisor",
 			RequestID:    0, // Invalid RequestID (0)
 			Request: request,
+			EmployeeID: 1,
+			Employee: employee,
 		}
 
 		ok, err := govalidator.ValidateStruct(approval)
