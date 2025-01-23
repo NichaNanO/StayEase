@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Layout, ConfigProvider, MenuProps, Menu, message, Modal , Dropdown } from 'antd';
-import { BookOutlined, HomeOutlined, AppstoreOutlined, LogoutOutlined, SearchOutlined , UserOutlined , ProductOutlined,FormOutlined,TeamOutlined,CheckSquareOutlined} from '@ant-design/icons';
+import { BookOutlined, HomeOutlined, AppstoreOutlined, LogoutOutlined, SearchOutlined , UserOutlined , ProductOutlined,FormOutlined,TeamOutlined,CheckSquareOutlined, GroupOutlined} from '@ant-design/icons';
 import Logo from '../../assets/logo.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import 'antd/dist/reset.css';
@@ -82,6 +82,13 @@ function HeaderComponent() {
           label: <Link to="/">B</Link>,
           key: "B",
           icon: <ProductOutlined />,
+        },
+        
+        //เบิกของ
+        {
+          label: <Link to="/request">เบิกของ</Link>,
+          key: "request",
+          icon: <GroupOutlined />,
         },
       ],
     },
