@@ -2,6 +2,7 @@ export interface ApprovalInterface {
     ID?:            number;
     ApprovalDate?:  string; 
     Notes?:         string;   
-    RequestID?:     number;      
+    RequestID?:     number;   
+    EmployeeID?: number;   
    
 }
