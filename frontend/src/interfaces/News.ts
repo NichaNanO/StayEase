@@ -1,4 +1,5 @@
 import { AudienceGroupInterface } from "./Audiencegroup.ts";
+import { EmployeeInterface } from "./Employee.ts";
 import { TagInterface } from "./Tag.ts";
 
 export interface NewsInterface {
@@ -12,6 +13,7 @@ export interface NewsInterface {
 	audiencegroup_id?:      number;
     audience_group?: AudienceGroupInterface;
     EmployeeID?: number;
+    Employee?: EmployeeInterface;
 }
 
 
