@@ -64,6 +64,13 @@ const UpdateRequest = Loadable(lazy(() => import("../components/Pages/Request/Up
 const ApprovalCreate = Loadable(lazy(() => import("../components/Pages/Request/CreateApproval")));
 const Approval = Loadable(lazy(() => import("../components/Pages/Request/Approval")));
 
+//ระบบแจ้งข่าวสาร
+const NewsManagement = Loadable(lazy(() => import("../components/Pages/Announcement/NewsManagement")));
+const NewsCreate = Loadable(lazy(() => import("../components/Pages/Announcement/CreateNews")));
+const NewsList = Loadable(lazy(() => import("../components/Pages/Announcement/EditNews")));
+const NewsDetail = Loadable(lazy(() => import("../components/Pages/Announcement/NewsList")));
+const EditNews = Loadable(lazy(() => import("../components/Pages/Announcement/NewsManagement")));
+
 const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
 
     const employeeRoutes = [
@@ -219,6 +226,30 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
       },
       ];
 
+      //ระบบแจ้งข่าวสาร
+      const NewsRoutes = [
+        {
+          path: "/news",
+          element: <NewsManagement />,
+        },
+        {
+          path: "/news/create",
+          element: <NewsCreate />,
+        },
+        {
+          path: "/news/list",
+          element: <NewsList />,
+        },
+        {
+          path: "/news/detail/:id",
+          element: <NewsDetail />,
+        },
+        {
+          path: "/news/edit/:id",
+          element: <EditNews />,
+        },
+      ];
+
     return {
         path: "/",
         element: isLoggedIn ? <FullLayout /> : <LoginPages />,
@@ -251,6 +282,16 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
           path: "/mybills",
           element: <MyBills/>,
         }, 
+
+        //ระบบแจ้งข่าวสาร
+        {
+          path: "/news/list",
+          element: <NewsList />,
+        },
+        {
+          path: "/news/detail/:id",
+          element: <NewsDetail />,
+        },
         ...(role === "Employee" || role === "Manager" ? [
           // {
           //   path: "/room",
@@ -270,6 +311,16 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
             path: "/request",
             children: RequestRoutes,
           },
+
+          //ระบบแจ้งข่าวสาร
+        {
+          path: "/news/list",
+          element: <NewsList />,
+        },
+        {
+          path: "/news/detail/:id",
+          element: <NewsDetail />,
+        },
         ] : []),
 
         ...(role === "Manager" ? [
@@ -320,6 +371,12 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
             path: "/approval",
             children: ApproveRoutes,
           },
+
+          //ระบบแจ้งข่าวสาร
+          {
+            path: "/news",
+            children: NewsRoutes,
+          }
         ] : []),
 
         ]
