@@ -75,6 +75,16 @@ func SetupDatabase() {
 		&entity.UsageLog{},
 		&entity.Fee{},
 		&entity.ServiceCharge{},
+
+		//ระบบแจ้งข่าวสาร
+		&entity.News{},
+		&entity.Tag{},
+		&entity.Audiencegroup{},
+
+		&entity.Contract{},
+		&entity.ContractStatus{},
+		&entity.ContractType{},
+		&entity.ContractDocument{},
 	)
 
 	GenderMale := entity.Gender{Name: "ชาย"}
@@ -175,6 +185,42 @@ func SetupDatabase() {
 	db.FirstOrCreate(&TypeFurniture, &entity.Type{TypeName: "เฟอร์นิเจอร์"})
 	db.FirstOrCreate(&TypeOfficeSupplies, &entity.Type{TypeName: "เครื่องใช้สำนักงาน"})
 	db.FirstOrCreate(&TypeKitchenware, &entity.Type{TypeName: "เครื่องครัว"})
+
+	//ระบบแจ้งข่าวสาร
+	TagActivities := entity.Tag{TagName: "กิจกรรม"}
+	TagImportantNotices := entity.Tag{TagName: "ประกาศสำคัญ"}
+	TagRules := entity.Tag{TagName: "ข้อปฏิบัติ"}
+	TagEmergencyContacts := entity.Tag{TagName: "ติดต่อฉุกเฉิน"}
+	TagCleanliness := entity.Tag{TagName: "การทำความสะอาด"}
+	TagGeneralNews := entity.Tag{TagName: "ข่าวสารทั่วไป"}
+
+	db.FirstOrCreate(&TagActivities, &entity.Tag{TagName: "กิจกรรม"})
+	db.FirstOrCreate(&TagImportantNotices, &entity.Tag{TagName: "ประกาศสำคัญ"})
+	db.FirstOrCreate(&TagRules, &entity.Tag{TagName: "ข้อปฏิบัติ"})
+	db.FirstOrCreate(&TagEmergencyContacts, &entity.Tag{TagName: "ติดต่อฉุกเฉิน"})
+	db.FirstOrCreate(&TagCleanliness, &entity.Tag{TagName: "การทำความสะอาด"})
+	db.FirstOrCreate(&TagGeneralNews, &entity.Tag{TagName: "ข่าวสารทั่วไป"})
+
+	AudienceGroupAll := entity.Audiencegroup{AudiencegroupName: "ทุกคน"}
+	AudienceGroupEmployees := entity.Audiencegroup{AudiencegroupName: "พนักงาน"}
+	AudienceGroupResidents := entity.Audiencegroup{AudiencegroupName: "ผู้พักอาศัย"}
+
+	db.FirstOrCreate(&AudienceGroupAll, &entity.Audiencegroup{AudiencegroupName: "ทุกคน"})
+	db.FirstOrCreate(&AudienceGroupEmployees, &entity.Audiencegroup{AudiencegroupName: "พนักงาน"})
+	db.FirstOrCreate(&AudienceGroupResidents, &entity.Audiencegroup{AudiencegroupName: "ผู้พักอาศัย"})
+
+	NewsExample := entity.News{
+		Title:        "ยินดีต้อนรับผู้พักใหม่!",
+		Content:      "ยินดีต้อนรับสู่หอพักของเรา! เราหวังว่าท่านจะรู้สึกสบายใจและมีความสุขกับการพักอาศัยที่นี่ หากท่านมีคำถามหรือข้อสงสัยสามารถติดต่อเจ้าหน้าที่หอพักได้ทุกเวลา และอย่าลืมทำความรู้จักกับกฎระเบียบต่างๆ เพื่อความสะดวกในการอยู่อาศัยค่ะ/ครับ ยินดีต้อนรับอีกครั้งค่ะ/ครับ!",
+		Picture:      "https://th.bing.com/th/id/R.e098efbeb2bf89cde349e1259e453760?rik=djZbkmkrMM7ebg&pid=ImgRaw&r=0",
+		ReleaseDate:  time.Now(),
+		TagID:        TagGeneralNews.ID, // ใช้ ID ของ Tag ที่มีอยู่แล้ว
+		AudienceGroupID: AudienceGroupAll.ID, // ใช้ ID ของ AudienceGroup ที่มีอยู่แล้ว
+	}
+
+	db.FirstOrCreate(&NewsExample, &entity.News{
+		Title: "ยินดีต้อนรับผู้พักใหม่!",
+	})
 
 
 	hashedPassword, _ := HashPassword("12345")
