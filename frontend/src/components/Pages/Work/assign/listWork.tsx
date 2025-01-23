@@ -77,14 +77,39 @@ export default function ListAssignWork() {
             <>{text?.ServiceName || "ไม่มี"}</>  // ใช้ text ที่ตรงกับโครงสร้างข้อมูล
           ),
         },
+        // {
+        //     title: "สถานะ",
+        //     dataIndex: "TaskStatus",
+        //     //render: (record) => <>{record.GetItemStatus?.Status || "ไม่มี"}</>,
+        //     render: (text) => (
+        //       <>{text?.WorkStatus || "ไม่มี"}</>  // ใช้ text ที่ตรงกับโครงสร้างข้อมูล
+        //     ),
+        //   },
         {
-            title: "สถานะ",
-            dataIndex: "TaskStatus",
-            //render: (record) => <>{record.GetItemStatus?.Status || "ไม่มี"}</>,
-            render: (text) => (
-              <>{text?.WorkStatus || "ไม่มี"}</>  // ใช้ text ที่ตรงกับโครงสร้างข้อมูล
-            ),
+          title: "สถานะ",
+          dataIndex: "TaskStatus",
+          render: (text) => {
+            const status = text?.WorkStatus || "ไม่มี";
+            let statusColor = "";
+        
+            // กำหนดสีตามสถานะ
+            if (status === "รอการมอบหมายงาน") {
+              statusColor = "orange"; // สีส้มสำหรับสถานะรอการมอบหมายงาน
+            } else if (status === "งานได้รับการมอบหมายแล้ว") {
+              statusColor = "blue"; // สีน้ำเงินสำหรับสถานะงานได้รับการมอบหมายแล้ว
+            } else if (status === "งานเสร็จสมบูรณ์") {
+              statusColor = "green"; // สีเขียวสำหรับสถานะงานเสร็จสมบูรณ์
+            } else {
+              statusColor = "gray"; // สีเทาสำหรับสถานะอื่น ๆ หรือไม่มีข้อมูล
+            }
+        
+            return (
+              <span style={{ color: statusColor }}>
+                {status}
+              </span>
+            );
           },
+        },  
         {
             title: "จัดการ",
             render: (record) => (

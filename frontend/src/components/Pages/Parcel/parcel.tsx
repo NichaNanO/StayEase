@@ -5,6 +5,7 @@ import type { ColumnsType } from "antd/es/table";
 import { GetParcels, DeleteParcelByID} from "../../../services/https/index";
 import { ParcelInterface } from "../../../interfaces/IParcel";
 import { Link, useNavigate } from "react-router-dom";
+import ParcelNull from  '../../../assets/parcelNull.png'
 
 import dayjs from "dayjs";
 import "dayjs/locale/th";
@@ -21,18 +22,31 @@ export default function Parcel() {
   // const positionID = parseInt(localStorage.getItem("positionID") || "0");
 
   const columns: ColumnsType<ParcelInterface> = [
+      // {
+      //   title: "รูปพัสดุ",
+      //   dataIndex: "ParcelPicture",
+      //   key: "parcelPicture",
+      //   width: "15%",
+      //   render: (text, record, index) => {
+      //     void text;
+      //     void index;
+      //     // void เป็นการอ่านค่าตัวแปร แต่ไม่ต้องการใช้งานช่วยแก้ปัญหา declared but never read
+      //   return (
+      //     <img src={record.ParcelPicture} />
+      //   )}
+      // },
       {
         title: "รูปพัสดุ",
         dataIndex: "ParcelPicture",
         key: "parcelPicture",
         width: "15%",
-        render: (text, record, index) => {
-          void text;
-          void index;
-          // void เป็นการอ่านค่าตัวแปร แต่ไม่ต้องการใช้งานช่วยแก้ปัญหา declared but never read
-        return (
-          <img src={record.ParcelPicture} className="profile" />
-        )}
+        render: (text, record, index) => (
+          text&&record.ParcelPicture ? (
+            <img src={text} width={200} height={200} alt={`Parcel ${index}`} />
+          ) : (
+            <img src={ParcelNull} width={200} height={200} alt="Parcel" />
+          )
+        )
       },
       {
         title: "รายละเอียด",
@@ -62,7 +76,7 @@ export default function Parcel() {
         render: (record) => <>
         {record.Member?.FirstName && record.Member?.LastName
           ? `${record.Member.FirstName} ${record.Member.LastName}` 
-          : "ไม่ระบุ"}
+          : <div style={{ color: "blue" }}>ไม่ระบุ</div>}
           </>,
       },
       {
@@ -73,13 +87,36 @@ export default function Parcel() {
           ? `${record.Employee.FirstName} ${record.Employee.LastName}` 
           : "ไม่ระบุ"}</>,
       },
+      // {
+      //   title: "สถานะ",
+      //   dataIndex: "GetItemStatus",
+      //   //render: (record) => <>{record.GetItemStatus?.Status || "ไม่มี"}</>,
+      //   render: (text) => (
+      //     <>{text?.Status || "ไม่มี"}</>  // ใช้ text ที่ตรงกับโครงสร้างข้อมูล
+      //   ),
+      // },
       {
         title: "สถานะ",
         dataIndex: "GetItemStatus",
-        //render: (record) => <>{record.GetItemStatus?.Status || "ไม่มี"}</>,
-        render: (text) => (
-          <>{text?.Status || "ไม่มี"}</>  // ใช้ text ที่ตรงกับโครงสร้างข้อมูล
-        ),
+        render: (text) => {
+          const status = text?.Status || "ไม่มี";
+          let statusColor = "";
+      
+          // กำหนดสีตามสถานะ
+          if (status === "รับพัสดุแล้ว") {
+            statusColor = "green"; // สีเขียวสำหรับสถานะรับพัสดุแล้ว
+          } else if (status === "ยังไม่รับพัสดุ") {
+            statusColor = "red"; // สีแดงสำหรับสถานะยังไม่รับพัสดุ
+          } else {
+            statusColor = "gray"; // สีเทาสำหรับสถานะอื่น ๆ
+          }
+      
+          return (
+            <span style={{ color: statusColor }}>
+              {status}
+            </span>
+          );
+        },
       },
       {
         title: "จัดการ",

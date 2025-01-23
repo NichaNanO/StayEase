@@ -22,6 +22,8 @@ import { RoomInterface } from "../../../../interfaces/Room";
 import {  CreateWork, GetServiceType, GetMembers,GetRooms } from "../../../../services/https";
 
 import { useNavigate, Link } from "react-router-dom";
+import moment from "moment";
+import dayjs from 'dayjs';
 
 function WorkCreate() {
   const navigate = useNavigate();
@@ -216,7 +218,29 @@ function WorkCreate() {
                   style={{ width: "100%" }} 
                   showTime // เพิ่มตัวเลือกเวลา
                   placeholder="กรุณาเลือกวันและเวลา"
-                  />
+                  disabledDate={(current) => current && current < moment().startOf('day')}
+                  disabledTime={(current) => {
+                    // If the date is today, disable past hours, minutes, and seconds
+                    if (current && current.isSame(dayjs(), 'day')) {
+                      return {
+                        disabledHours: () => [...Array(24).keys()].slice(0, dayjs().hour()),
+                        disabledMinutes: () => {
+                          if (current.hour() === dayjs().hour()) {
+                            return [...Array(60).keys()].slice(0, dayjs().minute());
+                          }
+                          return [];
+                        },
+                        disabledSeconds: () => {
+                          if (current.hour() === dayjs().hour() && current.minute() === dayjs().minute()) {
+                            return [...Array(60).keys()].slice(0, dayjs().second());
+                          }
+                          return [];
+                        },
+                      };
+                    }
+                    return {}; // No time restrictions for future days
+                  }}
+                />
                 </Form.Item>
             </Col>
             
@@ -252,7 +276,7 @@ function WorkCreate() {
                   <Button
                     type="primary"
                     htmlType="submit"
-                    style={{ backgroundColor: "rgb(218, 165, 32)" }}
+                    // style={{ backgroundColor: "rgb(218, 165, 32)" }}
                   >
                     ยืนยัน
                   </Button>

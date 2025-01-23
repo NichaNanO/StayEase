@@ -19,7 +19,7 @@ import { useNavigate, Link, useParams } from "react-router-dom";
 import { ParcelInterface } from "../../../../interfaces/IParcel";
 import { MemberInterface } from "../../../../interfaces/Member";
 import { GetItemStatusInterface } from "../../../../interfaces/IGetItemStatus";
-
+import moment from "moment";
 
 // import dayjs from "dayjs";
 
@@ -169,6 +169,7 @@ function ParcelPickup() {
                 >
                   <DatePicker style={{ width: "100%" }} 
                   placeholder="กรุณาระบุวันที่รับพัสดุ"
+                  disabledDate={(current) => current && current > moment().endOf('day')}
                   />
                 </Form.Item>
               </Col>
@@ -242,7 +243,7 @@ function ParcelPickup() {
                   <Button
                     type="primary"
                     htmlType="submit"
-                    style={{ backgroundColor: "rgb(218, 165, 32)" }}
+                    // style={{ backgroundColor: "rgb(218, 165, 32)" }}
 
                   >
                     ยืนยัน
