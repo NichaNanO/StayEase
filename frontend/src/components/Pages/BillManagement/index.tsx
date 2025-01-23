@@ -127,6 +127,8 @@ const BillManagement = () => {
             (sum: number, usage: UsageInterface) => sum + (usage.WaterUsed || 0),
             0
           );
+
+          console.log(totalWaterUsed);
           
           const totalElectricityUsed = usagesForRoom.reduce(
             (sum: number, usage: UsageInterface) => sum + (usage.ElectricityUsed || 0),
@@ -181,7 +183,7 @@ const BillManagement = () => {
             resident: resident,
             roomrent: room.RoomRent || 0,
             water: {
-              units: totalElectricityUsed || 0,
+              units: totalWaterUsed || 0,
               unitPrice: waterFee,
             },
             electricity: {

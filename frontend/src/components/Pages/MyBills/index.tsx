@@ -54,7 +54,7 @@ const MyBills: React.FC = () => {
               Year: year,
               Month: month,
             });
-            
+
             const serviceResponse = await GetServiceByYearMonth({
               Year: year,
               Month: month,
