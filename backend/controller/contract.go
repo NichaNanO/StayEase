@@ -270,7 +270,7 @@ m.Row(28, func() {
 
 
 // บันทึกไฟล์ PDF ลงใน server
-pdfOutputFile := fmt.Sprintf("uploads/contracts/contract_%d.pdf", contract.ID)
+pdfOutputFile := fmt.Sprintf("upload/contracts/contract_%d.pdf", contract.ID)
 err = m.OutputFileAndClose(pdfOutputFile)
 if err != nil {
     fmt.Println("PDF creation error:", err.Error())
@@ -312,7 +312,7 @@ func UpdateContract(c *gin.Context) {
 		EmployeeID     uint   `json:"employee_id"`
 		RoomID         uint   `json:"room_id"`
 		ContractTypeID uint   `json:"contract_type_id"`
-		StatusID       uint   `json:"status_id"`
+		StatusID       uint   `json:"status_id"` // ดึงค่าจาก request
 		ImageURL       string 
 		Signature      string `json:"signature"`
 	}
@@ -359,6 +359,7 @@ func UpdateContract(c *gin.Context) {
 		return
 	}
 
+	// อย่าอัปเดต StatusID คงค่าปัจจุบันในฐานข้อมูล
 	// อัปเดตค่าที่ต้องการ
 	contract.StartDate = startDate
 	contract.EndDate = endDate
@@ -366,10 +367,10 @@ func UpdateContract(c *gin.Context) {
 	contract.EmployeeID = requestBody.EmployeeID
 	contract.RoomID = requestBody.RoomID
 	contract.ContractTypeID = requestBody.ContractTypeID
-	contract.StatusID = requestBody.StatusID
 	contract.SecurityDeposit = securityDeposit
 	contract.ImageURL = requestBody.ImageURL
 	contract.Signature = requestBody.Signature
+	// ไม่อัปเดต contract.StatusID
 
 	// บันทึกการอัปเดต
 	result = db.Save(&contract)

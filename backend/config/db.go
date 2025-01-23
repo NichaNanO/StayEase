@@ -81,10 +81,10 @@ func SetupDatabase() {
 		&entity.Tag{},
 		&entity.Audiencegroup{},
 
-		&entity.Contract{},
-		&entity.ContractStatus{},
-		&entity.ContractType{},
-		&entity.ContractDocument{},
+		&entity.Payment{},
+		&entity.PaymentSlip{},
+		&entity.Receipt{},
+
 	)
 
 	GenderMale := entity.Gender{Name: "ชาย"}

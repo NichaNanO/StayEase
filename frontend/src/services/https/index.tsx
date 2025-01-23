@@ -1328,9 +1328,42 @@ async function SavePDFLog(data: {
   }
 }
 
+async function UpdateBillingStatus(BillingID: string, status: string) {
+  return await axios
+    .patch(`${apiUrl}/payment/${BillingID}/updateStatus`, { status }, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
 
+async function GetBillByID(BillingID: string) {
+  return await axios
+    .get(`${apiUrl}/payment/create/${BillingID}`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+async function UploadSlip(formData: FormData) {
+  try {
+    const response = await axios.post(`${apiUrl}/api/payment/slip`, formData, requestOptions);
+    return response.data; // คืนค่าผลลัพธ์จากการตอบกลับ
+  } catch (error) {
+    console.error("Error uploading slip:", error);
+    throw error;
+  }
+}
 
+async function GetAllPayments() {
+  return await axios
+    .get(`${apiUrl}/payments`, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
 
+async function UpdatePaymentStatus(BillingID: string, status: string) {
+  return await axios
+    .patch(`${apiUrl}/payment/${BillingID}/updateStatus`, { status }, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
 export {
   SignIn,
   
@@ -1455,11 +1488,10 @@ export {
   GetContractByID,
   UpdateContract,
 
-  // GetBillByID,
-  // UploadSlip,
-  // GenerateReceipt,
-  // GetAllPayments,
-  // UpdatePaymentStatus,
+  GetBillByID,
+  UploadSlip,
+  GetAllPayments,
+  UpdatePaymentStatus,
   ChangeContractStatus,
 
   //ระบบคำนวณค่าใช้จ่ายหอพัก
@@ -1486,6 +1518,7 @@ export {
   UploadGeneratedPDF,
   CreateGeneratedPDF,
   GetPDFstatus,
-  SavePDFLog
+  SavePDFLog,
+  UpdateBillingStatus,
 
 }

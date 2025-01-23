@@ -3,6 +3,8 @@ import { RouteObject } from "react-router-dom";
 import Loadable from "../components/third-party/Loadable";
 
 import FullLayout from "../components/FullLayout/fullLayout";
+import AdminCheckSlipPage from "../components/Pages/payment/employee";
+import PaymentPage from "../components/Pages/payment/PaymentPage";
 
 const LoginPages = Loadable(lazy(() => import("../components/Pages/login/login")));
 const Dashboard = Loadable(lazy(() => import("../components/Pages/dashboard/dashboard")))
@@ -179,6 +181,13 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
         element: <EditContract />,
       },
     ];
+    const paymentRoutes: RouteObject[] = [
+      {
+        path: "/payments",
+        element: <AdminCheckSlipPage />,
+      },
+      
+    ];
 
     //ระบบคำนวณค่าใช้จ่ายหอพัก
     // const CalculatorRoutes = [
@@ -281,6 +290,10 @@ const AdminRoutes = (isLoggedIn: boolean, role: string): RouteObject => {
         {
           path: "/mybills",
           element: <MyBills/>,
+        }, 
+        {
+          path: "/payment/create/:id",
+          element: <PaymentPage />,
         }, 
 
         //ระบบแจ้งข่าวสาร
