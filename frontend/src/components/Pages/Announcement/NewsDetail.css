@@ -1,0 +1,53 @@
+.tag-audiance-container {
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: flex-start; /* จัดให้แท็กและกลุ่มเป้าหมายอยู่ใกล้กัน */
+    gap: 8px; /* ลดช่องว่างระหว่างแท็กและกลุ่มเป้าหมาย */
+  }
+  
+  .tag-container-detail,
+  .audience-container-detail {
+    display: inline-flex; /* ใช้ inline-flex เพื่อจัดการกับขนาดความสูงที่สัมพันธ์กับตัวอักษร */
+    padding: 2px 8px; /* ปรับระยะห่างภายในกรอบให้พอดีกับขนาดตัวอักษร */
+    border: 1px solid #d9d9d9; /* กรอบสี่เหลี่ยมสีเทาอ่อน */
+    border-radius: 8px; /* มุมโค้ง */
+    background-color: #f0f0f0; /* พื้นหลังสีเทาอ่อน */
+    font-size: 14px; /* ขนาดตัวอักษร */
+    color: #444; /* สีตัวอักษร */
+    text-align: center; /* จัดข้อความให้อยู่ตรงกลาง */
+    align-items: center; /* จัดข้อความให้อยู่กลางในแนวตั้ง */
+    line-height: 1.2; /* ปรับให้พอดีกับขนาดตัวอักษร */
+    height: 28px; /* กำหนดความสูงของกรอบให้พอดีกับข้อความ */
+    padding-top: 11px;
+  }
+  
+   /* เพิ่มเฉพาะสีต่างกันระหว่างแท็กและกลุ่มเป้าหมาย */
+  .tag-container-detail {
+    border-color: #1890ff; /* กรอบสีฟ้า */
+    background-color: #e6f7ff; /* พื้นหลังฟ้าอ่อน */
+    color: #0050b3; /* สีข้อความ */
+  }
+  
+  .audience-container-detail {
+    border-color: #52c41a; /* กรอบสีเขียว */
+    background-color: #f6ffed; /* พื้นหลังเขียวอ่อน */
+    color: #389e0d; /* สีข้อความ */
+  }
+
+  .back-to-newslist {
+    background-color: #001529; /* สีพื้นหลัง */
+    color: #ffffff; /* สีตัวอักษร */
+    border-color: #001529; /* สีของกรอบ */
+  }
+
+  .back-to-newslist:hover{
+    background-color: #0050b3;
+    border-color: #0050b3;
+  }
+
+  .ql-align-center {
+    text-align: center !important;
+  }
+  
+  
+  
