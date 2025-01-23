@@ -205,6 +205,9 @@ const AdditionalExpenses: React.FC = () => {
       }
 
       message.success("บันทึกข้อมูลสำเร็จ!");
+
+      window.location.reload();
+
     } catch (error) {
       console.error("Error saving data:", error);
       message.error("เกิดข้อผิดพลาดในการบันทึกข้อมูล");
