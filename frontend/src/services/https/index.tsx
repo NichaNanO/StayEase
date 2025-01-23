@@ -34,6 +34,10 @@ import { ServiceCharge } from "../../interfaces/IServiceCharge.ts";
 import { BillInterface } from "../../interfaces/IBill.ts";
 import { PDFInterface } from "../../interfaces/IPDF.ts";
 
+import { AudienceGroupInterface } from "../../interfaces/Audiencegroup.ts";
+import { NewsInterface } from "../../interfaces/News.ts";
+import { TagInterface } from "../../interfaces/Tag.ts";
+
 const apiUrl = "http://localhost:8000";
 const Authorization = localStorage.getItem("token");
 const Bearer = localStorage.getItem("token_type");
