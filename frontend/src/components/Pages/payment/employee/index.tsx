@@ -45,7 +45,7 @@ const AdminCheckSlipPage: React.FC = () => {
       return;
     }
 
-    const paymentStatus = status === "paid" ? 2 : status === "reject" ? 3 : 0; // กำหนดสถานะ
+    const paymentStatus = status === "paid" ? 2 : status === "reject" ? 1 : 0; // กำหนดสถานะ
 
     if (!selectedPayment.BillingID) {
       setAlert({ type: "error", message: "ไม่พบ Billing ID" });
