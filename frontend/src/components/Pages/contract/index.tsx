@@ -180,7 +180,7 @@ function ContractPage() {
 
   useEffect(() => {
     getContracts();
-    setPdfUrl("https://api.stay-ease.online/uploads/contracts/contract_1.pdf");
+    setPdfUrl("https://api.stay-ease.online/upload/contracts/contract_1.pdf");
   }, []);
 
   return (
