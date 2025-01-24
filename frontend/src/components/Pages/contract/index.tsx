@@ -62,7 +62,7 @@ function ContractPage() {
       title: "ดูสัญญา",
       key: "viewPdf",
       render: (record) => {
-        const pdfUrl = `/uploads/contracts/contract_${record.id}.pdf`; // ระบุ URL ของ PDF ให้ตรงกับ Backend
+        const pdfUrl = `https://api.stay-ease.online/uploads/contracts/contract_${record.id}.pdf`; // ระบุ URL ของ PDF ให้ตรงกับ Backend
         const handleViewPDF = () => {
           window.open(pdfUrl, "_blank"); // เปิดไฟล์ PDF ในแท็บใหม่
         };
