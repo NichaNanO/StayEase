@@ -270,7 +270,7 @@ m.Row(28, func() {
 
 
 // บันทึกไฟล์ PDF ลงใน server
-pdfOutputFile := fmt.Sprintf("upload/contracts/contract_%d.pdf", contract.ID)
+pdfOutputFile := fmt.Sprintf("https://api.stay-ease.online/upload/contracts/contract_%d.pdf", contract.ID)
 err = m.OutputFileAndClose(pdfOutputFile)
 if err != nil {
     fmt.Println("PDF creation error:", err.Error())
