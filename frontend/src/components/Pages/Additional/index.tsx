@@ -326,6 +326,7 @@ const AdditionalExpenses: React.FC = () => {
                 min={0}
                 value={roomData.Addon || 0}
                 onChange={(value) => handleInputChange("Addon", value)}
+                disabled={!roomData.additionalItems?.includes("อื่นๆ")}
                 style={{ width: "100%" }}
               />
             </Form.Item>
