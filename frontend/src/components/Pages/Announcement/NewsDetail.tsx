@@ -111,7 +111,7 @@ function NewsDetail() {
             <Row justify="end">
               <Col>
                 <Button
-                  onClick={() => navigate("/news/list")}
+                  onClick={() => navigate("/dashboard")}
                   className="back-to-newslist"
                   type="primary"
                 >
