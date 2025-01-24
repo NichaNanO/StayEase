@@ -210,13 +210,15 @@ func main() {
 		r.GET("/pdflog/:id", controller.GetPDFLogByID) 
 
         r.POST("/payment", controller.CreatePayment)
-		r.PATCH("/payment/:BillingID/updateStatus", controller.UpdateBillingStatus)
+		r.PUT("/payment/:id/updateStatus", controller.UpdatePaymentStatus)
 		r.GET("/payments", controller.GetAllPayments)
 		r.GET("/payments/:id", controller.GetBillByID)
         r.GET("/payment/create/:id", controller.GetBillByID)
         r.POST("/payment/upload-slip", controller.UploadPaymentSlip)
         r.POST("/payment/create/:id", controller.CreatePayment)
-        r.Static("/slip", "./slip")
+        //r.PUT("/billing/:id", controller.UpdatePaymentStatus)
+        r.Static("/slip", "./slip") // ใช้ static path เพื่อให้เข้าถึงรูป
+
 }
 
     r.GET("/", func(c *gin.Context) {

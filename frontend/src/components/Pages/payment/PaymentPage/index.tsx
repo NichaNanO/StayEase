@@ -98,51 +98,57 @@ const PaymentPage: React.FC = () => {
     setFileList(newFileList);
   };
 
-const handlePaymentSubmit = async () => {
-  const file = fileList[0]?.originFileObj;
+  const handlePaymentSubmit = async () => {
+    const file = fileList[0]?.originFileObj;
+    
+    if (!file) {
+      setAlert({ type: "error", message: "กรุณาอัปโหลดสลิปก่อนยืนยันชำระเงิน" });
+      return;
+    }
   
-  if (!file) {
-    setAlert({ type: "error", message: "กรุณาอัปโหลดสลิปก่อนยืนยันชำระเงิน" });
-    return;
-  }
-
-  try {
-    const token = localStorage.getItem("token");
-    const tokenType = localStorage.getItem("token_type") || "Bearer";
-
-    if (!token) {
-      throw new Error("ไม่พบ Token โปรดเข้าสู่ระบบใหม่");
-    }
-
-    // สร้าง FormData เพื่อส่งข้อมูลทั้งหมด
-    const formData = new FormData();
-    formData.append("bill_id", billID);
-    formData.append("member_id", memberID);
-    formData.append("amount", billDetails.total);
-    formData.append("payment_slip", file);
-
-    const response = await axios.post(
-      `https://api.stay-ease.online/payment/create/${billID}`,
-      formData,
-      {
-        headers: {
-          Authorization: `${tokenType} ${token}`,
-          "Content-Type": "multipart/form-data",
-        },
+    try {
+      const token = localStorage.getItem("token");
+      const tokenType = localStorage.getItem("token_type") || "Bearer";
+  
+      if (!token) {
+        throw new Error("ไม่พบ Token โปรดเข้าสู่ระบบใหม่");
       }
-    );
-
-    if (response.status === 201) {
-      setAlert({ type: "success", message: "อัปโหลดสลิปสำเร็จ!" });
-      setTimeout(() => navigate("/mybills"), 2000);
-    } else {
-      throw new Error("การอัปโหลดล้มเหลว");
+  
+      // Generate custom filename
+      const fileExtension = file.name.split('.').pop();
+      const customFileName = `slip_${billID}.${fileExtension}`;
+  
+      // Create a new File object with the custom name
+      const customFile = new File([file], customFileName, { type: file.type });
+  
+      const formData = new FormData();
+      formData.append("bill_id", billID);
+      formData.append("member_id", memberID);
+      formData.append("amount", billDetails.total);
+      formData.append("payment_slip", customFile);
+  
+      const response = await axios.post(
+        `https://api.stay-ease.online/payment/create/${billID}`,
+        formData,
+        {
+          headers: {
+            Authorization: `${tokenType} ${token}`,
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
+  
+      if (response.status === 201) {
+        setAlert({ type: "success", message: "อัปโหลดสลิปสำเร็จ!" });
+        setTimeout(() => navigate("/mybills"), 2000);
+      } else {
+        throw new Error("การอัปโหลดล้มเหลว");
+      }
+    } catch (error: any) {
+      console.error("Error during payment submission:", error);
+      setAlert({ type: "error", message: error.response?.data?.error || "เกิดข้อผิดพลาดในการอัปโหลดสลิป"});
     }
-  } catch (error: any) {
-    console.error("Error during payment submission:", error);
-    setAlert({ type: "error", message: error.response?.data?.error || "เกิดข้อผิดพลาดในการอัปโหลดสลิป"});
-  }
-};
+  };
   
   return (
     <div className={styles.container}>
@@ -192,7 +198,7 @@ const handlePaymentSubmit = async () => {
             {fileList.length === 0 && (
               <div>
                 <PlusOutlined />
-                <div style={{ marginTop: 8 }}>อัปโหลด</div>
+                <div style={{ marginTop: 8 ,textAlign: 'center' }}>อัปโหลด</div>
               </div>
             )}
           </Upload>

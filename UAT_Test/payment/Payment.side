@@ -1,0 +1,180 @@
+{
+  "id": "e620ad96-3fbd-4faf-9e28-d598e35b1f71",
+  "version": "2.0",
+  "name": "Payment",
+  "url": "http://localhost:5173/mybills",
+  "tests": [{
+    "id": "cb2e583a-7be8-4a1d-94b3-e5eebcf9059f",
+    "name": "CaseTrue",
+    "commands": [{
+      "id": "9eac86ea-89ba-4d33-af35-e221d800ad72",
+      "comment": "",
+      "command": "open",
+      "target": "http://localhost:5173/mybills",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "023a58c1-c395-43b7-a0ae-4de4fc530b90",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1552x832",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8195efc2-4a36-4cee-84e1-0dc9a685e185",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-table-row:nth-child(3) .ant-col:nth-child(3) span:nth-child(2)",
+      "targets": [
+        ["css=.ant-table-row:nth-child(3) .ant-col:nth-child(3) span:nth-child(2)", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div/div[2]/div/div/div/div/div/table/tbody/tr[3]/td[8]/div/div[3]/button/span[2]", "xpath:idRelative"],
+        ["xpath=//tr[3]/td[8]/div/div[3]/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "83e4fa79-c1bc-4b7e-bbfb-90ebe9557d8c",
+      "comment": "",
+      "command": "type",
+      "target": "css=input[name=\"image\"]",
+      "targets": [],
+      "value": "C:\\Users\\HP\\se\\team02\\frontend\\src\\assets\\images.jpg"
+    }, {
+      "id": "a37e8fbb-e9c3-433a-84ac-7b07e2a94906",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn:nth-child(2) > span",
+      "targets": [
+        ["css=.ant-btn:nth-child(2) > span", "css:finder"],
+        ["xpath=//button[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'OK')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "62c6c18c-fd5a-406b-a6eb-fdb3944d8898",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn-primary > span",
+      "targets": [
+        ["css=.ant-btn-primary > span", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/button/span", "xpath:idRelative"],
+        ["xpath=//div/button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'ยืนยันชำระเงิน')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "450b7287-7c31-482b-a299-ca0d8ddeecbb",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-alert-message",
+      "targets": [
+        ["css=.ant-alert-message", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div[4]/div/div", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "73f5bf60-0603-48e4-a709-d47f6e7657cd",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-table-cell-row-hover .ant-btn-primary",
+      "targets": [
+        ["css=.ant-table-cell-row-hover .ant-btn-primary", "css:finder"],
+        ["xpath=(//button[@type='button'])[9]", "xpath:attributes"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div/div[2]/div/div/div/div/div/table/tbody/tr[3]/td[8]/div/div[3]/button", "xpath:idRelative"],
+        ["xpath=//tr[3]/td[8]/div/div[3]/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d3d848c2-3185-4042-ab59-9b3e12ba889a",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-alert-message",
+      "targets": [
+        ["css=.ant-alert-message", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div[4]/div/div", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div", "xpath:position"]
+      ],
+      "value": "อัปโหลดสลิปสำเร็จ!"
+    }, {
+      "id": "42ff1f8d-2037-41df-b4a9-0eaefe2f44d7",
+      "comment": "",
+      "command": "close",
+      "target": "",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "d12a1035-983f-467b-acd2-570927ca8db8",
+    "name": "failcase",
+    "commands": [{
+      "id": "2ee7b943-31ff-452a-bc88-7b40494e6f18",
+      "comment": "",
+      "command": "open",
+      "target": "http://localhost:5173/mybills",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "99c34a4f-bc7e-43d2-95ea-5e128da8c593",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1378x816",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "34b2003c-4751-44d3-a91d-c0d074d1bf35",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-table-row:nth-child(3) .ant-col:nth-child(3) span:nth-child(2)",
+      "targets": [
+        ["css=.ant-table-row:nth-child(3) .ant-col:nth-child(3) span:nth-child(2)", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div/div[2]/div/div/div/div/div/table/tbody/tr[3]/td[8]/div/div[3]/button/span[2]", "xpath:idRelative"],
+        ["xpath=//tr[3]/td[8]/div/div[3]/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "406cf3a5-0a3f-4b5c-a657-e092b41f54e9",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-btn > span",
+      "targets": [
+        ["css=.ant-btn > span", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/button/span", "xpath:idRelative"],
+        ["xpath=//button/span", "xpath:position"],
+        ["xpath=//span[contains(.,'ยืนยันชำระเงิน')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "0f3c7219-d748-4c48-8666-3c608e439cda",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ant-alert-message",
+      "targets": [
+        ["css=.ant-alert-message", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div[4]/div/div", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1aeb5c40-0df9-4204-a9f7-6587684ae1bf",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.ant-alert-message",
+      "targets": [
+        ["css=.ant-alert-message", "css:finder"],
+        ["xpath=//div[@id='root']/div/div/main/div/div/div[4]/div/div", "xpath:idRelative"],
+        ["xpath=//div[4]/div/div", "xpath:position"]
+      ],
+      "value": "กรุณาอัปโหลดสลิปก่อนยืนยันชำระเงิน"
+    }]
+  }],
+  "suites": [{
+    "id": "2ad7fca2-247b-4948-9253-394a20245cb0",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["http://localhost:5173/", "http://localhost:5173/mybills"],
+  "plugins": []
+}

@@ -1,10 +1,10 @@
 import { useEffect, useState, useRef } from "react";
 import { Form, Button, DatePicker, Select, Upload, message, UploadFile, UploadProps, Modal } from "antd";
-import {  PlusOutlined } from "@ant-design/icons";
+import { PlusOutlined } from "@ant-design/icons";
 import SignatureCanvas from "react-signature-canvas";
 import dayjs from "dayjs";
 import { useNavigate, useParams } from "react-router-dom";
-import {  GetRooms, GetContractTypes, GetMembers, UpdateContract } from "../../../../services/https";
+import { GetRooms, GetContractTypes, GetMembers, UpdateContract } from "../../../../services/https";
 import { ContractInterface } from "../../../../interfaces/IContract";
 import { ContractTypeInterface } from "../../../../interfaces/IContractType";
 import axios from "axios";
@@ -19,9 +19,9 @@ const EditContract: React.FC = () => {
   const [contractTypes, setContractTypes] = useState<ContractTypeInterface[]>([]);
   const [employeeId, setEmployeeId] = useState<number | null>(null);
   const [members, setMembers] = useState<{ value: number; label: string }[]>([]);
-  const [_ontractData, setContractData] = useState<ContractInterface | null>(null);
+  const [, setContractData] = useState<ContractInterface | null>(null);
   const [fileList, setFileList] = useState<UploadFile[]>([]);
-  const [_imageUrl, setImageUrl] = useState<string | null>(null);
+  const [, setImageUrl] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
@@ -48,8 +48,6 @@ const EditContract: React.FC = () => {
   };
 
   const token = localStorage.getItem("token");
-  const type = localStorage.getItem("token_type") || "Bearer";
-  void type ;
   const requestOptions = {
     headers: {
       'Content-Type': 'application/json',
@@ -73,6 +71,7 @@ const EditContract: React.FC = () => {
           roomId: contract.room_id,
           StartDate: dayjs(contract.StartDate),
           EndDate: dayjs(contract.EndDate),
+          status_id: contract.status_id, // Set status_id from contract data
         });
         setFileList(
           contract.ImageURL
@@ -146,17 +145,6 @@ const EditContract: React.FC = () => {
   };
   
 
-  // const handlePreview = async (file: UploadFile) => {
-  //   if (!file.url && !file.preview) {
-  //     file.preview = await new Promise((resolve) => {
-  //       const reader = new FileReader();
-  //       reader.readAsDataURL(file.originFileObj as Blob);
-  //       reader.onload = () => resolve(reader.result as string);
-  //     });
-  //   }
-  //   const imgWindow = window.open(file.url || (file.preview as string));
-  //   if (imgWindow) imgWindow.document.write(`<img src="${file.url || file.preview}" style="width: 100%;" />`);
-  // };
 
   const onFinish = async (values: any) => {
     setIsSubmitting(true);
@@ -178,7 +166,7 @@ const EditContract: React.FC = () => {
         employee_id: employeeId,                // employee_id
         room_id: values.roomId,                 // room_id
         contract_type_id: values.contractTypesID, // contract_type_id
-        status_id: values.status_id,                           // status_id (กำหนดให้เป็น 0 ตามที่ต้องการ)
+        status_id:  values.status_id,                           // status_id (กำหนดให้เป็น 0 ตามที่ต้องการ)
         ImageURL: fileList[0]?.thumbUrl || null,
         Signature: signature,     
         room: values.roomId,
@@ -290,14 +278,14 @@ const EditContract: React.FC = () => {
         </div>
 
         <div style={{ marginTop: "20px" }}>
-          <Button type="primary" htmlType="submit" loading={isSubmitting}>
+          <Button type="primary" htmlType="submit" loading={isSubmitting} style={{ width: "28%", fontSize: "16px", fontWeight: "500" }}>
             อัปเดตข้อมูล
           </Button>
-          <Button style={{ marginLeft: "10px" }} onClick={() => form.resetFields()}>
+          <Button style={{width: "28%", marginLeft: "10px" }} onClick={() => form.resetFields()}>
             รีเซ็ตข้อมูล
           </Button>
           <Button
-            style={{ width: "32%", fontSize: "16px", fontWeight: "500" }}
+            style={{ width: "28%", fontSize: "16px", fontWeight: "500" }}
             onClick={() => navigate("/contracts")}
           >
             ย้อนกลับ

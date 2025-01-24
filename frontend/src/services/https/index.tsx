@@ -1328,13 +1328,6 @@ async function SavePDFLog(data: {
   }
 }
 
-async function UpdateBillingStatus(BillingID: string, status: string) {
-  return await axios
-    .patch(`${apiUrl}/payment/${BillingID}/updateStatus`, { status }, requestOptions)
-    .then((res) => res)
-    .catch((e) => e.response);
-}
-
 async function GetBillByID(BillingID: string) {
   return await axios
     .get(`${apiUrl}/payment/create/${BillingID}`, requestOptions)
@@ -1358,12 +1351,22 @@ async function GetAllPayments() {
     .catch((e) => e.response);
 }
 
-async function UpdatePaymentStatus(BillingID: string, status: string) {
+async function UpdatePaymentStatus(data: { billingID: number, status: string, employeeID: number }) {
+  const { billingID, status, employeeID } = data; 
+
+  return await axios
+    .patch(`${apiUrl}/payment/${billingID}/updateStatus`, { billStatusID: status, employeeID }, requestOptions)
+    .then((res) => res)
+    .catch((e) => e.response);
+}
+
+async function UpdateBillingStatus(BillingID: string, status: string) {
   return await axios
     .patch(`${apiUrl}/payment/${BillingID}/updateStatus`, { status }, requestOptions)
     .then((res) => res)
     .catch((e) => e.response);
 }
+
 export {
   SignIn,
   

@@ -279,13 +279,16 @@ func SetupDatabase() {
 	//ระบบทำบิล
 	Success := entity.PDFStatus{Status: "Success"}
 	Failure := entity.PDFStatus{Status: "Failure"}
-	//Pending := entity.BillStatus{Status: "Pending"}
+	Unpaid := entity.BillStatus{Status: "Unpaid"}
 	Paid := entity.BillStatus{Status: "Paid"}
+	Reject := entity.BillStatus{Status: "Reject"}
+
 
 	db.FirstOrCreate(&Success, &entity.PDFStatus{Status: "Success"})
 	db.FirstOrCreate(&Failure, &entity.PDFStatus{Status: "Failure"})
-	db.FirstOrCreate(&Pending, &entity.BillStatus{Status: "Pending"})
+	db.FirstOrCreate(&Unpaid, &entity.BillStatus{Status: "Unpaid"})
 	db.FirstOrCreate(&Paid, &entity.BillStatus{Status: "Paid"})
+	db.FirstOrCreate(&Reject, &entity.BillStatus{Status: "Reject"})
 
 
 	db.AutoMigrate(&entity.PDFLog{}, &entity.Billing{}, &entity.Member{}, &entity.PDFStatus{})

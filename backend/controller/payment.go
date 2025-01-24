@@ -14,15 +14,30 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/sut67/team02/config"
 	"github.com/sut67/team02/entity"
+	"gorm.io/gorm"
 )
 
 func CreatePayment(c *gin.Context) {
 	db := config.DB()
 
 	// Extract form data
-	billingID, _ := strconv.Atoi(c.PostForm("bill_id"))
-	memberID, _ := strconv.Atoi(c.PostForm("member_id"))
-	amountPaid, _ := strconv.ParseFloat(c.PostForm("amount"), 64)
+	billingID, err := strconv.Atoi(c.PostForm("bill_id"))
+	if err != nil || billingID <= 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "bill_id ไม่ถูกต้องหรือไม่ได้ส่งมา"})
+		return
+	}
+
+	memberID, err := strconv.Atoi(c.PostForm("member_id"))
+	if err != nil || memberID <= 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "member_id ไม่ถูกต้องหรือไม่ได้ส่งมา"})
+		return
+	}
+
+	amountPaid, err := strconv.ParseFloat(c.PostForm("amount"), 64)
+	if err != nil || amountPaid <= 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "amount ไม่ถูกต้องหรือไม่ได้ส่งมา"})
+		return
+	}
 
 	// Receive file
 	file, err := c.FormFile("payment_slip")
@@ -31,7 +46,7 @@ func CreatePayment(c *gin.Context) {
 		return
 	}
 
-	// Validate file
+	// Validate file size
 	if file.Size > 5*1024*1024 {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "ขนาดไฟล์ใหญ่เกินไป"})
 		return
@@ -71,7 +86,7 @@ func CreatePayment(c *gin.Context) {
 	// Validate billing
 	var billing entity.Billing
 	if err := db.First(&billing, billingID).Error; err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "ไม่พบบิลที่ต้องการ"})
+		c.JSON(http.StatusNotFound, gin.H{"error": "ไม่พบบิลที่ต้องการ (bill_id ไม่ถูกต้อง)"})
 		return
 	}
 
@@ -91,24 +106,27 @@ func CreatePayment(c *gin.Context) {
 	}
 
 	// Update billing status
-	billing.BillStatusID = 2 
+	billing.BillStatusID = 1 // Update to "Paid" status
 	if err := db.Save(&billing).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "เกิดข้อผิดพลาดในการอัปเดตสถานะบิล"})
 		return
 	}
 
+	// Save payment record
 	if err := db.Create(&payment).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "เกิดข้อผิดพลาดในการบันทึกข้อมูล"})
 		return
 	}
 
+	// Return success response
 	c.JSON(http.StatusCreated, gin.H{
-		"message":    "สร้างการชำระเงินสำเร็จ", 
+		"message":    "สร้างการชำระเงินสำเร็จ",
 		"data":       payment,
 		"file_url":   filePath,
 		"payment_id": payment.ID,
 	})
 }
+
 
 
 // PATCH /payments/slip/:billingID
@@ -151,36 +169,54 @@ func UpdatePaymentSlipByBillingID(c *gin.Context) {
 
 // PATCH /payments/status/:billingID
 // คำสั่งที่ใช้ใน Controller (Backend)
-func UpdateBillingStatus(c *gin.Context) {
-	BillingID := c.Param("BillingID") // รับ billingID จาก URL parameter
-	// ค้นหาบิลในฐานข้อมูล
-	var billing entity.Billing
-	db := config.DB()
-	if err := db.Where("BillingID = ?", BillingID).First(&billing).Error; err != nil {
-		
-	  c.JSON(http.StatusNotFound, gin.H{"error": "Billing not found"})
-	  return
+func UpdatePaymentStatus(c *gin.Context) {
+	billingID := c.Param("id")
+	if billingID == "" || billingID == "undefined" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Billing ID is required"})
+		return
 	}
-  
-	// รับข้อมูลสถานะใหม่จาก Body
+
+	// ค้นหาการชำระเงินและบิลที่เกี่ยวข้อง
+	var payment entity.Payment
+	db := config.DB()
+	if err := db.Preload("Billing").Where("billing_id = ?", billingID).First(&payment).Error; err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "Payment not found"})
+		return
+	}
+
+	// รับข้อมูลจาก Body
 	var updateData struct {
-	  BillStatusID uint `json:"billStatusID"`  // รับ billStatusID จาก Body
+		BillStatusID uint `json:"billStatusID"`
+		EmployeeID   uint `json:"employeeID"`
 	}
 	if err := c.ShouldBindJSON(&updateData); err != nil {
-	  c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid payload"})
-	  return
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid payload"})
+		return
 	}
-  
-	// อัปเดตสถานะของ billing
-	billing.BillStatusID = updateData.BillStatusID
-	if err := db.Save(&billing).Error; err != nil {
-	  fmt.Println("Error updating billing:", err)
-	  c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update billing status"})
-	  return
+
+	// อัปเดต Billing และ Payment
+	payment.Billing.BillStatusID = updateData.BillStatusID
+	payment.EmployeeID = updateData.EmployeeID
+
+	err := db.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Save(&payment.Billing).Error; err != nil {
+			return err
+		}
+		if err := tx.Save(&payment).Error; err != nil {
+			return err
+		}
+		return nil
+	})
+
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to update payment and billing records"})
+		return
 	}
-  
+
 	c.JSON(http.StatusOK, gin.H{"message": "Billing status updated successfully"})
-  }
+}
+
+
   
 
 // GET /payments
@@ -203,6 +239,7 @@ func GetAllPayments(c *gin.Context) {
 		Slip        string    `json:"slip"`
 		Status      string    `json:"status"` // ใช้สถานะของบิลเป็น string
 		BillingID	uint		`json:"billingID"`
+		
 	}
 
 	var paymentResponses []PaymentResponse
@@ -211,8 +248,9 @@ func GetAllPayments(c *gin.Context) {
 			ID:          payment.ID,
 			PaymentDate: payment.PaymentDate,
 			AmountPaid:  payment.AmountPaid,
-			// Slip:        payment.Slip,
+			Slip:        payment.Slip,
 			Status:      strconv.Itoa(int(payment.Billing.BillStatusID)), // แปลง uint เป็น string
+			BillingID:   payment.Billing.ID, // ให้ส่ง BillingID ด้วย
 		})
 	}
 
