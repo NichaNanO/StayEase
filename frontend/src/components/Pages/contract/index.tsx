@@ -62,7 +62,7 @@ function ContractPage() {
       title: "ดูสัญญา",
       key: "viewPdf",
       render: (record) => {
-        const pdfUrl = `https://api.stay-ease.online/upload/contracts/contract_${record.id}.pdf`; // ระบุ URL ของ PDF ให้ตรงกับ Backend
+        const pdfUrl = `https://api.stay-ease.online/upload/contract_${record.id}.pdf`; // ระบุ URL ของ PDF ให้ตรงกับ Backend
         const handleViewPDF = () => {
           window.open(pdfUrl, "_blank"); // เปิดไฟล์ PDF ในแท็บใหม่
         };
@@ -180,7 +180,7 @@ function ContractPage() {
 
   useEffect(() => {
     getContracts();
-    setPdfUrl("https://api.stay-ease.online/upload/contracts/contract_1.pdf");
+    setPdfUrl("https://api.stay-ease.online/upload/contract_1.pdf");
   }, []);
 
   return (
