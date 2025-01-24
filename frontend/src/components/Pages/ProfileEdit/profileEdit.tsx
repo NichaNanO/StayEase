@@ -70,7 +70,7 @@ function ProfileEdit() {
           content: "ไม่พบข้อมูลผู้ใช้",
         });
         setTimeout(() => {
-          navigate("/");
+          navigate("/dashboard");
         }, 2000);
       }
     }else if (Type == "Employee"){
@@ -101,7 +101,7 @@ function ProfileEdit() {
           content: "ไม่พบข้อมูลผู้ใช้ (Employee)",
         });
         setTimeout(() => {
-          navigate("/");
+          navigate("/dashboard");
         }, 2000);
       }
     }
