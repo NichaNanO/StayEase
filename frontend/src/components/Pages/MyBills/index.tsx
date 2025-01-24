@@ -21,6 +21,7 @@ const MyBills: React.FC = () => {
   const apiUrl = "https://api.stay-ease.online";
   const [bills, setBills] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [statusBill , setStatusBill] = useState();
   const navigate = useNavigate();
 
   // ดึงข้อมูล memberID และ employeeID จาก localStorage
@@ -96,6 +97,7 @@ const MyBills: React.FC = () => {
             const electricityFee = totalElectricityUsed * electricityRate;
 
             const statusbill = bill.BillStatusID;
+            setStatusBill(statusbill);
 
             // คำนวณค่าใช้จ่ายอื่นๆ เฉพาะ RoomID
             interface Service {
@@ -381,6 +383,7 @@ const MyBills: React.FC = () => {
               icon={<CreditCardOutlined />}
               onClick={() => handlePayment(record.id)} // เพิ่มการเรียก handlePayment
               style={{ borderRadius: "8px" }}
+              disabled={statusBill===2}
             >
               ชำระเงิน
             </Button>
