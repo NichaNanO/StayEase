@@ -128,7 +128,6 @@ const BillManagement = () => {
             0
           );
 
-          console.log(totalWaterUsed);
           
           const totalElectricityUsed = usagesForRoom.reduce(
             (sum: number, usage: UsageInterface) => sum + (usage.ElectricityUsed || 0),
